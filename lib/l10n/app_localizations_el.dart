@@ -528,6 +528,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get audioChannelOriginal => 'Αρχικά';
 
   @override
+  String get audioChannelStereo => 'Στερεοφ.';
+
+  @override
+  String get audioChannelMono => 'Μονοφ.';
+
+  @override
   String get targetBitrateLabel => 'Επιθυμητός ρυθμός μετάδοσης bit';
 
   @override

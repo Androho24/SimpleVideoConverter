@@ -526,6 +526,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get audioChannelOriginal => 'Origineel';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Doelbitsnelheid';
 
   @override

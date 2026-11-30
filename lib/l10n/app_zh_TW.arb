@@ -156,6 +156,8 @@
   "audioChannelsLabel": "音訊聲道",
   "audioChannelsInfoContent": "原始 → 保留來源的聲道配置\n立體聲 → 2.0（必要時混音為較少聲道）\n單聲道 → 1 聲道（檔案最小）\n5.1 → 6 聲道環繞音效（僅適用於環繞音效來源）\n\n支援將多聲道混音為較少聲道（例如 5.1 → 立體聲），不提供增加聲道的混音功能。",
   "audioChannelOriginal": "原始",
+  "audioChannelStereo": "立體聲",
+  "audioChannelMono": "單聲道",
   "targetBitrateLabel": "目標位元率",
   "targetBitrateInfoTitle": "目標位元率",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → 高度壓縮，適合通訊應用程式\n4–8 Mbps → 1080p 標準／良好畫質\n12 Mbps → 1080p 高畫質／4K 低畫質\n20 Mbps → 4K 串流畫質\n\n自訂數值：使用鉛筆圖示（500–100000 kbps）\n\n與 CRF 不同，畫質可能隨場景而變化。使用 CRF 可在相同檔案大小下獲得更好的效果。",

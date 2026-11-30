@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Zvočni kanali",
   "audioChannelsInfoContent": "Izvirno → ohrani izvorno razporeditev kanalov\nStereo → 2.0 (po potrebi združevanje kanalov)\nMono → 1 kanal (najmanjša datoteka)\n5.1 → 6-kanalni prostorski zvok (samo za vire s prostorskim zvokom)\n\nZdruževanje v manj kanalov (npr. 5.1 → Stereo) je podprto. Povečanje števila kanalov ni na voljo.",
   "audioChannelOriginal": "Izvirno",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Ciljna bitna hitrost",
   "targetBitrateInfoTitle": "Ciljna bitna hitrost",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → močno stiskanje, aplikacije za sporočanje\n4–8 Mbps → standardna/dobra kakovost pri 1080p\n12 Mbps → visoka kakovost pri 1080p / nizka kakovost pri 4K\n20 Mbps → kakovost pretočnega predvajanja v 4K\n\nVrednost po meri: uporabite ikono svinčnika (500–100000 kbps)\n\nZa razliko od CRF se kakovost lahko spreminja glede na prizor. Za boljše rezultate pri isti velikosti datoteke uporabite CRF.",

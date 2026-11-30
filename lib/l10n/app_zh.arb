@@ -156,6 +156,8 @@
   "audioChannelsLabel": "音频声道",
   "audioChannelsInfoContent": "原始 → 保留源音频的声道布局\n立体声 → 2.0（必要时进行缩混）\n单声道 → 1 声道（文件最小）\n5.1 → 6 声道环绕声（仅限环绕声源）\n\n支持缩混（如 5.1 → 立体声），不提供上混功能。",
   "audioChannelOriginal": "原始",
+  "audioChannelStereo": "立体声",
+  "audioChannelMono": "单声道",
   "targetBitrateLabel": "目标码率",
   "targetBitrateInfoTitle": "目标码率",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → 高压缩率，适合聊天应用\n4–8 Mbps → 1080p 标准/较好画质\n12 Mbps → 1080p 高画质 / 4K 低画质\n20 Mbps → 4K 流媒体画质\n\n自定义数值：点击铅笔图标（500–100000 kbps）\n\n与 CRF 不同，此模式的画质可能随场景变化。使用 CRF 可在相同文件大小下获得更好的画质。",

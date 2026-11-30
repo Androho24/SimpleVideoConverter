@@ -526,6 +526,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get audioChannelOriginal => 'Asli';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Bitrate Tujuan';
 
   @override

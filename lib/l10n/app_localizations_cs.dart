@@ -523,6 +523,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get audioChannelOriginal => 'Původní';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Cílová přenosová rychlost';
 
   @override

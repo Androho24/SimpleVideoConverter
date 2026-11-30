@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Saluran audio",
   "audioChannelsInfoContent": "Asli → pertahankan tata letak saluran sumber\nStereo → 2.0 (downmix jika diperlukan)\nMono → 1 saluran (file terkecil)\n5.1 → surround 6 saluran (hanya untuk sumber surround)\n\nDownmixing (mis. 5.1 → Stereo) didukung. Upmixing tidak ditawarkan.",
   "audioChannelOriginal": "Asli",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Bitrate Tujuan",
   "targetBitrateInfoTitle": "Bitrate Tujuan",

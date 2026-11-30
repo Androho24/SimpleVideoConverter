@@ -162,6 +162,8 @@
   "audioChannelsLabel": "ऑडियो चैनल",
   "audioChannelsInfoContent": "मूल → स्रोत चैनल लेआउट बनाए रखें\nस्टीरियो → 2.0 (आवश्यकता पड़ने पर डाउनमिक्स)\nमोनो → 1 चैनल (सबसे छोटी फ़ाइल)\n5.1 → 6-चैनल सराउंड (केवल सराउंड स्रोतों के लिए)\n\nडाउनमिक्सिंग (जैसे 5.1 → स्टीरियो) समर्थित है। अपमिक्सिंग की पेशकश नहीं की जाती है।",
   "audioChannelOriginal": "मूल",
+  "audioChannelStereo": "स्टीरियो",
+  "audioChannelMono": "मोनो",
 
   "targetBitrateLabel": "लक्षित बिटरेट",
   "targetBitrateInfoTitle": "लक्षित बिटरेट",

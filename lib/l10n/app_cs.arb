@@ -176,6 +176,8 @@
   "audioChannelsLabel": "Zvukové kanály",
   "audioChannelsInfoContent": "Originální → zachovat rozložení zdrojových kanálů\nStereo → 2.0 (v případě potřeby downmix)\nMono → 1 kanál (nejmenší soubor)\n5.1 → 6kanálový prostorový zvuk (pouze pro prostorové zdroje)\n\nDownmix (např. 5.1 → Stereo) je podporován. Upmix není k dispozici.",
   "audioChannelOriginal": "Původní",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Cílová přenosová rychlost",
   "targetBitrateInfoTitle": "Cílová přenosová rychlost",

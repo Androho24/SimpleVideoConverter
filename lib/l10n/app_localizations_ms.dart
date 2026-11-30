@@ -526,6 +526,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get audioChannelOriginal => 'Asal';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Kadar bit sasaran';
 
   @override

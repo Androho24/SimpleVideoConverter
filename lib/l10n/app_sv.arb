@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Ljudkanaler",
   "audioChannelsInfoContent": "Original → behåll källans kanallayout\nStereo → 2.0 (nedmixning vid behov)\nMono → 1 kanal (minsta filen)\n5.1 → 6-kanaligt surroundljud (endast för källor med surroundljud)\n\nNedmixning (t.ex. 5.1 → Stereo) stöds. Uppmixning erbjuds inte.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Målbithastighet",
   "targetBitrateInfoTitle": "Målbithastighet",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → kraftig komprimering, meddelandeappar\n4–8 Mbps → standard/bra kvalitet vid 1080p\n12 Mbps → hög kvalitet vid 1080p / låg kvalitet vid 4K\n20 Mbps → strömningskvalitet för 4K\n\nEget värde: använd pennikonen (500–100000 kbps)\n\nTill skillnad från CRF kan kvaliteten variera mellan scener. Använd CRF för bättre resultat vid samma filstorlek.",

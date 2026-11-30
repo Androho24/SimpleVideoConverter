@@ -529,6 +529,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get audioChannelOriginal => 'Orijinal';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Hedef Bit Hızı';
 
   @override

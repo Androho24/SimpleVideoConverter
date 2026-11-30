@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Ses kanalları",
   "audioChannelsInfoContent": "Orijinal → kaynak kanal düzenini koru\nStereo → 2.0 (gerekirse aşağı karıştırma)\nMono → 1 kanal (en küçük dosya)\n5.1 → 6 kanallı surround (sadece surround kaynaklar için)\n\nAşağı karıştırma (ör. 5.1 → Stereo) desteklenir. Yukarı karıştırma sunulmamaktadır.",
   "audioChannelOriginal": "Orijinal",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Hedef Bit Hızı",
   "targetBitrateInfoTitle": "Hedef Bit Hızı",

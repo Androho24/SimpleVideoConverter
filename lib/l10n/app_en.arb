@@ -453,6 +453,10 @@
 
   "audioChannelOriginal": "Original",
   "@audioChannelOriginal": {"description": "Audiokanal-Option: Quell-Layout beibehalten"},
+  "audioChannelStereo": "Stereo",
+  "@audioChannelStereo": {"description": "Audiokanal-Option: Stereo (2.0). Knopf mit bis zu vier Segmenten, kurz halten"},
+  "audioChannelMono": "Mono",
+  "@audioChannelMono": {"description": "Audiokanal-Option: Mono (1 Kanal). Knopf mit bis zu vier Segmenten, kurz halten"},
 
   "targetBitrateLabel": "Target Bitrate",
   "@targetBitrateLabel": {"description": "Label für das Ziel-Bitrate-Dropdown"},

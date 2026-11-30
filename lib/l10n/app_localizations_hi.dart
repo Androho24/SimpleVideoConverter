@@ -525,6 +525,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get audioChannelOriginal => 'मूल';
 
   @override
+  String get audioChannelStereo => 'स्टीरियो';
+
+  @override
+  String get audioChannelMono => 'मोनो';
+
+  @override
   String get targetBitrateLabel => 'लक्षित बिटरेट';
 
   @override

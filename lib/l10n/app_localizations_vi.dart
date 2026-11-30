@@ -522,6 +522,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get audioChannelOriginal => 'Gốc';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Tốc độ bit mục tiêu';
 
   @override

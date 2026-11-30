@@ -515,6 +515,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get audioChannelOriginal => 'オリジナル';
 
   @override
+  String get audioChannelStereo => 'ステレオ';
+
+  @override
+  String get audioChannelMono => 'モノラル';
+
+  @override
   String get targetBitrateLabel => '目標ビットレート';
 
   @override

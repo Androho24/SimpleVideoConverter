@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Canais de áudio",
   "audioChannelsInfoContent": "Original → mantém a disposição dos canais da fonte\nEstéreo → 2.0 (downmix, se necessário)\nMono → 1 canal (ficheiro mais pequeno)\n5.1 → som surround de 6 canais (apenas para fontes surround)\n\nO downmix (por exemplo, 5.1 → Estéreo) é suportado. O upmix não está disponível.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Estéreo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Taxa de bits de destino",
   "targetBitrateInfoTitle": "Taxa de bits de destino",

@@ -428,8 +428,9 @@ class _ExpertControlsState extends State<ExpertControls> {
       ButtonSegment(value: 0, label: Text(l.audioChannelOriginal)),
       if (srcCh >= 6 && s.audioCodec != 'mp3')
         const ButtonSegment(value: 6, label: Text('5.1')),
-      if (srcCh != 1) const ButtonSegment(value: 2, label: Text('Stereo')),
-      const ButtonSegment(value: 1, label: Text('Mono')),
+      if (srcCh != 1)
+        ButtonSegment(value: 2, label: Text(l.audioChannelStereo)),
+      ButtonSegment(value: 1, label: Text(l.audioChannelMono)),
     ];
   }
 

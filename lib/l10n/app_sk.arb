@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Zvukové kanály",
   "audioChannelsInfoContent": "Pôvodné → zachovať rozloženie kanálov zdroja\nStereo → 2.0 (v prípade potreby zmiešať kanály)\nMono → 1 kanál (najmenší súbor)\n5.1 → 6-kanálový priestorový zvuk (iba pri zdrojoch s priestorovým zvukom)\n\nZmiešanie do menšieho počtu kanálov (napr. 5.1 → Stereo) je podporované. Rozšírenie na viac kanálov nie je k dispozícii.",
   "audioChannelOriginal": "Pôvodné",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Cieľový dátový tok",
   "targetBitrateInfoTitle": "Cieľový dátový tok",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → silná kompresia, aplikácie na posielanie správ\n4–8 Mbps → štandardná/dobrá kvalita pri 1080p\n12 Mbps → vysoká kvalita pri 1080p / nízka kvalita pri 4K\n20 Mbps → kvalita na streamovanie v 4K\n\nVlastná hodnota: použite ikonu ceruzky (500–100000 kbps)\n\nNa rozdiel od CRF sa kvalita môže meniť podľa scény. CRF poskytuje lepšie výsledky pri rovnakej veľkosti súboru.",

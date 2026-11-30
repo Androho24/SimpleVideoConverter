@@ -530,6 +530,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get audioChannelOriginal => 'Original';
 
   @override
+  String get audioChannelStereo => 'Stéréo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Débit binaire cible';
 
   @override

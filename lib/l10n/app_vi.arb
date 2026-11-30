@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Kênh âm thanh",
   "audioChannelsInfoContent": "Gốc → giữ nguyên bố trí kênh của nguồn\nStereo → 2.0 (trộn giảm kênh nếu cần)\nMono → 1 kênh (tệp nhỏ nhất)\n5.1 → âm thanh vòm 6 kênh (chỉ dành cho nguồn âm thanh vòm)\n\nHỗ trợ trộn giảm kênh (ví dụ: 5.1 → Stereo). Không hỗ trợ trộn tăng kênh.",
   "audioChannelOriginal": "Gốc",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Tốc độ bit mục tiêu",
   "targetBitrateInfoTitle": "Tốc độ bit mục tiêu",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → nén mạnh, dùng cho ứng dụng nhắn tin\n4–8 Mbps → chất lượng tiêu chuẩn/tốt ở 1080p\n12 Mbps → chất lượng cao ở 1080p / thấp ở 4K\n20 Mbps → chất lượng phát trực tuyến 4K\n\nGiá trị tùy chỉnh: dùng biểu tượng bút chì (500–100000 kbps)\n\nKhác với CRF, chất lượng có thể thay đổi theo từng cảnh. Dùng CRF để có kết quả tốt hơn với cùng kích thước tệp.",

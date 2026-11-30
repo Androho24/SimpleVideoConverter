@@ -516,6 +516,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get audioChannelOriginal => '원본';
 
   @override
+  String get audioChannelStereo => '스테레오';
+
+  @override
+  String get audioChannelMono => '모노';
+
+  @override
   String get targetBitrateLabel => '목표 비트레이트';
 
   @override

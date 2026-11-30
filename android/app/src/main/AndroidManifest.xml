@@ -57,6 +57,15 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Die App hat keine Deep Links. Ohne das schickt Flutter die
+                 content://-URI von ShareVideoActivity bei laufender App als
+                 Route an den Navigator (onNewIntent → pushRouteInformation),
+                 MaterialApp kennt sie nicht → Null-Check in _onUnknownRoute
+                 (Crashlytics). Das geteilte Video läuft über sharedVideoChannel. -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false"
+              />
         </activity>
         <!-- Eintrag im Teilen-Menü für einzelne Videos, siehe ShareVideoActivity. -->
         <activity

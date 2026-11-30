@@ -24,6 +24,16 @@ void main() {
     );
   });
 
+  testWidgets('audio channel buttons are localized', (tester) async {
+    await tester.pumpWidget(const _ExpertControlsHost(locale: Locale('ru')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Стерео'), findsOneWidget);
+    expect(find.text('Моно'), findsOneWidget);
+    expect(find.text('Stereo'), findsNothing);
+    expect(find.text('Mono'), findsNothing);
+  });
+
   testWidgets('dimmed output format selects its default compatible codecs', (
     tester,
   ) async {
@@ -531,6 +541,7 @@ class _ExpertControlsHost extends StatefulWidget {
   final String? hdrTransfer;
   final int sourceWidth;
   final int sourceHeight;
+  final Locale locale;
 
   const _ExpertControlsHost({
     super.key,
@@ -538,6 +549,7 @@ class _ExpertControlsHost extends StatefulWidget {
     this.sourceHeight = 1080,
     this.hardwareHevcAvailable = false,
     this.hdrTransfer,
+    this.locale = const Locale('en'),
   });
 
   @override
@@ -561,7 +573,7 @@ class _ExpertControlsHostState extends State<_ExpertControlsHost> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    locale: const Locale('en'),
+    locale: widget.locale,
     localizationsDelegates: const [
       AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,

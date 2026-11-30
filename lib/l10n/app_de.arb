@@ -208,6 +208,8 @@
   "audioChannelsInfoContent": "Original → Kanal-Layout der Quelle beibehalten\nStereo → 2.0 (Downmix falls nötig)\nMono → 1 Kanal (kleinste Datei)\n5.1 → 6-Kanal Surround (nur bei Surround-Quellen)\n\nDownmixing (z. B. 5.1 → Stereo) wird unterstützt. Upmixing wird nicht angeboten.",
 
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "outputFormatLabel": "Output-Format",
 

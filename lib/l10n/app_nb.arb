@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Lydkanaler",
   "audioChannelsInfoContent": "Original → behold kildens kanaloppsett\nStereo → 2.0 (nedmiksing ved behov)\nMono → 1 kanal (minste fil)\n5.1 → 6-kanals surroundlyd (kun for kilder med surroundlyd)\n\nNedmiksing (f.eks. 5.1 → Stereo) støttes. Oppmiksing tilbys ikke.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Målbithastighet",
   "targetBitrateInfoTitle": "Målbithastighet",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → kraftig komprimering, meldingsapper\n4–8 Mbps → standard/god kvalitet ved 1080p\n12 Mbps → høy kvalitet ved 1080p / lav kvalitet ved 4K\n20 Mbps → strømmekvalitet for 4K\n\nEgendefinert verdi: bruk blyantikonet (500–100000 kbps)\n\nI motsetning til CRF kan kvaliteten variere fra scene til scene. Bruk CRF for bedre resultater med samme filstørrelse.",

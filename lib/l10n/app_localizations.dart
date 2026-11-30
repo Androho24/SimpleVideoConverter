@@ -1099,6 +1099,18 @@ abstract class AppLocalizations {
   /// **'Original'**
   String get audioChannelOriginal;
 
+  /// Audiokanal-Option: Stereo (2.0). Knopf mit bis zu vier Segmenten, kurz halten
+  ///
+  /// In en, this message translates to:
+  /// **'Stereo'**
+  String get audioChannelStereo;
+
+  /// Audiokanal-Option: Mono (1 Kanal). Knopf mit bis zu vier Segmenten, kurz halten
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get audioChannelMono;
+
   /// Label für das Ziel-Bitrate-Dropdown
   ///
   /// In en, this message translates to:

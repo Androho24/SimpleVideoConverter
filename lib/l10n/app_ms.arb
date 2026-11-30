@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Saluran audio",
   "audioChannelsInfoContent": "Asal → kekalkan susun atur saluran sumber\nStereo → 2.0 (kurangkan saluran jika perlu)\nMono → 1 saluran (fail paling kecil)\n5.1 → bunyi keliling 6 saluran (sumber bunyi keliling sahaja)\n\nPengurangan saluran (cth. 5.1 → Stereo) disokong. Penambahan saluran tidak ditawarkan.",
   "audioChannelOriginal": "Asal",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Kadar bit sasaran",
   "targetBitrateInfoTitle": "Kadar bit sasaran",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → pemampatan tinggi, aplikasi pemesejan\n4–8 Mbps → kualiti standard/baik pada 1080p\n12 Mbps → kualiti tinggi pada 1080p / kualiti rendah pada 4K\n20 Mbps → kualiti penstriman 4K\n\nNilai tersuai: gunakan ikon pensel (500–100000 kbps)\n\nBerbeza dengan CRF, kualiti mungkin berubah mengikut adegan. Gunakan CRF untuk hasil yang lebih baik pada saiz fail yang sama.",

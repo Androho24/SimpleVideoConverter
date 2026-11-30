@@ -156,6 +156,8 @@
   "audioChannelsLabel": "오디오 채널",
   "audioChannelsInfoContent": "원본 → 원본 채널 구성 유지\n스테레오 → 2.0 (필요시 다운믹스)\n모노 → 1채널 (가장 작은 파일)\n5.1 → 6채널 서라운드 (서라운드 원본만 해당)\n\n다운믹스 (예: 5.1 → 스테레오)를 지원합니다. 업믹스는 제공하지 않습니다.",
   "audioChannelOriginal": "원본",
+  "audioChannelStereo": "스테레오",
+  "audioChannelMono": "모노",
   "targetBitrateLabel": "목표 비트레이트",
   "targetBitrateInfoTitle": "목표 비트레이트",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → 높은 압축률, 메시지 앱용\n4–8 Mbps → 1080p에서 표준/좋은 화질\n12 Mbps → 1080p에서 높은 화질 / 4K에서 낮은 화질\n20 Mbps → 4K 스트리밍 화질\n\n직접 입력: 연필 아이콘 사용 (500–100000 kbps)\n\nCRF와 달리 장면에 따라 화질이 달라질 수 있습니다. 같은 파일 크기로 더 나은 결과를 얻으려면 CRF를 사용하세요.",

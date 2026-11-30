@@ -528,6 +528,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get audioChannelOriginal => 'Izvorno';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Ciljna brzina prijenosa';
 
   @override

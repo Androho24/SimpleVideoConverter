@@ -528,6 +528,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get audioChannelOriginal => 'Eredeti';
 
   @override
+  String get audioChannelStereo => 'Sztereó';
+
+  @override
+  String get audioChannelMono => 'Monó';
+
+  @override
   String get targetBitrateLabel => 'Célbitráta';
 
   @override

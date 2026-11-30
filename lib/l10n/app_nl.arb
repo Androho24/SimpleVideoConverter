@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Audiokanalen",
   "audioChannelsInfoContent": "Origineel → behoud indeling van bronkanalen\nStereo → 2.0 (indien nodig downmixen)\nMono → 1 kanaal (kleinste bestand)\n5.1 → 6-kanaals surround (alleen voor surroundbronnen)\n\nDownmixen (bijv. 5.1 → Stereo) wordt ondersteund. Upmixen wordt niet aangeboden.",
   "audioChannelOriginal": "Origineel",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Doelbitsnelheid",
   "targetBitrateInfoTitle": "Doelbitsnelheid",

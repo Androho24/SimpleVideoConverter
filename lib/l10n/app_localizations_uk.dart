@@ -527,6 +527,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get audioChannelOriginal => 'Оригінал';
 
   @override
+  String get audioChannelStereo => 'Стерео';
+
+  @override
+  String get audioChannelMono => 'Моно';
+
+  @override
   String get targetBitrateLabel => 'Цільовий бітрейт';
 
   @override

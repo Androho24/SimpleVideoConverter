@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Canale audio",
   "audioChannelsInfoContent": "Original → păstrează configurația canalelor sursei\nStereo → 2.0 (cu reducerea numărului de canale, dacă este necesar)\nMono → 1 canal (cel mai mic fișier)\n5.1 → surround pe 6 canale (doar pentru surse surround)\n\nConversia la mai puține canale (de exemplu, 5.1 → Stereo) este acceptată. Conversia la mai multe canale nu este disponibilă.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Rată de biți țintă",
   "targetBitrateInfoTitle": "Rată de biți țintă",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → comprimare puternică, aplicații de mesagerie\n4–8 Mbps → calitate standard/bună la 1080p\n12 Mbps → calitate ridicată la 1080p / calitate scăzută la 4K\n20 Mbps → calitate de streaming 4K\n\nValoare personalizată: folosește pictograma creion (500–100000 kbps)\n\nSpre deosebire de CRF, calitatea poate varia de la o scenă la alta. Folosește CRF pentru rezultate mai bune la aceeași dimensiune a fișierului.",

@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Canali audio",
   "audioChannelsInfoContent": "Originale → mantiene la configurazione dei canali della sorgente\nStereo → 2.0 (downmix se necessario)\nMono → 1 canale (file più piccolo)\n5.1 → surround a 6 canali (solo per sorgenti surround)\n\nIl downmixing (ad es. da 5.1 a stereo) è supportato. L'upmixing non è disponibile.",
   "audioChannelOriginal": "Originale",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Bitrate di destinazione",
   "targetBitrateInfoTitle": "Bitrate di destinazione",

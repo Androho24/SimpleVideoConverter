@@ -106,6 +106,8 @@
   "audioChannelsLabel": "オーディオチャンネル",
   "audioChannelsInfoContent": "オリジナル → ソースのチャンネル構成を維持 \n ステレオ → 2.0（必要に応じてダウンミックス）\n モノラル → 1チャンネル (最小ファイルサイズ)\n 5.1 → 6チャンネルサラウンド (サラウンド音源の場合のみ)\n \n ダウンミックス (例: 5.1 → ステレオ) はサポートされています。アップミックスは提供されていません。",
   "audioChannelOriginal": "オリジナル",
+  "audioChannelStereo": "ステレオ",
+  "audioChannelMono": "モノラル",
   "outputFormatLabel": "出力形式",
   "outputFormatInfoContent": "MP4 → 汎用、最高の互換性\nMKV → 提供する全コーデックに対応する柔軟なコンテナ\nMOV → Apple/QuickTimeワークフロー\nAVI → Xvidを使うレガシー形式\nMPEG-TS → テレビ・配信用トランスポートストリーム\nWebM → VP9とOpusまたはVorbisを使う最新Web形式\n\n互換性のない形式は薄く表示されます。選択すると、既定の映像コーデックと、必要に応じて対応する音声コーデックが自動的に設定されます。",
   "compatibleFormatsHint": "{videoCodec} + {audioCodec} の対応形式: {formats}",

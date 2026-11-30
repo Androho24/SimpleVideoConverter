@@ -513,6 +513,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get audioChannelOriginal => '原始';
 
   @override
+  String get audioChannelStereo => '立体声';
+
+  @override
+  String get audioChannelMono => '单声道';
+
+  @override
   String get targetBitrateLabel => '目标码率';
 
   @override
@@ -1198,6 +1204,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get audioChannelOriginal => '原始';
+
+  @override
+  String get audioChannelStereo => '立體聲';
+
+  @override
+  String get audioChannelMono => '單聲道';
 
   @override
   String get targetBitrateLabel => '目標位元率';

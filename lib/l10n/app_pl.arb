@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Kanały audio",
   "audioChannelsInfoContent": "Oryginalne → zachowaj układ kanałów źródłowych\nStereo → 2.0 (w razie potrzeby zredukuj miks)\nMono → 1 kanał (najmniejszy plik)\n5.1 → 6-kanałowy dźwięk przestrzenny (tylko dla źródeł przestrzennych)\n\nDownmixing (np. 5.1 → Stereo) jest obsługiwany. Upmixing nie jest dostępny.",
   "audioChannelOriginal": "Oryginalne",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Docelowa przepływność",
   "targetBitrateInfoTitle": "Docelowa przepływność",

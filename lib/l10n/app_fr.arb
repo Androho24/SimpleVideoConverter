@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Canaux audio",
   "audioChannelsInfoContent": "Original → conserver la configuration des canaux source\nStéréo → 2.0 (mixage vers le bas si nécessaire)\nMono → 1 canal (fichier le plus petit)\n5.1 → son surround 6 canaux (uniquement pour les sources surround)\n\nLe mixage vers le bas (par ex. 5.1 → Stéréo) est pris en charge. Le mixage vers le haut n'est pas proposé.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Stéréo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Débit binaire cible",
   "targetBitrateInfoTitle": "Débit binaire cible",

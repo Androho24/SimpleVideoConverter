@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Äänikanavat",
   "audioChannelsInfoContent": "Alkuperäinen → säilytä alkuperäinen kanavajako\nStereo → 2.0 (kanavien vähennys tarvittaessa)\nMono → 1 kanava (pienin tiedosto)\n5.1 → 6-kanavainen tilaääni (vain tilaäänilähteille)\n\nKanavien vähentämistä (esim. 5.1 → Stereo) tuetaan. Kanavien lisäämistä ei ole tarjolla.",
   "audioChannelOriginal": "Alkup.",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Tavoitebittinopeus",
   "targetBitrateInfoTitle": "Tavoitebittinopeus",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → voimakas pakkaus, viestisovellukset\n4–8 Mbps → tavallinen/hyvä laatu tarkkuudella 1080p\n12 Mbps → hyvä laatu tarkkuudella 1080p / heikko laatu tarkkuudella 4K\n20 Mbps → 4K-suoratoistolaatu\n\nOma arvo: käytä kynäkuvaketta (500–100000 kbps)\n\nToisin kuin CRF-tilassa, laatu voi vaihdella kohtauksittain. CRF tuottaa parempia tuloksia samalla tiedostokoolla.",

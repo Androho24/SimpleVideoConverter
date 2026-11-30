@@ -528,6 +528,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get audioChannelOriginal => 'Original';
 
   @override
+  String get audioChannelStereo => 'Estéreo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Taxa de bits de destino';
 
   @override
@@ -1242,6 +1248,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get audioChannelOriginal => 'Original';
+
+  @override
+  String get audioChannelStereo => 'Estéreo';
+
+  @override
+  String get audioChannelMono => 'Mono';
 
   @override
   String get targetBitrateLabel => 'Taxa de bits alvo';

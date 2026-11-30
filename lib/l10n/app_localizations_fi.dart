@@ -526,6 +526,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get audioChannelOriginal => 'Alkup.';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Tavoitebittinopeus';
 
   @override

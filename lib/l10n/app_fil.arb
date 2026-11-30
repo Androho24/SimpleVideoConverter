@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Mga channel ng audio",
   "audioChannelsInfoContent": "Orihinal → panatilihin ang ayos ng mga channel ng orihinal na audio\nStereo → 2.0 (bawasan ang mga channel kung kailangan)\nMono → 1 channel (pinakamaliit na file)\n5.1 → surround na may 6 na channel (para lang sa orihinal na surround audio)\n\nPuwedeng bawasan ang mga channel (hal. 5.1 → Stereo). Hindi puwedeng dagdagan ang mga channel.",
   "audioChannelOriginal": "Orihinal",
+  "audioChannelStereo": "Stereo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Target na Bitrate",
   "targetBitrateInfoTitle": "Target na Bitrate",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → matinding compression, mga messaging app\n4–8 Mbps → karaniwan/magandang kalidad sa 1080p\n12 Mbps → mataas na kalidad sa 1080p / mababang kalidad sa 4K\n20 Mbps → kalidad para sa 4K streaming\n\nSariling halaga: gamitin ang icon na lapis (500–100000 kbps)\n\nHindi gaya ng CRF, maaaring mag-iba ang kalidad depende sa eksena. Gamitin ang CRF para sa mas magandang resulta sa parehong laki ng file.",

@@ -175,6 +175,8 @@
   "audioChannelsLabel": "Canales de audio",
   "audioChannelsInfoContent": "Original → mantener la disposición de canales de la fuente\nEstéreo → 2.0 (mezcla descendente si es necesario)\nMono → 1 canal (archivo más pequeño)\n5.1 → sonido envolvente de 6 canales (solo para fuentes envolventes)\n\nLa mezcla descendente (p. ej., 5.1 → estéreo) es compatible. No se ofrece mezcla ascendente.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Estéreo",
+  "audioChannelMono": "Mono",
 
   "targetBitrateLabel": "Velocidad de bits de destino",
   "targetBitrateInfoTitle": "Velocidad de bits de destino",

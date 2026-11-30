@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Canales de audio",
   "audioChannelsInfoContent": "Original → conservar la distribución de canales original\nEstéreo → 2.0 (reducir canales si es necesario)\nMono → 1 canal (archivo más pequeño)\n5.1 → sonido envolvente de 6 canales (solo si el audio original es envolvente)\n\nSe admite la reducción de canales (p. ej., 5.1 → Estéreo). No se ofrece la ampliación de canales.",
   "audioChannelOriginal": "Original",
+  "audioChannelStereo": "Estéreo",
+  "audioChannelMono": "Mono",
   "targetBitrateLabel": "Tasa de bits objetivo",
   "targetBitrateInfoTitle": "Tasa de bits objetivo",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → compresión alta, aplicaciones de mensajería\n4–8 Mbps → calidad estándar/buena a 1080p\n12 Mbps → calidad alta a 1080p / calidad baja a 4K\n20 Mbps → calidad de streaming en 4K\n\nValor personalizado: usa el ícono del lápiz (500–100000 kbps)\n\nA diferencia de CRF, la calidad puede variar según la escena. Usa CRF para obtener mejores resultados con el mismo tamaño de archivo.",

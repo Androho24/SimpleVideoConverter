@@ -527,6 +527,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get audioChannelOriginal => 'Oryginalne';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Docelowa przepływność';
 
   @override

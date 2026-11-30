@@ -528,6 +528,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get audioChannelOriginal => 'Исходный';
 
   @override
+  String get audioChannelStereo => 'Стерео';
+
+  @override
+  String get audioChannelMono => 'Моно';
+
+  @override
   String get targetBitrateLabel => 'Целевой битрейт';
 
   @override

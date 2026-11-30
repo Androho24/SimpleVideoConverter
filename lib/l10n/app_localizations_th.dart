@@ -520,6 +520,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get audioChannelOriginal => 'ต้นฉบับ';
 
   @override
+  String get audioChannelStereo => 'สเตอริโอ';
+
+  @override
+  String get audioChannelMono => 'โมโน';
+
+  @override
   String get targetBitrateLabel => 'เป้าหมายบิตเรต';
 
   @override

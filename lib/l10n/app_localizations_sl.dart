@@ -527,6 +527,12 @@ class AppLocalizationsSl extends AppLocalizations {
   String get audioChannelOriginal => 'Izvirno';
 
   @override
+  String get audioChannelStereo => 'Stereo';
+
+  @override
+  String get audioChannelMono => 'Mono';
+
+  @override
   String get targetBitrateLabel => 'Ciljna bitna hitrost';
 
   @override

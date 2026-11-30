@@ -156,6 +156,8 @@
   "audioChannelsLabel": "Hangcsatornák",
   "audioChannelsInfoContent": "Eredeti → a forrás csatornakiosztásának megtartása\nSztereó → 2.0 (szükség esetén lekeveréssel)\nMonó → 1 csatorna (a legkisebb fájl)\n5.1 → 6 csatornás térhangzás (csak térhatású hangforrásoknál)\n\nA lekeverés (pl. 5.1 → Sztereó) támogatott. Több csatornára keverés nem érhető el.",
   "audioChannelOriginal": "Eredeti",
+  "audioChannelStereo": "Sztereó",
+  "audioChannelMono": "Monó",
   "targetBitrateLabel": "Célbitráta",
   "targetBitrateInfoTitle": "Célbitráta",
   "targetBitrateInfoContent": "500 kbps–2 Mbps → erős tömörítés, üzenetküldő alkalmazásokhoz\n4–8 Mbps → szokásos/jó minőség 1080p felbontásnál\n12 Mbps → magas minőség 1080p / alacsony minőség 4K felbontásnál\n20 Mbps → 4K streamingminőség\n\nEgyéni érték: használd a ceruza ikont (500–100000 kbps)\n\nA CRF-től eltérően a minőség jelenetenként változhat. Azonos fájlméret mellett jobb eredményhez használd a CRF-et.",
