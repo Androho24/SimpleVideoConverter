@@ -723,4 +723,81 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Grauer Hintergrund';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count Videos · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Zuschneiden und Untertitel gibt es nur bei einem einzelnen Video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Einige Videos ließen sich nicht lesen und fehlen ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Nur die ersten $max Videos wurden übernommen.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Entfernen';
+
+  @override
+  String get batchAudioFolderTitle => 'Audiodateien speichern';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Wähle einen Ordner für die Audiodateien. Alle Dateien dieses Durchgangs werden dort gespeichert.';
+
+  @override
+  String get batchChooseFolder => 'Ordner wählen';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current von $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Video überspringen';
+
+  @override
+  String get batchCancelContent =>
+      'Bereits fertige Videos bleiben gespeichert.';
+
+  @override
+  String get batchStatusWaiting => 'Wartet';
+
+  @override
+  String get batchStatusSaved => 'Gespeichert';
+
+  @override
+  String get batchStatusFailed => 'Fehlgeschlagen';
+
+  @override
+  String get batchStatusSkipped => 'Übersprungen';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved von $total gespeichert';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Originale löschen';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originale in den Papierkorb verschoben — dort lassen sie sich wiederherstellen.';
+
+  @override
+  String get batchStatusNoAudio => 'Kein Ton';
+
+  @override
+  String get noAudioTrack => 'Dieses Video hat keine Tonspur.';
+
+  @override
+  String get batchNoAudioTracks => 'Keines dieser Videos hat eine Tonspur.';
 }

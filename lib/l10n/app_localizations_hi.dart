@@ -720,4 +720,81 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'ग्रे बैकग्राउंड';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count वीडियो · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'ट्रिम करना और सबटाइटल सिर्फ़ एक वीडियो के लिए उपलब्ध हैं।';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'कुछ वीडियो पढ़े नहीं जा सके और छोड़ दिए गए ($count)।';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'सिर्फ़ पहले $max वीडियो जोड़े गए।';
+  }
+
+  @override
+  String get batchRemoveVideo => 'हटाएँ';
+
+  @override
+  String get batchAudioFolderTitle => 'ऑडियो फ़ाइलें सेव करें';
+
+  @override
+  String get batchAudioFolderContent =>
+      'ऑडियो फ़ाइलों के लिए एक फ़ोल्डर चुनें। इस बैच की सभी फ़ाइलें वहीं सेव होंगी।';
+
+  @override
+  String get batchChooseFolder => 'फ़ोल्डर चुनें';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'वीडियो $current / $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'वीडियो छोड़ें';
+
+  @override
+  String get batchCancelContent => 'जो वीडियो पूरे हो चुके हैं, वे सेव रहेंगे।';
+
+  @override
+  String get batchStatusWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get batchStatusSaved => 'सेव हुआ';
+
+  @override
+  String get batchStatusFailed => 'विफल';
+
+  @override
+  String get batchStatusSkipped => 'छोड़ा गया';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$total में से $saved सेव हुए';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'मूल वीडियो हटाएँ';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'मूल वीडियो ट्रैश में भेजे गए — आप उन्हें वहाँ से वापस ला सकते हैं।';
+
+  @override
+  String get batchStatusNoAudio => 'ऑडियो नहीं';
+
+  @override
+  String get noAudioTrack => 'इस वीडियो में कोई ऑडियो ट्रैक नहीं है।';
+
+  @override
+  String get batchNoAudioTracks =>
+      'इनमें से किसी भी वीडियो में ऑडियो ट्रैक नहीं है।';
 }

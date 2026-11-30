@@ -724,6 +724,83 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Fundo cinzento';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count vídeos · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'O corte e as legendas só estão disponíveis para um único vídeo.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Alguns vídeos não puderam ser lidos e foram excluídos ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Só foram adicionados os primeiros $max vídeos.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Remover';
+
+  @override
+  String get batchAudioFolderTitle => 'Guardar ficheiros de áudio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Escolha uma pasta para os ficheiros de áudio. Todos os ficheiros deste lote serão guardados lá.';
+
+  @override
+  String get batchChooseFolder => 'Escolher pasta';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Vídeo $current de $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Saltar vídeo';
+
+  @override
+  String get batchCancelContent =>
+      'Os vídeos já concluídos continuam guardados.';
+
+  @override
+  String get batchStatusWaiting => 'Em espera';
+
+  @override
+  String get batchStatusSaved => 'Guardado';
+
+  @override
+  String get batchStatusFailed => 'Falhou';
+
+  @override
+  String get batchStatusSkipped => 'Ignorado';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved de $total guardados';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Eliminar originais';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originais movidos para o lixo — pode restaurá-los a partir daí.';
+
+  @override
+  String get batchStatusNoAudio => 'Sem áudio';
+
+  @override
+  String get noAudioTrack => 'Este vídeo não tem faixa de áudio.';
+
+  @override
+  String get batchNoAudioTracks => 'Nenhum destes vídeos tem faixa de áudio.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1445,4 +1522,80 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get subtitleBackgroundTitle => 'Fundo cinza';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count vídeos · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'O corte e as legendas só estão disponíveis para um único vídeo.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Alguns vídeos não puderam ser lidos e foram deixados de fora ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Apenas os primeiros $max vídeos foram adicionados.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Remover';
+
+  @override
+  String get batchAudioFolderTitle => 'Salvar arquivos de áudio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Escolha uma pasta para os arquivos de áudio. Todos os arquivos deste lote serão salvos nela.';
+
+  @override
+  String get batchChooseFolder => 'Escolher pasta';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Vídeo $current de $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Pular vídeo';
+
+  @override
+  String get batchCancelContent => 'Os vídeos já concluídos continuam salvos.';
+
+  @override
+  String get batchStatusWaiting => 'Aguardando';
+
+  @override
+  String get batchStatusSaved => 'Salvo';
+
+  @override
+  String get batchStatusFailed => 'Falhou';
+
+  @override
+  String get batchStatusSkipped => 'Pulado';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved de $total salvos';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Excluir originais';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originais movidos para a lixeira — você pode restaurá-los por lá.';
+
+  @override
+  String get batchStatusNoAudio => 'Sem áudio';
+
+  @override
+  String get noAudioTrack => 'Este vídeo não tem faixa de áudio.';
+
+  @override
+  String get batchNoAudioTracks => 'Nenhum destes vídeos tem faixa de áudio.';
 }

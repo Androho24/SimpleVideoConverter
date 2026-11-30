@@ -723,4 +723,81 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Сірий фон';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Відео: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Обрізання та субтитри доступні лише для одного відео.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Деякі відео не вдалося прочитати, їх пропущено ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Додано лише перші відео (не більше $max).';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Прибрати';
+
+  @override
+  String get batchAudioFolderTitle => 'Зберегти аудіофайли';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Виберіть папку для аудіофайлів. Усі файли з цієї серії буде збережено туди.';
+
+  @override
+  String get batchChooseFolder => 'Вибрати папку';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Відео $current з $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Пропустити відео';
+
+  @override
+  String get batchCancelContent => 'Уже готові відео залишаться збереженими.';
+
+  @override
+  String get batchStatusWaiting => 'Очікує';
+
+  @override
+  String get batchStatusSaved => 'Збережено';
+
+  @override
+  String get batchStatusFailed => 'Помилка';
+
+  @override
+  String get batchStatusSkipped => 'Пропущено';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Збережено $saved з $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Видалити оригінали';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Оригінали переміщено до кошика — звідти їх можна відновити.';
+
+  @override
+  String get batchStatusNoAudio => 'Без звуку';
+
+  @override
+  String get noAudioTrack => 'У цьому відео немає звукової доріжки.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'У жодному з цих відео немає звукової доріжки.';
 }

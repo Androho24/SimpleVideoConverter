@@ -15,12 +15,18 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:video_player/video_player.dart';
 
 import '../l10n/app_localizations.dart';
+import '../models/batch_video.dart';
 import '../models/burn_in_subtitle.dart';
 import '../models/expert_settings.dart';
 import '../models/quality_option.dart';
 import '../models/video_metadata.dart';
+import '../screens/batch_conversion_screen.dart';
 import '../screens/conversion_screen.dart';
 import '../screens/settings_screen.dart';
+import '../services/ad_config.dart';
+import '../services/batch_conversion_controller.dart';
+import '../services/batch_planner.dart';
+import '../services/conversion_job_builder.dart';
 import '../services/ffmpeg_codec_options.dart';
 import '../services/gallery_service.dart';
 import '../services/hardware_encoder_service.dart';
@@ -31,10 +37,10 @@ import '../services/preferences_service.dart';
 import '../services/pro_prompt_service.dart';
 import '../services/review_service.dart';
 import '../services/subtitle_service.dart';
-import '../services/video_quality_scale.dart';
 import '../services/video_scale_service.dart';
 import '../services/video_source.dart';
 import '../widgets/app_header.dart';
+import '../widgets/batch_video_list.dart';
 import '../widgets/convert_section.dart';
 import '../widgets/expert_controls.dart';
 import '../widgets/quality_selector.dart';
@@ -85,6 +91,24 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   bool _isPickingSubtitle = false;
   VideoPlayerController? _playerController;
   Timer? _seekDebounce;
+
+  /// Batch: mindestens zwei Videos. Dann sind [_videoSource] und [_metadata]
+  /// leer, und die Einstellungen arbeiten mit [_batchMetadata].
+  List<BatchVideo> _batchVideos = const [];
+
+  /// Stellvertreter für die Einstellungs-Widgets (BatchPlanner). Einmal pro
+  /// Auswahl gebaut, nicht pro build: ExpertControls setzt seine Maße zurück,
+  /// sobald sich das Metadaten-Objekt ändert.
+  VideoMetadata? _batchMetadata;
+
+  bool get _isBatch => _batchVideos.length > 1;
+
+  /// Metadaten, nach denen sich die Einstellungs-Oberfläche richtet.
+  VideoMetadata? get _settingsMetadata => _isBatch ? _batchMetadata : _metadata;
+
+  /// Quellen, deren Leseberechtigung bleiben muss.
+  List<String> get _loadedSources =>
+      _isBatch ? [for (final v in _batchVideos) v.source] : [?_videoSource];
 
   @override
   void initState() {
@@ -288,24 +312,22 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _loadProgress = null;
     });
 
-    final String? source;
-    String? displayName;
-    String? trashUri;
+    final PickedVideos? picked;
     try {
       if (Platform.isAndroid) {
-        final picked = await GalleryService.pickVideo(
+        picked = await GalleryService.pickVideos(
           onCopyProgress: (fraction) {
             if (mounted) setState(() => _loadProgress = fraction);
           },
         );
         if (mounted) setState(() => _loadProgress = null);
-        source = picked?.source;
-        displayName = picked?.displayName;
-        trashUri = picked?.trashUri;
       } else {
-        source = (await ImagePicker().pickVideo(
+        final path = (await ImagePicker().pickVideo(
           source: ImageSource.gallery,
         ))?.path;
+        picked = path == null
+            ? null
+            : PickedVideos(videos: [PickedVideo(source: path)]);
       }
     } catch (_) {
       // Die Auswahl kann scheitern, wenn sich die gewählte Datei nicht lesen
@@ -313,12 +335,213 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _stopLoadingWithError();
       return;
     }
-    if (source == null) {
+    if (picked == null) {
       setState(() => _isLoading = false);
       return;
     }
+    if (mounted && picked.truncated) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.batchTruncated(picked.videos.length + picked.failedCount),
+          ),
+        ),
+      );
+    }
 
-    await _loadAndReleaseOtherVideos(source, displayName, trashUri);
+    if (picked.videos.length == 1) {
+      final video = picked.videos.single;
+      await _loadAndReleaseOtherVideos(
+        video.source,
+        video.displayName,
+        video.trashUri,
+      );
+      _showUnreadableHint(picked.failedCount);
+      return;
+    }
+    try {
+      await _loadBatch(picked.videos, unreadable: picked.failedCount);
+    } finally {
+      if (Platform.isAndroid) {
+        unawaited(GalleryService.releaseVideoAccess(keep: _loadedSources));
+      }
+    }
+  }
+
+  /// „Nur Audio“ ohne Tonspur: FFmpeg schiede mit „Output file does not
+  /// contain any stream“, deshalb gar nicht erst starten.
+  void _showNoAudioHint(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: Colors.orange),
+    );
+  }
+
+  void _showUnreadableHint(int count) {
+    if (count <= 0 || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.batchUnreadable(count)),
+        backgroundColor: Colors.orange,
+      ),
+    );
+  }
+
+  /// Liest alle Videos einer Mehrfachauswahl per FFprobe. Nicht lesbare
+  /// fallen heraus; bleibt nur eines übrig, läuft es als Einzelvideo mit
+  /// Vorschau und Trimmen.
+  Future<void> _loadBatch(
+    List<PickedVideo> picked, {
+    required int unreadable,
+  }) async {
+    final loaded = <BatchVideo>[];
+    var failed = unreadable;
+    for (final video in picked) {
+      VideoMetadata meta;
+      try {
+        meta = await _extractMetadata(video.source);
+      } catch (_) {
+        meta = const VideoMetadata(durationMs: 0, width: 0, height: 0);
+      }
+      if (meta.durationMs == 0 || meta.width == 0 || meta.height == 0) {
+        failed++;
+        continue;
+      }
+      loaded.add(
+        BatchVideo(
+          source: video.source,
+          displayName: video.displayName,
+          trashUri: video.trashUri,
+          metadata: meta,
+        ),
+      );
+    }
+    if (!mounted) return;
+    if (loaded.isEmpty) {
+      _stopLoadingWithError();
+      return;
+    }
+    if (loaded.length == 1) {
+      final video = loaded.single;
+      await _loadPickedVideo(video.source, video.displayName, video.trashUri);
+      _showUnreadableHint(failed);
+      return;
+    }
+
+    _showBatch(loaded);
+    _showUnreadableHint(failed);
+    await _maybeShowCpuWarning(BatchPlanner.totalDurationMs(loaded));
+    final representative = _batchMetadata;
+    if (representative != null) await _maybeShowHdrCodecHint(representative);
+  }
+
+  /// Wechselt in die Batch-Ansicht. Ein geladenes Einzelvideo samt Vorschau
+  /// und Untertitel fällt weg: Beides gehört zu genau einem Video.
+  void _showBatch(List<BatchVideo> videos) {
+    final oldController = _playerController;
+    final representative = BatchPlanner.representativeMetadata(videos);
+    final quality = _adjustedQualityIndex(representative);
+    setState(() {
+      _isLoading = false;
+      _videoSource = null;
+      _videoDisplayName = null;
+      _originalTrashUri = null;
+      _metadata = null;
+      _playerController = null;
+      _batchVideos = videos;
+      _batchMetadata = representative;
+      _trimStart = 0.0;
+      _trimEnd = 1.0;
+      _isMuted = false;
+      _selectedQualityIndex = quality;
+    });
+    oldController?.dispose();
+    _removeSubtitle();
+    _updateEstimatedSize();
+  }
+
+  void _clearBatch() {
+    _batchVideos = const [];
+    _batchMetadata = null;
+  }
+
+  /// Nimmt ein Video aus der Liste. Bleibt nur eines, wird es wie ein
+  /// einzeln gewähltes geladen (Vorschau, Trimmen, Untertitel).
+  Future<void> _removeBatchVideo(int index) async {
+    final remaining = [..._batchVideos]..removeAt(index);
+    await _replaceBatch(remaining);
+  }
+
+  Future<void> _replaceBatch(List<BatchVideo> remaining) async {
+    if (remaining.length >= 2) {
+      final representative = BatchPlanner.representativeMetadata(remaining);
+      setState(() {
+        _batchVideos = remaining;
+        _batchMetadata = representative;
+        _selectedQualityIndex = _adjustedQualityIndex(representative);
+      });
+      _updateEstimatedSize();
+    } else if (remaining.length == 1) {
+      final video = remaining.single;
+      setState(() {
+        _isLoading = true;
+        _loadProgress = null;
+      });
+      await _loadAndReleaseOtherVideos(
+        video.source,
+        video.displayName,
+        video.trashUri,
+      );
+      return;
+    } else {
+      setState(_clearBatch);
+    }
+    if (Platform.isAndroid) {
+      unawaited(GalleryService.releaseVideoAccess(keep: _loadedSources));
+    }
+  }
+
+  /// Nach „Originale löschen“ im Batch: Direkt gelesene Videos gibt es nicht
+  /// mehr, Kopien im Cache bleiben konvertierbar, nur ohne Löschen-Verweis.
+  void _onBatchOriginalsTrashed(List<String> trashUris) {
+    if (!mounted || !_isBatch) return;
+    final trashed = trashUris.toSet();
+    final remaining = <BatchVideo>[
+      for (final v in _batchVideos)
+        if (!trashed.contains(v.trashUri))
+          v
+        else if (!VideoSource.isContentUri(v.source))
+          BatchVideo(
+            source: v.source,
+            displayName: v.displayName,
+            metadata: v.metadata,
+          ),
+    ];
+    unawaited(_replaceBatch(remaining));
+  }
+
+  /// Gewählte Qualitätsstufe, gekappt auf das, was die Quelle hergibt.
+  int _adjustedQualityIndex(VideoMetadata meta) {
+    final videoShortSide = VideoScaleService.sourceShortSide(
+      meta.width,
+      meta.height,
+    );
+    final selectableShortSide = max(
+      videoShortSide,
+      qualityOptions.last.shortSide,
+    );
+    int adjustedQualityIndex = _selectedQualityIndex;
+    if (qualityOptions[_selectedQualityIndex].shortSide > selectableShortSide) {
+      final firstValid = qualityOptions.indexWhere(
+        (q) => q.shortSide <= selectableShortSide,
+      );
+      if (firstValid != -1) adjustedQualityIndex = firstValid;
+    }
+    if (adjustedQualityIndex != _selectedQualityIndex) {
+      PreferencesService.setLastQualityIndex(adjustedQualityIndex);
+    }
+    return adjustedQualityIndex;
   }
 
   Future<void> _loadAndReleaseOtherVideos(
@@ -332,7 +555,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       // Hält nur die Berechtigung des Videos, das jetzt geladen ist — beim
       // abgelehnten neuen Video also weiter die des alten.
       if (Platform.isAndroid) {
-        unawaited(GalleryService.releaseVideoAccess(keep: _videoSource));
+        unawaited(GalleryService.releaseVideoAccess(keep: _loadedSources));
       }
     }
   }
@@ -412,26 +635,10 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     // nächsten landen. Wer sie vor dem ersten Video wählt, behält sie.
     final replacesVideo = _videoSource != null;
 
-    final videoShortSide = VideoScaleService.sourceShortSide(
-      meta.width,
-      meta.height,
-    );
-    final selectableShortSide = max(
-      videoShortSide,
-      qualityOptions.last.shortSide,
-    );
-    int adjustedQualityIndex = _selectedQualityIndex;
-    if (qualityOptions[_selectedQualityIndex].shortSide > selectableShortSide) {
-      final firstValid = qualityOptions.indexWhere(
-        (q) => q.shortSide <= selectableShortSide,
-      );
-      if (firstValid != -1) adjustedQualityIndex = firstValid;
-    }
-    if (adjustedQualityIndex != _selectedQualityIndex) {
-      PreferencesService.setLastQualityIndex(adjustedQualityIndex);
-    }
+    final adjustedQualityIndex = _adjustedQualityIndex(meta);
 
     setState(() {
+      _clearBatch();
       _isLoading = false;
       _videoSource = source;
       _videoDisplayName = displayName;
@@ -572,6 +779,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       width: displayWidth,
       height: displayHeight,
       audioChannels: audioChannels,
+      hasAudio: audioStream != null,
       hdrTransfer: VideoScaleService.hdrTransfer(
         videoProperties?['color_transfer'],
       ),
@@ -582,19 +790,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   // HDR
   // -------------------------------------------------------------------------
 
-  /// Der Codec, mit dem im Normal-Modus tatsächlich encodiert wird: bei einer
-  /// HDR-Quelle weicht H.264 auf H.265 aus, sonst bliebe nur Tonemapping nach
-  /// SDR. Nur für den laufenden Auftrag — die Einstellung wird nicht verändert.
-  String _hdrCodecFor(String preferredCodec) {
-    if (!_metadata!.isHdr) return preferredCodec;
-    if (FfmpegCodecOptions.supportsHdr(preferredCodec)) return preferredCodec;
-    return PreferencesService.videoCodecH265;
-  }
-
-  /// Bleibt die Quelle bei diesem Codec in HDR, statt getonemappt zu werden?
-  bool _keepsHdr(String codec) =>
-      _metadata!.isHdr && FfmpegCodecOptions.supportsHdr(codec);
-
+  /// Den Codec-Wechsel selbst macht `ConversionJobBuilder.normalVideoCodec`.
   /// Weist auf den automatischen Codec-Wechsel hin, sobald ein HDR-Video
   /// geladen wird und die Einstellung ihn nicht halten könnte.
   Future<void> _maybeShowHdrCodecHint(VideoMetadata meta) async {
@@ -740,7 +936,26 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     unawaited(SubtitleService.delete(subtitle));
   }
 
+  NormalConversionSettings _normalSettings(String videoCodec) =>
+      NormalConversionSettings(
+        quality: qualityOptions[_selectedQualityIndex],
+        videoCodec: videoCodec,
+        muted: _isMuted,
+        audioOnly: _isAudioOnly,
+      );
+
   void _updateEstimatedSize() {
+    if (_isBatch) {
+      setState(
+        () => _estimatedSizeMb = BatchPlanner.estimateMegabytes(
+          videos: _batchVideos,
+          expertMode: _isExpertMode,
+          expert: _expertSettings,
+          normal: _normalSettings(_videoCodec),
+        ),
+      );
+      return;
+    }
     if (_metadata == null) return;
     final durationSec =
         (_trimEnd - _trimStart) * _metadata!.durationMs / 1000.0;
@@ -809,13 +1024,126 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     return false;
   }
 
+  /// Ordner für die Audiodateien eines Batches; null bei Abbruch.
+  Future<String?> _chooseAudioFolder() async {
+    final l = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.batchAudioFolderTitle),
+        content: Text(l.batchAudioFolderContent),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.batchChooseFolder),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return null;
+    try {
+      return await GalleryService.pickOutputFolder();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Startet die Batch-Konvertierung mit den aktuellen Einstellungen. Den
+  /// Befehl baut der Controller pro Video selbst (ConversionJobBuilder).
+  Future<void> _convertBatch() async {
+    if (_isConverting) return;
+    final audioOnly = _isExpertMode ? _expertSettings.audioOnly : _isAudioOnly;
+    // Einzelne Videos ohne Ton überspringt der Controller; hat keines Ton,
+    // gar nicht erst nach dem Zielordner fragen.
+    if (audioOnly && !_batchVideos.any((v) => v.metadata.hasAudio)) {
+      _showNoAudioHint(AppLocalizations.of(context)!.batchNoAudioTracks);
+      return;
+    }
+    setState(() => _isConverting = true);
+    // Wie beim Einzelvideo vorladen, aber mit der Batch-Einheit; Pro-Nutzer
+    // überspringt der Preloader.
+    NativeAdPreloader.preload(
+      Theme.of(context).brightness,
+      adUnitId: AdConfig.nativeBatchAdUnitId,
+    );
+
+    if (!await _checkStorage()) {
+      if (mounted) setState(() => _isConverting = false);
+      return;
+    }
+
+    String? audioFolder;
+    if (audioOnly) {
+      audioFolder = await _chooseAudioFolder();
+      if (audioFolder == null) {
+        if (mounted) setState(() => _isConverting = false);
+        return;
+      }
+    }
+    if (!mounted) return;
+    final convertedPrefix = AppLocalizations.of(context)!.convertedPrefix;
+    // Wie beim Einzelvideo: Die HDR-Ausweichregel greift pro Video im
+    // Builder, die gespeicherte Einstellung bleibt unangetastet.
+    final preferredCodec = await PreferencesService.getVideoCodec();
+    final showAd = !await PreferencesService.getIsPro();
+    final controller = BatchConversionController(
+      videos: _batchVideos,
+      expertMode: _isExpertMode,
+      expert: _expertSettings,
+      normal: _normalSettings(preferredCodec),
+      convertedPrefix: convertedPrefix,
+      audioFolder: audioFolder,
+    );
+
+    await _requestNotificationPermission();
+
+    if (!mounted) {
+      controller.dispose();
+      return;
+    }
+    _conversionRunning = true;
+    setState(() => _isConverting = false);
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => BatchConversionScreen(
+          controller: controller,
+          showAd: showAd,
+          onOriginalsTrashed: _onBatchOriginalsTrashed,
+        ),
+      ),
+    );
+    _conversionRunning = false;
+    // Ein Batch zählt als eine Konvertierung, damit Bewertungs- und
+    // Pro-Hinweis nicht nach einem einzigen großen Batch auf einmal kommen.
+    if (controller.savedCount > 0) {
+      unawaited(ReviewService.recordSuccessfulConversion());
+    }
+    controller.dispose();
+    if (audioFolder != null) {
+      unawaited(GalleryService.releaseFolderAccess(audioFolder));
+    }
+    if (mounted) await _maybeShowEngagementPrompts();
+  }
+
   Future<void> _convertVideo() async {
+    if (_isBatch) return _convertBatch();
     if (_isConverting) return;
     final source = _videoSource;
     if (source == null || _metadata == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(AppLocalizations.of(context)!.noVideoLoaded)),
       );
+      return;
+    }
+    final audioOnly = _isExpertMode ? _expertSettings.audioOnly : _isAudioOnly;
+    if (audioOnly && !_metadata!.hasAudio) {
+      _showNoAudioHint(AppLocalizations.of(context)!.noAudioTrack);
       return;
     }
     setState(() => _isConverting = true);
@@ -853,21 +1181,9 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     final convertedPrefix = AppLocalizations.of(context)!.convertedPrefix;
 
     final cacheDir = await ConversionScreen.getCacheDir();
-    // Im Normal-Modus weicht eine HDR-Quelle auf H.265 aus, damit die Farben
-    // erhalten bleiben statt nach SDR getonemappt zu werden. Gilt nur für
-    // dieses Video — die gespeicherte Codec-Einstellung bleibt unangetastet.
-    // Im Expertenmodus zählt die ausdrückliche Wahl des Nutzers.
-    final selectedVideoCodec = _hdrCodecFor(
-      await PreferencesService.getVideoCodec(),
-    );
-    final videoEncoder = FfmpegCodecOptions.videoEncoder(selectedVideoCodec);
-    final startSec = _trimStart * _metadata!.durationMs / 1000.0;
-    final endSec = _trimEnd * _metadata!.durationMs / 1000.0;
-    // Länge der Ausgabe, nicht der Quelle: Mit -ss/-to hinter -i beginnt die
-    // Zeit in FFmpegs Statistik bei 0 und endet bei endSec - startSec. Mit
-    // der vollen Länge blieben Fortschritt, Restzeit und Hochrechnung der
-    // Endgröße beim Trimmen um den Faktor Gesamt/Ausschnitt daneben.
-    final totalDurationMs = (endSec - startSec) * 1000.0;
+    final metadata = _metadata!;
+    final startSec = _trimStart * metadata.durationMs / 1000.0;
+    final endSec = _trimEnd * metadata.durationMs / 1000.0;
     final subtitleAsTrack =
         subtitle != null &&
         _expertSettings.effectiveSubtitleMode == SubtitleMode.track;
@@ -909,188 +1225,47 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       );
       return;
     }
-
-    final String command;
-    final String outputPath;
-    // Videos tragen den Namen des Originals, weil Gal ihn in die Galerie
-    // übernimmt. Audio geht über den Speichern-Dialog mit defaultFileName.
-    final videoBaseName = OutputFileName.baseName(_videoDisplayName ?? source);
-    // Nur gesetzt, wenn der Auftrag über den Hardware-Encoder läuft: derselbe
-    // Auftrag mit libx265, falls MediaCodec auf dem Gerät scheitert.
-    String? fallbackCommand;
-
-    if (_isExpertMode) {
-      final expert = _expertSettings;
-      if (expert.audioOnly) {
-        // ── Expert: nur Audio extrahieren ─────────────────────────────────
-        final ext = FfmpegCodecOptions.audioOnlyExtension(expert.audioCodec);
-        outputPath =
-            '${cacheDir.path}/converted_${DateTime.now().millisecondsSinceEpoch}.$ext';
-        final encoderName = FfmpegCodecOptions.audioEncoder(expert.audioCodec);
-        final channelOptAudio = expert.audioChannels > 0
-            ? '-ac ${expert.audioChannels}'
-            : '';
-        command =
-            '-i $inputArg -ss $startSec -to $endSec '
-            '-vn -c:a $encoderName -b:a ${expert.audioBitrate}k $channelOptAudio -y "$outputPath"';
-      } else {
-        // ── Expert: Video konvertieren ────────────────────────────────────
-        outputPath = '${cacheDir.path}/$videoBaseName.${expert.container}';
-        final scaleGraph = VideoScaleService.expertGraph(
-          width: expert.width,
-          height: expert.height,
-          fitMode: expert.fitMode,
-          sourceWidth: _metadata!.width,
-          sourceHeight: _metadata!.height,
-        );
-        final keepsHdr = _keepsHdr(expert.videoCodec);
-        final (frameWidth, frameHeight) =
-            OutputSizeEstimator.expertOutputDimensions(_metadata!, expert);
-        final vfFilter = VideoScaleService.filterArgument(
-          scaleGraph,
-          hdrTransfer: keepsHdr ? null : _metadata!.hdrTransfer,
-          subtitleFilter: subtitle == null || subtitleAsTrack
-              ? null
-              : VideoScaleService.subtitleGraph(
-                  subtitle.path,
-                  subtitle.format,
-                  forceStyle: VideoScaleService.srtForceStyle(
-                    textSize: expert.subtitleTextSize,
-                    position: expert.subtitlePosition,
-                    background: expert.subtitleBackground,
-                    frameWidth: frameWidth,
-                    frameHeight: frameHeight,
-                  ),
-                ),
-        );
-        final pixelFormatOpt = keepsHdr
-            ? FfmpegCodecOptions.hdrArguments(_metadata!.hdrTransfer!)
-            : '-pix_fmt yuv420p';
-        final fpsOpt = expert.fps != 0 ? '-r ${expert.fps}' : '';
-        final encoderName = FfmpegCodecOptions.audioEncoder(expert.audioCodec);
-        final channelOpt = expert.audioChannels > 0
-            ? '-ac ${expert.audioChannels}'
-            : '';
-        final audioOpt = expert.audioBitrate == 0
-            ? '-an'
-            : '-c:a $encoderName -b:a ${expert.audioBitrate}k $channelOpt';
-        final hardware = FfmpegCodecOptions.usesHardwareEncoder(
-          codec: expert.videoCodec,
-          container: expert.container,
-          hardwareEncoder: expert.hardwareEncoder,
-          hdrSource: _metadata!.isHdr,
-        );
-        final codecTagOpt = FfmpegCodecOptions.codecTagArguments(
-          expert.videoCodec,
-          expert.container,
-        );
-        String buildCommand({required bool hardware, required String input}) {
-          final videoCodec = FfmpegCodecOptions.videoEncoder(
-            expert.videoCodec,
-            hardware: hardware,
-          );
-          // Der Hardware-Encoder kann nur Bitrate. Der Rückfall auf libx265
-          // behält dieselbe Zielbitrate, damit die Datei so groß wird wie
-          // erwartet.
-          final qualityOpt = FfmpegCodecOptions.videoQualityArguments(
-            codec: expert.videoCodec,
-            bitrateMode: expert.hardwareEncoder
-                ? 'bitrate'
-                : expert.bitrateMode,
-            crf: expert.crf,
-            targetBitrateKbps: expert.targetBitrateKbps,
-          );
-          final encoderOpt = hardware
-              ? FfmpegCodecOptions.hardwareEncoderArguments(fps: expert.fps)
-              : FfmpegCodecOptions.videoEncoderArguments(
-                  expert.videoCodec,
-                  hdr: keepsHdr,
-                );
-          final inputOpt = subtitleAsTrack
-              ? FfmpegCodecOptions.subtitleTrackArguments(
-                  input: input,
-                  subtitlePath: trackSubtitlePath!,
-                  startSec: startSec,
-                  endSec: endSec,
-                  container: expert.container,
-                  format: subtitle.format,
-                )
-              : '-i $input -ss $startSec -to $endSec';
-          return '$inputOpt $vfFilter '
-              '-c:v $videoCodec $codecTagOpt $encoderOpt $pixelFormatOpt '
-              '$qualityOpt $fpsOpt $audioOpt -y "$outputPath"';
-        }
-
-        command = buildCommand(hardware: hardware, input: inputArg);
-        if (hardware) {
-          // Der Ersatzlauf braucht einen eigenen saf-Verweis, den ersten hat
-          // der Hardware-Lauf beim Schließen verbraucht. Ohne ihn läuft der
-          // Auftrag eben ohne Rückfall.
-          try {
-            fallbackCommand = buildCommand(
-              hardware: false,
-              input: await VideoSource.ffmpegArgument(source),
-            );
-          } catch (_) {}
-        }
-      }
-    } else if (_isAudioOnly) {
-      // ── Normal: nur Audio extrahieren (MP3 192k) ────────────────────────
-      outputPath =
-          '${cacheDir.path}/converted_${DateTime.now().millisecondsSinceEpoch}.mp3';
-      command =
-          '-i $inputArg -ss $startSec -to $endSec '
-          '-vn -c:a libmp3lame -b:a 192k -y "$outputPath"';
-    } else {
-      // ── Normal: Video konvertieren ────────────────────────────────────
-      final quality = qualityOptions[_selectedQualityIndex];
-      outputPath = '${cacheDir.path}/$videoBaseName.mp4';
-      final keepsHdr = _keepsHdr(selectedVideoCodec);
-      final vfFilter = VideoScaleService.standardFilter(
-        quality.shortSide,
-        hdrTransfer: keepsHdr ? null : _metadata!.hdrTransfer,
-      );
-      final pixelFormatOpt = keepsHdr
-          ? FfmpegCodecOptions.hdrArguments(_metadata!.hdrTransfer!)
-          : '-pix_fmt yuv420p';
-      final audioOpt = _isMuted ? '-an' : '-c:a aac -b:a 128k';
-      // Die CRF-Werte der Qualitätsstufen sind auf x264 geeicht. H.265 braucht
-      // rund 5 Stufen mehr für dasselbe Bild, AV1 arbeitet auf einer anderen
-      // Skala (0–63) und wird deshalb umgerechnet.
-      final videoCrf = switch (selectedVideoCodec) {
-        PreferencesService.videoCodecH265 => (quality.crf + 5).clamp(0, 51),
-        PreferencesService.videoCodecAv1 => VideoQualityScale.convertCrf(
-          quality.crf,
-          fromCodec: PreferencesService.videoCodecH264,
-          toCodec: PreferencesService.videoCodecAv1,
-        ),
-        _ => quality.crf,
-      };
-      final codecTagOpt = FfmpegCodecOptions.codecTagArguments(
-        selectedVideoCodec,
-        'mp4',
-      );
-      final qualityOpt = FfmpegCodecOptions.videoQualityArguments(
-        codec: selectedVideoCodec,
-        bitrateMode: 'crf',
-        crf: videoCrf,
-        targetBitrateKbps: 0,
-      );
-      final encoderOpt = FfmpegCodecOptions.videoEncoderArguments(
-        selectedVideoCodec,
-        hdr: keepsHdr,
-      );
-      // Bewusst kein -r: die Bildrate der Quelle bleibt erhalten. Ein fester
-      // Wert würde bei 30-fps-Material jeden Frame verdoppeln — mehr Rechenzeit
-      // und größere Dateien ohne sichtbaren Gewinn.
-      command =
-          '-i $inputArg -ss $startSec -to $endSec $vfFilter '
-          '-c:v $videoEncoder $codecTagOpt $encoderOpt $pixelFormatOpt '
-          '$qualityOpt $audioOpt -y "$outputPath"';
+    // Der Ersatzlauf ohne Hardware-Encoder braucht einen eigenen saf-Verweis,
+    // den ersten hat der Hardware-Lauf beim Schließen verbraucht. Ohne ihn
+    // läuft der Auftrag eben ohne Rückfall.
+    String? fallbackInputArg;
+    if (ConversionJobBuilder.usesHardwareEncoder(
+      expertMode: _isExpertMode,
+      expert: _expertSettings,
+      metadata: metadata,
+    )) {
+      try {
+        fallbackInputArg = await VideoSource.ffmpegArgument(source);
+      } catch (_) {}
     }
 
-    final ext = outputPath.split('.').last;
-    final defaultFileName = '$convertedPrefix$videoBaseName.$ext';
+    // Im Normal-Modus weicht eine HDR-Quelle auf H.265 aus (im Builder), die
+    // gespeicherte Codec-Einstellung bleibt unangetastet. Im Expertenmodus
+    // zählt die ausdrückliche Wahl des Nutzers.
+    final preferredCodec = await PreferencesService.getVideoCodec();
+    // Videos tragen den Namen des Originals, weil Gal ihn in die Galerie
+    // übernimmt. Audio geht über den Speichern-Dialog mit defaultFileName.
+    final job = ConversionJobBuilder.build(
+      metadata: metadata,
+      expertMode: _isExpertMode,
+      expert: _expertSettings,
+      normal: NormalConversionSettings(
+        quality: qualityOptions[_selectedQualityIndex],
+        videoCodec: preferredCodec,
+        muted: _isMuted,
+        audioOnly: _isAudioOnly,
+      ),
+      input: inputArg,
+      fallbackInput: fallbackInputArg,
+      outputDir: cacheDir.path,
+      baseName: OutputFileName.baseName(_videoDisplayName ?? source),
+      convertedPrefix: convertedPrefix,
+      startSec: startSec,
+      endSec: endSec,
+      timestampMs: DateTime.now().millisecondsSinceEpoch,
+      subtitle: _isExpertMode ? subtitle : null,
+      trackSubtitlePath: trackSubtitlePath,
+    );
 
     await _requestNotificationPermission();
 
@@ -1102,13 +1277,13 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       MaterialPageRoute(
         fullscreenDialog: true,
         builder: (_) => ConversionScreen(
-          command: command,
-          fallbackCommand: fallbackCommand,
+          command: job.command,
+          fallbackCommand: job.fallbackCommand,
           originalTrashUri: _originalTrashUri,
           onOriginalTrashed: _onOriginalTrashed,
-          outputPath: outputPath,
-          totalDurationMs: totalDurationMs,
-          defaultFileName: defaultFileName,
+          outputPath: job.outputPath,
+          totalDurationMs: job.totalDurationMs,
+          defaultFileName: job.defaultFileName,
         ),
       ),
     );
@@ -1192,7 +1367,12 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                 ),
 
                 const SizedBox(height: 16),
-                if (!hasVideo)
+                if (_isBatch && !_isLoading)
+                  BatchVideoList(
+                    videos: _batchVideos,
+                    onRemove: _removeBatchVideo,
+                  )
+                else if (!hasVideo)
                   // Platzhalter – gleiche Größe wie der Videoplayer, kein Layout-Sprung beim Laden
                   Card(
                     clipBehavior: Clip.antiAlias,
@@ -1303,13 +1483,17 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     settings: _expertSettings,
                     isConverting: false,
                     hardwareHevcAvailable: _hardwareHevcAvailable,
-                    metadata: _metadata,
+                    metadata: _settingsMetadata,
                     onChanged: (s) {
                       setState(() => _expertSettings = s);
                       _updateEstimatedSize();
                     },
                     onPickSubtitle: _pickSubtitle,
                     onRemoveSubtitle: _removeSubtitle,
+                    showSubtitles: !_isBatch,
+                    batchMetadata: [
+                      for (final video in _batchVideos) video.metadata,
+                    ],
                   ),
                   const SizedBox(height: 8),
                   ConvertSection(
@@ -1340,10 +1524,10 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                   QualitySelector(
                     selectedIndex: _selectedQualityIndex,
                     isConverting: false,
-                    videoShortSide: _metadata != null
+                    videoShortSide: _settingsMetadata != null
                         ? VideoScaleService.sourceShortSide(
-                            _metadata!.width,
-                            _metadata!.height,
+                            _settingsMetadata!.width,
+                            _settingsMetadata!.height,
                           )
                         : null,
                     onChanged: (val) {

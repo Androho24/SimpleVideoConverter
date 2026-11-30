@@ -724,4 +724,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Gri arka plan';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Kırpma ve altyazılar yalnızca tek bir video için kullanılabilir.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Bazı videolar okunamadı ve dışarıda bırakıldı ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Yalnızca ilk $max video eklendi.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Kaldır';
+
+  @override
+  String get batchAudioFolderTitle => 'Ses dosyalarını kaydet';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Ses dosyaları için bir klasör seçin. Bu gruptaki tüm dosyalar oraya kaydedilir.';
+
+  @override
+  String get batchChooseFolder => 'Klasör seç';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current/$total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Videoyu atla';
+
+  @override
+  String get batchCancelContent => 'Tamamlanan videolar kayıtlı kalır.';
+
+  @override
+  String get batchStatusWaiting => 'Bekliyor';
+
+  @override
+  String get batchStatusSaved => 'Kaydedildi';
+
+  @override
+  String get batchStatusFailed => 'Başarısız';
+
+  @override
+  String get batchStatusSkipped => 'Atlandı';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$total videodan $saved tanesi kaydedildi';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Orijinalleri sil';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Orijinaller çöp kutusuna taşındı — oradan geri yükleyebilirsiniz.';
+
+  @override
+  String get batchStatusNoAudio => 'Ses yok';
+
+  @override
+  String get noAudioTrack => 'Bu videoda ses parçası yok.';
+
+  @override
+  String get batchNoAudioTracks => 'Bu videoların hiçbirinde ses parçası yok.';
 }

@@ -17,10 +17,16 @@ interface AppOpenAdManager {
     fun initialize(application: Application)
 
     /**
-     * Führt den UMP-Consent-Flow durch und meldet, ob Anzeigen erlaubt sind.
-     * Bei Pro-Nutzern wird der Consent-Flow übersprungen.
+     * Fragt beim App-Start ohne Oberfläche den Consent-Status ab und meldet, ob
+     * Anzeigen schon erlaubt sind. Bei Pro-Nutzern übersprungen (false).
      */
-    fun requestConsent(activity: Activity, onReady: (canRequestAds: Boolean) -> Unit)
+    fun updateConsent(activity: Activity, onReady: (canRequestAds: Boolean) -> Unit)
+
+    /**
+     * Zeigt das Consent-Formular, falls nötig — aufgerufen, wenn die erste
+     * Werbung erscheinen soll. Pro-Nutzer bekommen es nie (false).
+     */
+    fun showConsentFormIfRequired(activity: Activity, onDone: (canRequestAds: Boolean) -> Unit)
 
     /** Gibt zurück ob der User seinen Datenschutz-Consent anpassen kann (EU/CCPA). */
     fun isPrivacyOptionsRequired(context: Context): Boolean

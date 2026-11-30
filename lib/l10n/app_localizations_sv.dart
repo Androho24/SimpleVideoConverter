@@ -721,4 +721,81 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Grå bakgrund';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videor · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Beskärning och undertexter finns bara för en enskild video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Vissa videor kunde inte läsas och togs bort ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Bara de första $max videorna lades till.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Ta bort';
+
+  @override
+  String get batchAudioFolderTitle => 'Spara ljudfiler';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Välj en mapp för ljudfilerna. Alla filer från den här omgången sparas där.';
+
+  @override
+  String get batchChooseFolder => 'Välj mapp';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current av $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Hoppa över video';
+
+  @override
+  String get batchCancelContent => 'Videor som redan är klara förblir sparade.';
+
+  @override
+  String get batchStatusWaiting => 'Väntar';
+
+  @override
+  String get batchStatusSaved => 'Sparad';
+
+  @override
+  String get batchStatusFailed => 'Misslyckades';
+
+  @override
+  String get batchStatusSkipped => 'Överhoppad';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved av $total sparade';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Radera originalen';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originalen har flyttats till papperskorgen — du kan återställa dem därifrån.';
+
+  @override
+  String get batchStatusNoAudio => 'Inget ljud';
+
+  @override
+  String get noAudioTrack => 'Den här videon har inget ljudspår.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Ingen av de här videorna har något ljudspår.';
 }

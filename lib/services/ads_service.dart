@@ -9,9 +9,12 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// Verbindet den nativen UMP-Consent-Flow mit dem AdMob Next-Gen SDK.
 ///
-/// Android meldet über den MethodChannel, sobald der Consent ausgewertet ist.
-/// Erst danach wird das SDK initialisiert, damit auch Bidding-Adapter den
-/// aktuellen Consent-Zustand erhalten.
+/// Android fragt beim Start ohne Dialog den Consent-Status ab und meldet über
+/// den MethodChannel, ob Werbung schon erlaubt ist. Den Dialog selbst holt
+/// erst [waitUntilReady] mit `askConsent` — die Werbefläche beim ersten
+/// Konvertieren. Erst danach wird das SDK initialisiert, damit auch
+/// Bidding-Adapter den aktuellen Consent-Zustand erhalten. Pro-Nutzer bekommen
+/// den Dialog nie (nativ abgefangen).
 class AdsService {
   AdsService._();
 
@@ -21,6 +24,7 @@ class AdsService {
   static Future<bool>? _initialization;
   static bool _canRequestAds = false;
   static bool _configured = false;
+  static Future<void>? _consentForm;
 
   /// Registriert den Rückkanal aus Android. Muss vor [runApp] aufgerufen werden.
   static void configure() {
@@ -37,13 +41,43 @@ class AdsService {
 
   /// Wartet auf Consent und SDK-Initialisierung.
   ///
+  /// [askConsent]: Fehlt die Einwilligung, das Consent-Formular zeigen (falls
+  /// UMP es verlangt). Nur dort, wo gleich eine Werbung sichtbar wird — nicht
+  /// beim Vorladen, sonst käme der Dialog vor dem Konvertierungs-Screen.
+  ///
   /// `false` bedeutet, dass aktuell keine Anzeigen angefragt werden dürfen
   /// oder die Initialisierung fehlgeschlagen ist.
-  static Future<bool> waitUntilReady() async {
+  static Future<bool> waitUntilReady({bool askConsent = false}) async {
     configure();
     await _consentResolved.future;
+    if (!_canRequestAds && askConsent) await _showConsentForm();
     if (!_canRequestAds) return false;
     return _initializeSdk();
+  }
+
+  /// Ein Formular zur Zeit, auch wenn Preload-Ersatz und Widget gleichzeitig
+  /// fragen. Scheitert es (offline), fragt die nächste Werbefläche erneut.
+  static Future<void> _showConsentForm() => _consentForm ??= () async {
+    try {
+      final can = await _channel.invokeMethod<bool>(
+        'showConsentFormIfRequired',
+      );
+      _canRequestAds = can == true;
+    } catch (error) {
+      debugPrint('Consent-Formular nicht verfügbar: $error');
+    } finally {
+      _consentForm = null;
+    }
+  }();
+
+  /// Nach Kauf oder Wegfall von Pro: Analytics und Crashlytics sofort an den
+  /// Pro-Status anpassen (Pro → aus), nicht erst beim nächsten Start.
+  static Future<void> applyConsentMode() async {
+    try {
+      await _channel.invokeMethod<void>('applyConsentMode');
+    } catch (error) {
+      debugPrint('applyConsentMode fehlgeschlagen: $error');
+    }
   }
 
   static Future<bool> _initializeSdk() {

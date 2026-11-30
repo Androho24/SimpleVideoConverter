@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../models/burn_in_subtitle.dart';
 import '../models/expert_settings.dart';
 import '../models/video_metadata.dart';
+import '../services/conversion_job_builder.dart';
 import '../services/ffmpeg_codec_options.dart';
 import '../services/media_format_compatibility.dart';
 import '../services/output_size_estimator.dart';
@@ -40,6 +41,14 @@ class ExpertControls extends StatefulWidget {
   final VoidCallback? onPickSubtitle;
   final VoidCallback? onRemoveSubtitle;
 
+  /// Untertitel gehören zu genau einem Video, im Batch gibt es sie nicht.
+  final bool showSubtitles;
+
+  /// Metadaten aller Videos eines Batches, sonst leer. [metadata] ist dort
+  /// nur ein Stellvertreter (das größte Video); ob die Anpassung (Balken,
+  /// Zuschneiden, Strecken) greift, entscheidet aber jedes Video für sich.
+  final List<VideoMetadata> batchMetadata;
+
   const ExpertControls({
     super.key,
     required this.settings,
@@ -49,6 +58,8 @@ class ExpertControls extends StatefulWidget {
     this.hardwareHevcAvailable = false,
     this.onPickSubtitle,
     this.onRemoveSubtitle,
+    this.showSubtitles = true,
+    this.batchMetadata = const [],
   });
 
   @override
@@ -369,7 +380,21 @@ class _ExpertControlsState extends State<ExpertControls> {
 
   /// Nur sichtbar, wenn das Ziel ein anderes Seitenverhältnis hat als die
   /// Quelle — sonst gibt es nichts anzupassen.
+  /// Nur sichtbar, wenn die Anpassung etwas bewirkt. Im Batch genügt ein
+  /// Video, dessen Seitenverhältnis sich ändert — mit den Maßen, die es
+  /// selbst bekommt. Gemischte Formate mit „Original“ ändern keines.
   bool _showFitMode(ExpertSettings s) {
+    if (widget.batchMetadata.isNotEmpty) {
+      return widget.batchMetadata.any((meta) {
+        final resolved = ConversionJobBuilder.resolveExpertSettings(s, meta);
+        return VideoScaleService.changesAspect(
+          width: resolved.width,
+          height: resolved.height,
+          sourceWidth: meta.width,
+          sourceHeight: meta.height,
+        );
+      });
+    }
     final meta = widget.metadata;
     return meta != null &&
         VideoScaleService.changesAspect(
@@ -1370,10 +1395,11 @@ class _ExpertControlsState extends State<ExpertControls> {
               );
             },
           ),
-          const SizedBox(height: 12),
-
           // ── Untertitel einbrennen ───────────────────────────────────────────
-          _buildBurnInSubtitles(l, theme, s),
+          if (widget.showSubtitles) ...[
+            const SizedBox(height: 12),
+            _buildBurnInSubtitles(l, theme, s),
+          ],
         ],
       ],
     );

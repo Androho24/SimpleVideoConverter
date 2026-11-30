@@ -65,9 +65,33 @@ class GalleryService {
   /// [onCopyProgress] erhält den Kopierfortschritt 0.0–1.0. Der erste Aufruf
   /// heißt auch: Die Auswahl ist zu, das Kopieren läuft. Ohne bekannte
   /// Dateigröße oder beim Direktlesen kommt keiner.
-  static Future<PickedVideo?> pickVideo({
+  ///
+  /// Lange drücken wählt mehrere Videos (Batch). [onCopyProgress] meldet dann
+  /// den Fortschritt über alle. Nicht lesbare Videos fallen heraus und
+  /// zählen in [PickedVideos.failedCount]; erst wenn keines lesbar ist, wirft
+  /// die Auswahl.
+  static Future<PickedVideos?> pickVideos({
     void Function(double fraction)? onCopyProgress,
-  }) => _resolveVideo('pickVideo', onCopyProgress);
+  }) async {
+    _onCopyProgress = onCopyProgress;
+    _ensureHandler();
+    final Map<String, Object?>? result;
+    try {
+      result = await _channel.invokeMapMethod<String, Object?>('pickVideos');
+    } finally {
+      _onCopyProgress = null;
+    }
+    if (result == null) return null;
+    final videos = (result['videos'] as List<Object?>? ?? const [])
+        .map((v) => PickedVideo._fromMap((v! as Map).cast<String, Object?>()))
+        .toList();
+    if (videos.isEmpty) return null;
+    return PickedVideos(
+      videos: videos,
+      failedCount: (result['failed'] as int?) ?? 0,
+      truncated: (result['truncated'] as bool?) ?? false,
+    );
+  }
 
   /// [onAvailable] läuft, sobald ein Video über „Teilen“ eintrifft, während
   /// die App schon läuft. Beim Kaltstart kommt kein Hinweis, dort fragt der
@@ -86,7 +110,7 @@ class GalleryService {
   }
 
   /// Holt das geteilte Video ab und kopiert es bei Bedarf. Null, wenn keines
-  /// wartet, wirft bei einem Lesefehler. Siehe [pickVideo].
+  /// wartet, wirft bei einem Lesefehler. Siehe [pickVideos].
   static Future<PickedVideo?> takeSharedVideo({
     void Function(double fraction)? onCopyProgress,
   }) => _resolveVideo('takeSharedVideo', onCopyProgress);
@@ -110,11 +134,7 @@ class GalleryService {
       _onCopyProgress = null;
     }
     if (result == null) return null;
-    return PickedVideo(
-      source: result['source']! as String,
-      displayName: result['displayName'] as String?,
-      trashUri: result['trashUri'] as String?,
-    );
+    return PickedVideo._fromMap(result);
   }
 
   /// Einmal gesetzt und nicht wieder entfernt: Der Hinweis auf geteilte Videos
@@ -130,23 +150,61 @@ class GalleryService {
     });
   }
 
-  /// Gibt die dauerhaften Leseberechtigungen direkt gelesener Videos frei,
-  /// außer der für [keep] (die Quelle des geladenen Videos). Fehler sind
-  /// unkritisch: Übrige Berechtigungen räumt der nächste Aufruf ab.
-  static Future<void> releaseVideoAccess({String? keep}) async {
+  /// Gibt die dauerhaften Berechtigungen direkt gelesener Videos (und eines
+  /// liegengebliebenen Batch-Zielordners) frei, außer denen für [keep] (die
+  /// Quellen der geladenen Videos). Fehler sind unkritisch: Übrige
+  /// Berechtigungen räumt der nächste Aufruf ab.
+  static Future<void> releaseVideoAccess({
+    Iterable<String> keep = const [],
+  }) async {
     try {
-      await _channel.invokeMethod<void>('releaseVideoAccess', {'keep': keep});
+      await _channel.invokeMethod<void>('releaseVideoAccess', {
+        'keep': keep.toList(),
+      });
     } catch (_) {}
   }
 
   /// Legt das Original über den Papierkorb-Dialog von Android ab (ab
   /// Android 11, 30 Tage wiederherstellbar). True, wenn der Nutzer bestätigt
   /// hat; wirft, wenn Android den Verweis ablehnt.
-  static Future<bool> trashOriginal(String trashUri) async {
-    final ok = await _channel.invokeMethod<bool>('trashOriginal', {
-      'uri': trashUri,
+  static Future<bool> trashOriginal(String trashUri) =>
+      trashOriginals([trashUri]);
+
+  /// Wie [trashOriginal] für mehrere Originale mit einer einzigen Rückfrage.
+  static Future<bool> trashOriginals(List<String> trashUris) async {
+    final ok = await _channel.invokeMethod<bool>('trashOriginals', {
+      'uris': trashUris,
     });
     return ok ?? false;
+  }
+
+  /// Ordnerauswahl des Systems für die Audiodateien einer Batch-Konvertierung
+  /// (ein Speichern-Dialog pro Datei wäre bei zwölf Dateien unzumutbar).
+  /// Liefert die Baum-URI, null bei Abbruch. Danach mit
+  /// [releaseFolderAccess] wieder freigeben.
+  static Future<String?> pickOutputFolder() =>
+      _channel.invokeMethod<String>('pickOutputFolder');
+
+  /// Kopiert die Datei [path] als [displayName] in [folder]. Wirft bei einem
+  /// Fehler.
+  static Future<void> saveToFolder({
+    required String folder,
+    required String path,
+    required String displayName,
+    required String mimeType,
+  }) => _channel.invokeMethod<bool>('saveToFolder', {
+    'folder': folder,
+    'path': path,
+    'displayName': displayName,
+    'mimeType': mimeType,
+  });
+
+  static Future<void> releaseFolderAccess(String folder) async {
+    try {
+      await _channel.invokeMethod<void>('releaseFolderAccess', {
+        'folder': folder,
+      });
+    } catch (_) {}
   }
 }
 
@@ -163,4 +221,28 @@ class PickedVideo {
   final String? trashUri;
 
   const PickedVideo({required this.source, this.displayName, this.trashUri});
+
+  factory PickedVideo._fromMap(Map<String, Object?> map) => PickedVideo(
+    source: map['source']! as String,
+    displayName: map['displayName'] as String?,
+    trashUri: map['trashUri'] as String?,
+  );
+}
+
+/// Ergebnis von [GalleryService.pickVideos], mindestens ein Video.
+class PickedVideos {
+  final List<PickedVideo> videos;
+
+  /// Gewählte Videos, die sich nicht lesen ließen.
+  final int failedCount;
+
+  /// Mehr als die Obergrenze gewählt (OriginalVideoPicker.MAX_VIDEOS), der
+  /// Rest wurde ignoriert.
+  final bool truncated;
+
+  const PickedVideos({
+    required this.videos,
+    this.failedCount = 0,
+    this.truncated = false,
+  });
 }

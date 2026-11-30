@@ -700,4 +700,78 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'グレーの背景';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count本の動画 · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint => 'トリミングと字幕は動画1本のときだけ使えます。';
+
+  @override
+  String batchUnreadable(int count) {
+    return '読み込めなかった動画があり、除外しました（$count本）。';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return '最初の$max本だけを追加しました。';
+  }
+
+  @override
+  String get batchRemoveVideo => '削除';
+
+  @override
+  String get batchAudioFolderTitle => '音声ファイルを保存';
+
+  @override
+  String get batchAudioFolderContent =>
+      '音声ファイルの保存先フォルダを選んでください。このまとめ変換のファイルはすべてそこに保存されます。';
+
+  @override
+  String get batchChooseFolder => 'フォルダを選択';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return '動画 $current/$total';
+  }
+
+  @override
+  String get batchSkipVideo => 'この動画をスキップ';
+
+  @override
+  String get batchCancelContent => '完了した動画は保存されたままです。';
+
+  @override
+  String get batchStatusWaiting => '待機中';
+
+  @override
+  String get batchStatusSaved => '保存済み';
+
+  @override
+  String get batchStatusFailed => '失敗';
+
+  @override
+  String get batchStatusSkipped => 'スキップ';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$total本中$saved本を保存';
+  }
+
+  @override
+  String get batchDeleteOriginals => '元の動画を削除';
+
+  @override
+  String get batchOriginalsTrashed => '元の動画をゴミ箱に移動しました。ゴミ箱から復元できます。';
+
+  @override
+  String get batchStatusNoAudio => '音声なし';
+
+  @override
+  String get noAudioTrack => 'この動画には音声トラックがありません。';
+
+  @override
+  String get batchNoAudioTracks => 'どの動画にも音声トラックがありません。';
 }

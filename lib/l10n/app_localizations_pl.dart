@@ -722,4 +722,81 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Szare tło';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Filmy: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Przycinanie i napisy są dostępne tylko dla jednego filmu.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Niektórych filmów nie udało się odczytać i zostały pominięte ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Dodano tylko pierwsze filmy (maks. $max).';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Usuń';
+
+  @override
+  String get batchAudioFolderTitle => 'Zapisz pliki audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Wybierz folder na pliki audio. Wszystkie pliki z tej serii zostaną w nim zapisane.';
+
+  @override
+  String get batchChooseFolder => 'Wybierz folder';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Film $current z $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Pomiń film';
+
+  @override
+  String get batchCancelContent => 'Gotowe filmy pozostaną zapisane.';
+
+  @override
+  String get batchStatusWaiting => 'Oczekuje';
+
+  @override
+  String get batchStatusSaved => 'Zapisano';
+
+  @override
+  String get batchStatusFailed => 'Niepowodzenie';
+
+  @override
+  String get batchStatusSkipped => 'Pominięto';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Zapisano $saved z $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Usuń oryginały';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Oryginały przeniesiono do kosza — można je stamtąd przywrócić.';
+
+  @override
+  String get batchStatusNoAudio => 'Brak dźwięku';
+
+  @override
+  String get noAudioTrack => 'Ten film nie ma ścieżki dźwiękowej.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Żaden z tych filmów nie ma ścieżki dźwiękowej.';
 }

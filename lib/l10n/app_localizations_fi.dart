@@ -722,4 +722,81 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Harmaa tausta';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videota · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Rajaus ja tekstitykset ovat käytettävissä vain yksittäiselle videolle.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Joitakin videoita ei voitu lukea, ja ne jätettiin pois ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Vain ensimmäiset $max videota lisättiin.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Poista';
+
+  @override
+  String get batchAudioFolderTitle => 'Tallenna äänitiedostot';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Valitse kansio äänitiedostoille. Kaikki tämän erän tiedostot tallennetaan sinne.';
+
+  @override
+  String get batchChooseFolder => 'Valitse kansio';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current/$total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Ohita video';
+
+  @override
+  String get batchCancelContent => 'Jo valmiit videot pysyvät tallennettuina.';
+
+  @override
+  String get batchStatusWaiting => 'Odottaa';
+
+  @override
+  String get batchStatusSaved => 'Tallennettu';
+
+  @override
+  String get batchStatusFailed => 'Epäonnistui';
+
+  @override
+  String get batchStatusSkipped => 'Ohitettu';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved/$total tallennettu';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Poista alkuperäiset';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Alkuperäiset siirrettiin roskakoriin — voit palauttaa ne sieltä.';
+
+  @override
+  String get batchStatusNoAudio => 'Ei ääntä';
+
+  @override
+  String get noAudioTrack => 'Tässä videossa ei ole ääniraitaa.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Missään näistä videoista ei ole ääniraitaa.';
 }

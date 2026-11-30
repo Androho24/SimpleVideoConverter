@@ -17,6 +17,10 @@ void main() {
     );
   });
 
+  test('batch screen also uses the test ad unit in debug builds', () {
+    expect(AdConfig.nativeBatchAdUnitId, AdConfig.nativeTestAdUnitId);
+  });
+
   test('uses the production native ad unit outside debug builds', () {
     expect(
       AdConfig.nativeAdUnitIdFor(isDebug: false),

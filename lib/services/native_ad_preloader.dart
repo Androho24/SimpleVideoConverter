@@ -26,17 +26,24 @@ class NativeAdPreloader {
 
   static Completer<NativeAd?>? _completer;
 
+  /// Einheit des laufenden Preloads. Einzel- und Batch-Screen haben eigene,
+  /// eine Werbung der einen darf nicht in der anderen landen.
+  static String? _adUnitId;
+
   /// Startet einen Preload, falls noch keiner läuft oder bereitliegt.
   /// Fire-and-forget — der Aufrufer muss nicht warten.
   ///
   /// [brightness] ist das Theme zum Zeitpunkt des Preloads; der Style ist im
   /// geladenen Ad fest verdrahtet und lässt sich später nicht mehr ändern.
-  static Future<void> preload(Brightness brightness) async {
+  /// [adUnitId]: Standard ist die Einheit des Einzel-Screens.
+  static Future<void> preload(Brightness brightness, {String? adUnitId}) async {
     if (_completer != null) return;
     if (await PreferencesService.getIsPro()) return;
+    final unit = adUnitId ?? AdConfig.nativeAdUnitId;
 
     final completer = Completer<NativeAd?>();
     _completer = completer;
+    _adUnitId = unit;
 
     if (!await AdsService.waitUntilReady()) {
       if (!completer.isCompleted) completer.complete(null);
@@ -45,7 +52,7 @@ class NativeAdPreloader {
 
     late final NativeAd ad;
     ad = NativeAd(
-      adUnitId: AdConfig.nativeAdUnitId,
+      adUnitId: unit,
       listener: NativeAdListener(
         onAdLoaded: (loadedAd) {
           if (!completer.isCompleted) completer.complete(loadedAd as NativeAd);
@@ -72,15 +79,18 @@ class NativeAdPreloader {
   /// Übergibt den Preload an den Aufrufer. Der Aufrufer übernimmt damit das
   /// Ownership und ist für `dispose()` zuständig.
   ///
-  /// - `null`: kein Preload aktiv → Widget muss selbst laden.
+  /// - `null`: kein Preload aktiv oder einer für eine andere Einheit (der
+  ///   bleibt für seinen Screen liegen) → Widget muss selbst laden.
   /// - `Future<NativeAd?>`: entweder schon fertig (instant) oder noch in
   ///   flight. Auflösung zu `null` heißt: Load ist fehlgeschlagen oder hat
   ///   [_preloadTimeout] überschritten — in beiden Fällen lädt der Aufrufer
   ///   selbst weiter.
-  static Future<NativeAd?>? consume() {
+  static Future<NativeAd?>? consume({String? adUnitId}) {
     final completer = _completer;
-    _completer = null;
     if (completer == null) return null;
+    if (_adUnitId != (adUnitId ?? AdConfig.nativeAdUnitId)) return null;
+    _completer = null;
+    _adUnitId = null;
 
     var timedOut = false;
     final handOver = completer.future.timeout(

@@ -25,6 +25,10 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
  * `analytics_storage` granted ist (Nutzer hat zugestimmt) oder GDPR nicht gilt.
  * Ohne Zustimmung bleibt beides hart aus (keine Pings).
  *
+ * Pro-Nutzer: alle Signale denied, Analytics und Crashlytics aus — weltweit und
+ * unabhängig von einem früher erteilten Consent. Sie bekommen auch keinen
+ * Consent-Dialog mehr (Entscheidung Matthias, 2026-11-30).
+ *
  * Fehler-Strategie: Bei jedem Fehler wird konservativ nichts aktiviert; die Methode
  * wirft nie.
  */
@@ -83,6 +87,11 @@ object ConsentModeHelper {
     }
 
     private fun computeSignals(context: Context): Signals {
+        if (ProStatus.isPro(context)) {
+            Log.d(TAG, "Pro aktiv → alle Signale denied, Collection aus")
+            return Signals(false, false, false, false)
+        }
+
         // Kein Dialog-Land (GDPR gilt nicht) → volle Zustimmung.
         if (!gdprApplies(context)) {
             Log.d(TAG, "GDPR gilt nicht → alle Signale granted")

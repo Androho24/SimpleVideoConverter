@@ -18,6 +18,7 @@ import android.view.View
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.androho.simplevideoconverter.ads.ConsentModeHelper
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -58,15 +59,17 @@ class MainActivity : FlutterActivity() {
         applySystemBarStyle()
         if (savedInstanceState == null) receiveSharedVideo(intent)
 
-        // UMP-Consent-Flow anstoßen. Nach Abschluss initialisiert Flutter das
-        // AdMob Next-Gen SDK samt Bidding-Adaptern.
+        // UMP-Status ohne Dialog abfragen. Ist Werbung schon erlaubt (gültiger
+        // Consent, kein Dialog-Land), initialisiert Flutter danach das AdMob
+        // Next-Gen SDK. Den Dialog selbst holt Flutter erst beim ersten
+        // Konvertieren ("showConsentFormIfRequired").
         val adManager = (application as? SimpleVideoConverterApplication)
             ?.getAppOpenAdManager()
         if (adManager == null) {
             Log.w("MainActivity", "Consent-Manager nicht verfügbar; Ads bleiben deaktiviert")
             notifyDartAboutConsent(false)
         } else {
-            adManager.requestConsent(this) { canRequestAds ->
+            adManager.updateConsent(this) { canRequestAds ->
                 Log.d("MainActivity", "Consent abgeschlossen: canRequestAds=$canRequestAds")
                 notifyDartAboutConsent(canRequestAds)
             }
@@ -120,6 +123,22 @@ class MainActivity : FlutterActivity() {
                     "isPrivacyOptionsRequired" -> result.success(
                         adManager?.isPrivacyOptionsRequired(this) ?: false
                     )
+                    "showConsentFormIfRequired" -> {
+                        if (adManager == null) {
+                            result.success(false)
+                        } else {
+                            adManager.showConsentFormIfRequired(this) { canRequestAds ->
+                                notifyDartAboutConsent(canRequestAds)
+                                result.success(canRequestAds)
+                            }
+                        }
+                    }
+                    // Nach Kauf oder Wegfall von Pro: Analytics/Crashlytics sofort
+                    // passend schalten, nicht erst beim nächsten Start.
+                    "applyConsentMode" -> {
+                        ConsentModeHelper.apply(this)
+                        result.success(null)
+                    }
                     "showPrivacyOptionsForm" -> {
                         if (adManager == null) {
                             result.success(null)
@@ -171,10 +190,13 @@ class MainActivity : FlutterActivity() {
                     "updateProgress" -> {
                         val percent = call.argument<Int>("percent") ?: 0
                         val speedText = call.argument<String>("speedText") ?: ""
+                        // Nur im Batch: Titel wechselt mit jedem Video.
+                        val title = call.argument<String>("title")
                         startService(Intent(this, ConversionService::class.java).apply {
                             action = ConversionService.ACTION_UPDATE_PROGRESS
                             putExtra(ConversionService.EXTRA_PERCENT, percent)
                             putExtra(ConversionService.EXTRA_SPEED_TEXT, speedText)
+                            if (title != null) putExtra(ConversionService.EXTRA_FILE_NAME, title)
                         })
                         result.success(null)
                     }
@@ -219,7 +241,19 @@ class MainActivity : FlutterActivity() {
                         result.success(viewSavedVideo(displayName))
                     }
                     "saveVideo" -> saveVideo(call.argument<String>("path"), result)
-                    "pickVideo" -> originalVideoPicker.pickVideo(result)
+                    "pickVideos" -> originalVideoPicker.pickVideos(result)
+                    "pickOutputFolder" -> originalVideoPicker.pickOutputFolder(result)
+                    "saveToFolder" -> originalVideoPicker.saveToFolder(
+                        call.argument<String>("folder"),
+                        call.argument<String>("path"),
+                        call.argument<String>("displayName"),
+                        call.argument<String>("mimeType"),
+                        result,
+                    )
+                    "releaseFolderAccess" -> {
+                        originalVideoPicker.releaseFolderAccess(call.argument<String>("folder"))
+                        result.success(null)
+                    }
                     "hasSharedVideo" -> result.success(pendingSharedVideo != null)
                     "takeSharedVideo" -> {
                         val uri = pendingSharedVideo
@@ -234,10 +268,12 @@ class MainActivity : FlutterActivity() {
                         pendingSharedVideo = null
                         result.success(null)
                     }
-                    "trashOriginal" ->
-                        originalVideoPicker.trashOriginal(call.argument<String>("uri"), result)
+                    "trashOriginals" ->
+                        originalVideoPicker.trashOriginals(call.argument<List<String>>("uris"), result)
                     "releaseVideoAccess" -> {
-                        originalVideoPicker.releaseAccess(call.argument<String>("keep"))
+                        originalVideoPicker.releaseAccess(
+                            call.argument<List<String>>("keep") ?: emptyList()
+                        )
                         result.success(null)
                     }
                     else -> result.notImplemented()

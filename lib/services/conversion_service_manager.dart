@@ -36,7 +36,13 @@ class ConversionServiceManager {
   }
 
   /// Aktualisiert die Fortschritts-Notification (gedrosselt auf max. 1×/s).
-  static Future<void> updateProgress(int percent, String speedText) async {
+  /// [title] ersetzt den Dateinamen aus [startService] (Batch: das laufende
+  /// Video).
+  static Future<void> updateProgress(
+    int percent,
+    String speedText, {
+    String? title,
+  }) async {
     if (!_running) return;
     final now = DateTime.now();
     if (_lastProgressSent != null &&
@@ -48,6 +54,7 @@ class ConversionServiceManager {
       await _channel.invokeMethod<void>('updateProgress', {
         'percent': percent,
         'speedText': speedText,
+        'title': ?title,
       });
     } catch (_) {}
   }

@@ -716,4 +716,81 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Nền xám';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Cắt và phụ đề chỉ dùng được cho một video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Không đọc được một số video nên đã bỏ qua ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Chỉ thêm $max video đầu tiên.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Xóa khỏi danh sách';
+
+  @override
+  String get batchAudioFolderTitle => 'Lưu tệp âm thanh';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Chọn một thư mục cho các tệp âm thanh. Mọi tệp của lượt này sẽ được lưu vào đó.';
+
+  @override
+  String get batchChooseFolder => 'Chọn thư mục';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current/$total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Bỏ qua video';
+
+  @override
+  String get batchCancelContent => 'Các video đã xong vẫn được lưu.';
+
+  @override
+  String get batchStatusWaiting => 'Đang chờ';
+
+  @override
+  String get batchStatusSaved => 'Đã lưu';
+
+  @override
+  String get batchStatusFailed => 'Thất bại';
+
+  @override
+  String get batchStatusSkipped => 'Đã bỏ qua';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Đã lưu $saved/$total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Xóa bản gốc';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Đã chuyển các bản gốc vào thùng rác — bạn có thể khôi phục từ đó.';
+
+  @override
+  String get batchStatusNoAudio => 'Không có âm thanh';
+
+  @override
+  String get noAudioTrack => 'Video này không có bản âm thanh.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Không video nào trong số này có bản âm thanh.';
 }

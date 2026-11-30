@@ -723,4 +723,81 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Sfondo grigio';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Il taglio e i sottotitoli sono disponibili solo per un singolo video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Alcuni video non sono stati letti e sono stati esclusi ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Sono stati aggiunti solo i primi $max video.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Rimuovi';
+
+  @override
+  String get batchAudioFolderTitle => 'Salva file audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Scegli una cartella per i file audio. Tutti i file di questo gruppo verranno salvati lì.';
+
+  @override
+  String get batchChooseFolder => 'Scegli cartella';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current di $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Salta video';
+
+  @override
+  String get batchCancelContent => 'I video già completati restano salvati.';
+
+  @override
+  String get batchStatusWaiting => 'In attesa';
+
+  @override
+  String get batchStatusSaved => 'Salvato';
+
+  @override
+  String get batchStatusFailed => 'Non riuscito';
+
+  @override
+  String get batchStatusSkipped => 'Saltato';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved di $total salvati';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Elimina originali';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originali spostati nel cestino: puoi ripristinarli da lì.';
+
+  @override
+  String get batchStatusNoAudio => 'Senza audio';
+
+  @override
+  String get noAudioTrack => 'Questo video non ha una traccia audio.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Nessuno di questi video ha una traccia audio.';
 }

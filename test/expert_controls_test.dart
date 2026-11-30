@@ -462,6 +462,39 @@ void main() {
       expect(fitMode, findsNothing);
     });
 
+    // Im Batch ist `metadata` nur der Stellvertreter (hier das Querformat-
+    // Video); die Anpassung zählt, sobald ein Video sein Format ändert.
+    const landscape = VideoMetadata(durationMs: 1, width: 1920, height: 1080);
+    const portrait = VideoMetadata(durationMs: 1, width: 1080, height: 1920);
+
+    testWidgets('batch shows the fit choice if any video changes its ratio', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const _ExpertControlsHost(batchMetadata: [landscape, portrait]),
+      );
+      await tester.pumpAndSettle();
+      // „Original“: Jedes Video behält sein eigenes Format.
+      expect(fitMode, findsNothing);
+
+      // 16:9 passt zum Stellvertreter, aber nicht zum Hochformat-Video.
+      await chooseAspect(tester, '16:9');
+      expect(fitMode, findsOneWidget);
+    });
+
+    testWidgets('batch of one format behaves like a single video', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const _ExpertControlsHost(batchMetadata: [landscape, landscape]),
+      );
+      await tester.pumpAndSettle();
+      await chooseAspect(tester, '16:9');
+      expect(fitMode, findsNothing);
+      await chooseAspect(tester, '4:3');
+      expect(fitMode, findsOneWidget);
+    });
+
     testWidgets('pads to 4:3 by default and crops on request', (tester) async {
       await tester.pumpWidget(const _ExpertControlsHost());
       await tester.pumpAndSettle();
@@ -542,6 +575,7 @@ class _ExpertControlsHost extends StatefulWidget {
   final int sourceWidth;
   final int sourceHeight;
   final Locale locale;
+  final List<VideoMetadata> batchMetadata;
 
   const _ExpertControlsHost({
     super.key,
@@ -550,6 +584,7 @@ class _ExpertControlsHost extends StatefulWidget {
     this.hardwareHevcAvailable = false,
     this.hdrTransfer,
     this.locale = const Locale('en'),
+    this.batchMetadata = const [],
   });
 
   @override
@@ -589,6 +624,7 @@ class _ExpertControlsHostState extends State<_ExpertControlsHost> {
           metadata: metadata,
           isConverting: false,
           hardwareHevcAvailable: widget.hardwareHevcAvailable,
+          batchMetadata: widget.batchMetadata,
           onChanged: (value) => setState(() => settings = value),
         ),
       ),

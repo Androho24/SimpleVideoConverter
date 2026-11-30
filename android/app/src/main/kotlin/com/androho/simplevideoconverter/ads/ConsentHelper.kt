@@ -6,69 +6,89 @@ import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 
 /**
- * Verwaltet den GDPR/CCPA-Einwilligungsfluss via Google UMP SDK.
+ * Verwaltet den GDPR/CCPA-Einwilligungsfluss via Google UMP SDK, in zwei
+ * Schritten:
  *
- * Muss vor der Next-Gen-SDK-Initialisierung aufgerufen werden.
- * Wird von der MainActivity gestartet, da ein Activity-Kontext benötigt wird.
+ * 1. [updateConsentInfo] beim App-Start, ohne Oberfläche: Klärt, ob ein Dialog
+ *    nötig ist, und frischt einen gespeicherten Consent auf. Bestandsnutzer und
+ *    Nicht-EU-Nutzer dürfen danach schon Werbung anfragen.
+ * 2. [showFormIfRequired] erst, wenn die erste Werbung erscheinen soll (beim
+ *    Öffnen des Konvertierungs-Screens). Der Dialog direkt nach der
+ *    Installation hat Nutzer vergrault, bevor sie die App gesehen hatten.
  *
- * Bei einem Update-Fehler wird ausschließlich der zuletzt gecachte UMP-Status
- * verwendet; ohne gültigen Status werden keine Ads angefragt.
+ * Beides vor der Next-Gen-SDK-Initialisierung; die Activity braucht das
+ * Formular. Bei einem Update-Fehler zählt nur der zuletzt gecachte Status;
+ * ohne gültigen Status werden keine Ads angefragt.
  */
 object ConsentHelper {
 
     private const val TAG = "ConsentHelper"
 
+    // Debug-Einstellungen: NUR für Tests aktivieren!
+    // Geräte-Hash beim ersten Start aus Logcat kopieren:
+    // Suche nach: "Use ConsentDebugSettings.Builder().addTestDeviceHashedId(...)"
+    //
+    // val debugSettings = ConsentDebugSettings.Builder(activity)
+    //     .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
+    //     .addTestDeviceHashedId("DEIN_GERAETE_HASH_HIER")
+    //     .build()
+    // ... ConsentRequestParameters.Builder().setConsentDebugSettings(debugSettings)
+    private fun params() = ConsentRequestParameters.Builder()
+        .setTagForUnderAgeOfConsent(false)
+        .build()
+
     /**
-     * Startet den Consent-Informations-Update und zeigt ggf. das Consent-Formular.
+     * Fragt den Consent-Status ab, ohne ein Formular zu zeigen.
      *
-     * @param activity  Die aufrufende Activity (benötigt für Formular-Anzeige)
-     * @param onDone    Callback nach Abschluss: canShowAds = ob Werbung erlaubt ist
+     * @param onDone canRequestAds = ob jetzt schon Werbung erlaubt ist
+     *               (gültiger Consent oder kein Dialog-Land)
      */
-    fun requestAndShowIfRequired(activity: Activity, onDone: (canShowAds: Boolean) -> Unit) {
-        Log.d(TAG, "requestAndShowIfRequired() gestartet")
-
+    fun updateConsentInfo(activity: Activity, onDone: (canRequestAds: Boolean) -> Unit) {
         val consentInformation = UserMessagingPlatform.getConsentInformation(activity)
-
-        // Debug-Einstellungen: NUR für Tests aktivieren!
-        // Geräte-Hash beim ersten Start aus Logcat kopieren:
-        // Suche nach: "Use ConsentDebugSettings.Builder().addTestDeviceHashedId(...)"
-
-        // Debug (nur zum Testen aktivieren):
-        // val debugSettings = ConsentDebugSettings.Builder(activity)
-        //     .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
-        //     .addTestDeviceHashedId("DEIN_GERAETE_HASH_HIER")
-        //     .build()
-        // val params = ConsentRequestParameters.Builder()
-        //     .setConsentDebugSettings(debugSettings)
-        //     .setTagForUnderAgeOfConsent(false)
-        //     .build()
-
-        val params = ConsentRequestParameters.Builder()
-            .setTagForUnderAgeOfConsent(false)
-            .build()
-
         consentInformation.requestConsentInfoUpdate(
             activity,
-            params,
+            params(),
             {
-                // onConsentInfoUpdateSuccess
-                Log.d(TAG, "ConsentInfoUpdate erfolgreich. Status: ${consentInformation.consentStatus}")
-                Log.d(TAG, "canRequestAds: ${consentInformation.canRequestAds()}")
-
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
-                    if (formError != null) {
-                        Log.w(TAG, "Consent-Formular-Fehler: ${formError.errorCode} - ${formError.message}")
-                    } else {
-                        Log.d(TAG, "Consent-Formular abgeschlossen oder nicht benötigt")
-                    }
-
-                    val canShowAds = consentInformation.canRequestAds()
-                    Log.d(TAG, "Consent-Flow abgeschlossen. canShowAds=$canShowAds")
-                    onDone(canShowAds)
-                }
+                Log.d(TAG, "ConsentInfoUpdate erfolgreich. Status: ${consentInformation.consentStatus}, " +
+                    "canRequestAds: ${consentInformation.canRequestAds()}")
+                onDone(consentInformation.canRequestAds())
             },
             { requestConsentError ->
                 // Nur mit einem bereits gültigen, gecachten Consent fortfahren.
+                Log.w(TAG, "ConsentInfoUpdate fehlgeschlagen: ${requestConsentError.errorCode} - ${requestConsentError.message}")
+                onDone(consentInformation.canRequestAds())
+            }
+        )
+    }
+
+    /**
+     * Zeigt das Consent-Formular, falls UMP es verlangt (erste Nutzung in der
+     * EU, abgelaufener oder geänderter Consent). Sonst kehrt es sofort zurück.
+     * Setzt einen vorherigen [updateConsentInfo] voraus; ist der gescheitert
+     * (offline), versucht es ihn hier erneut.
+     */
+    fun showFormIfRequired(activity: Activity, onDone: (canRequestAds: Boolean) -> Unit) {
+        val consentInformation = UserMessagingPlatform.getConsentInformation(activity)
+        val showForm = {
+            UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { formError ->
+                if (formError != null) {
+                    Log.w(TAG, "Consent-Formular-Fehler: ${formError.errorCode} - ${formError.message}")
+                }
+                val canShowAds = consentInformation.canRequestAds()
+                Log.d(TAG, "Consent-Formular durch. canShowAds=$canShowAds")
+                onDone(canShowAds)
+            }
+        }
+        if (consentInformation.isConsentFormAvailable) {
+            showForm()
+            return
+        }
+        // Start-Abfrage gescheitert oder noch nicht durch: nachholen.
+        consentInformation.requestConsentInfoUpdate(
+            activity,
+            params(),
+            { showForm() },
+            { requestConsentError ->
                 Log.w(TAG, "ConsentInfoUpdate fehlgeschlagen: ${requestConsentError.errorCode} - ${requestConsentError.message}")
                 onDone(consentInformation.canRequestAds())
             }

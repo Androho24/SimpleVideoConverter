@@ -695,6 +695,79 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => '灰色背景';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count 个视频 · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint => '裁剪和字幕仅适用于单个视频。';
+
+  @override
+  String batchUnreadable(int count) {
+    return '部分视频无法读取，已略过（$count 个）。';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return '仅添加了前 $max 个视频。';
+  }
+
+  @override
+  String get batchRemoveVideo => '移除';
+
+  @override
+  String get batchAudioFolderTitle => '保存音频文件';
+
+  @override
+  String get batchAudioFolderContent => '请选择用于保存音频文件的文件夹。本批次的所有文件都会保存在那里。';
+
+  @override
+  String get batchChooseFolder => '选择文件夹';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return '第 $current 个，共 $total 个视频';
+  }
+
+  @override
+  String get batchSkipVideo => '跳过此视频';
+
+  @override
+  String get batchCancelContent => '已完成的视频会保留。';
+
+  @override
+  String get batchStatusWaiting => '等待中';
+
+  @override
+  String get batchStatusSaved => '已保存';
+
+  @override
+  String get batchStatusFailed => '失败';
+
+  @override
+  String get batchStatusSkipped => '已跳过';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '已保存 $saved/$total';
+  }
+
+  @override
+  String get batchDeleteOriginals => '删除原视频';
+
+  @override
+  String get batchOriginalsTrashed => '原视频已移至回收站，可从中恢复。';
+
+  @override
+  String get batchStatusNoAudio => '无音频';
+
+  @override
+  String get noAudioTrack => '此视频没有音轨。';
+
+  @override
+  String get batchNoAudioTracks => '这些视频都没有音轨。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1388,4 +1461,77 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get subtitleBackgroundTitle => '灰色背景';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count 部影片 · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint => '剪輯和字幕僅適用於單一影片。';
+
+  @override
+  String batchUnreadable(int count) {
+    return '部分影片無法讀取，已略過（$count 部）。';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return '僅加入了前 $max 部影片。';
+  }
+
+  @override
+  String get batchRemoveVideo => '移除';
+
+  @override
+  String get batchAudioFolderTitle => '儲存音訊檔';
+
+  @override
+  String get batchAudioFolderContent => '請選擇用來儲存音訊檔的資料夾。這批的所有檔案都會儲存在那裡。';
+
+  @override
+  String get batchChooseFolder => '選擇資料夾';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return '第 $current 部，共 $total 部影片';
+  }
+
+  @override
+  String get batchSkipVideo => '略過這部影片';
+
+  @override
+  String get batchCancelContent => '已完成的影片會保留。';
+
+  @override
+  String get batchStatusWaiting => '等待中';
+
+  @override
+  String get batchStatusSaved => '已儲存';
+
+  @override
+  String get batchStatusFailed => '失敗';
+
+  @override
+  String get batchStatusSkipped => '已略過';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '已儲存 $saved/$total';
+  }
+
+  @override
+  String get batchDeleteOriginals => '刪除原始影片';
+
+  @override
+  String get batchOriginalsTrashed => '原始影片已移至垃圾桶，可從垃圾桶還原。';
+
+  @override
+  String get batchStatusNoAudio => '無音訊';
+
+  @override
+  String get noAudioTrack => '這部影片沒有音軌。';
+
+  @override
+  String get batchNoAudioTracks => '這些影片都沒有音軌。';
 }

@@ -721,4 +721,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Grey background';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videos · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Trimming and subtitles are only available for a single video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Some videos could not be read and were left out ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Only the first $max videos were added.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Remove';
+
+  @override
+  String get batchAudioFolderTitle => 'Save audio files';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Choose a folder for the audio files. All files from this batch will be saved there.';
+
+  @override
+  String get batchChooseFolder => 'Choose folder';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current of $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Skip video';
+
+  @override
+  String get batchCancelContent =>
+      'Videos that are already finished stay saved.';
+
+  @override
+  String get batchStatusWaiting => 'Waiting';
+
+  @override
+  String get batchStatusSaved => 'Saved';
+
+  @override
+  String get batchStatusFailed => 'Failed';
+
+  @override
+  String get batchStatusSkipped => 'Skipped';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved of $total saved';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Delete originals';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originals moved to the trash — you can restore them from there.';
+
+  @override
+  String get batchStatusNoAudio => 'No audio';
+
+  @override
+  String get noAudioTrack => 'This video has no audio track.';
+
+  @override
+  String get batchNoAudioTracks => 'None of these videos has an audio track.';
 }

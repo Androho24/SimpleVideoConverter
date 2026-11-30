@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'ads_service.dart';
 import 'preferences_service.dart';
 
 class PurchaseService {
@@ -109,7 +110,11 @@ class PurchaseService {
       if (purchase.status == PurchaseStatus.purchased ||
           purchase.status == PurchaseStatus.restored) {
         _restoredProductIds.add(purchase.productID);
-        PreferencesService.setIsPro(true);
+        // Pro schaltet Analytics und Crashlytics aus; nativ liest das erst
+        // nach dem Speichern den neuen Status.
+        PreferencesService.setIsPro(
+          true,
+        ).then((_) => AdsService.applyConsentMode());
         _isProController.add(true);
         debugPrint('PurchaseService: Pro-Version aktiviert');
       } else if (purchase.status == PurchaseStatus.error) {
@@ -130,6 +135,7 @@ class PurchaseService {
     final wasPro = await PreferencesService.getIsPro();
     if (wasPro && !_restoredProductIds.contains(_productId)) {
       await PreferencesService.setIsPro(false);
+      await AdsService.applyConsentMode();
       _isProController.add(false);
       debugPrint(
         'PurchaseService: Kauf nicht mehr aktiv – Pro-Status aufgehoben',

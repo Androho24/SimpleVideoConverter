@@ -724,4 +724,82 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Siva pozadina';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Videozapisi: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Rezanje i titlovi dostupni su samo za jedan videozapis.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Neki videozapisi nisu se mogli pročitati i izostavljeni su ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Dodano je samo prvih $max videozapisa.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Ukloni';
+
+  @override
+  String get batchAudioFolderTitle => 'Spremi audiodatoteke';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Odaberite mapu za audiodatoteke. Sve datoteke iz ove serije spremit će se ondje.';
+
+  @override
+  String get batchChooseFolder => 'Odaberi mapu';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Videozapis $current od $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Preskoči videozapis';
+
+  @override
+  String get batchCancelContent =>
+      'Već dovršeni videozapisi ostaju spremljeni.';
+
+  @override
+  String get batchStatusWaiting => 'Čeka';
+
+  @override
+  String get batchStatusSaved => 'Spremljeno';
+
+  @override
+  String get batchStatusFailed => 'Nije uspjelo';
+
+  @override
+  String get batchStatusSkipped => 'Preskočeno';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Spremljeno $saved od $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Izbriši izvornike';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Izvornici su premješteni u smeće — odatle ih možete vratiti.';
+
+  @override
+  String get batchStatusNoAudio => 'Bez zvuka';
+
+  @override
+  String get noAudioTrack => 'Ovaj videozapis nema zvučni zapis.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Nijedan od ovih videozapisa nema zvučni zapis.';
 }

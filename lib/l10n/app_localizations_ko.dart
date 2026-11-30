@@ -702,4 +702,78 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => '회색 배경';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '동영상 $count개 · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint => '자르기와 자막은 동영상 하나일 때만 사용할 수 있습니다.';
+
+  @override
+  String batchUnreadable(int count) {
+    return '일부 동영상을 읽을 수 없어 제외했습니다($count개).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return '처음 $max개 동영상만 추가했습니다.';
+  }
+
+  @override
+  String get batchRemoveVideo => '제거';
+
+  @override
+  String get batchAudioFolderTitle => '오디오 파일 저장';
+
+  @override
+  String get batchAudioFolderContent =>
+      '오디오 파일을 저장할 폴더를 선택하세요. 이번 일괄 변환의 모든 파일이 그곳에 저장됩니다.';
+
+  @override
+  String get batchChooseFolder => '폴더 선택';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return '동영상 $current/$total';
+  }
+
+  @override
+  String get batchSkipVideo => '동영상 건너뛰기';
+
+  @override
+  String get batchCancelContent => '이미 완료된 동영상은 저장된 상태로 유지됩니다.';
+
+  @override
+  String get batchStatusWaiting => '대기 중';
+
+  @override
+  String get batchStatusSaved => '저장됨';
+
+  @override
+  String get batchStatusFailed => '실패';
+
+  @override
+  String get batchStatusSkipped => '건너뜀';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$total개 중 $saved개 저장됨';
+  }
+
+  @override
+  String get batchDeleteOriginals => '원본 삭제';
+
+  @override
+  String get batchOriginalsTrashed => '원본을 휴지통으로 옮겼습니다. 휴지통에서 복원할 수 있습니다.';
+
+  @override
+  String get batchStatusNoAudio => '오디오 없음';
+
+  @override
+  String get noAudioTrack => '이 동영상에는 오디오 트랙이 없습니다.';
+
+  @override
+  String get batchNoAudioTracks => '이 동영상들에는 오디오 트랙이 없습니다.';
 }

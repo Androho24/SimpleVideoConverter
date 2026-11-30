@@ -723,4 +723,82 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Kulay-abong background';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Available lang ang pag-trim at subtitle para sa iisang video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'May mga video na hindi mabasa at hindi isinama ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Ang unang $max video lang ang naidagdag.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Alisin';
+
+  @override
+  String get batchAudioFolderTitle => 'I-save ang mga audio file';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Pumili ng folder para sa mga audio file. Doon mase-save ang lahat ng file mula sa batch na ito.';
+
+  @override
+  String get batchChooseFolder => 'Pumili ng folder';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current sa $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Laktawan ang video';
+
+  @override
+  String get batchCancelContent =>
+      'Mananatiling naka-save ang mga video na tapos na.';
+
+  @override
+  String get batchStatusWaiting => 'Naghihintay';
+
+  @override
+  String get batchStatusSaved => 'Na-save';
+
+  @override
+  String get batchStatusFailed => 'Nabigo';
+
+  @override
+  String get batchStatusSkipped => 'Nilaktawan';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved sa $total ang na-save';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'I-delete ang mga orihinal';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Nailipat na ang mga orihinal sa trash — maaari mo itong ibalik mula roon.';
+
+  @override
+  String get batchStatusNoAudio => 'Walang audio';
+
+  @override
+  String get noAudioTrack => 'Walang audio track ang video na ito.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Wala sa mga video na ito ang may audio track.';
 }

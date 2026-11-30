@@ -725,4 +725,82 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Γκρι φόντο';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count βίντεο · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Η περικοπή και οι υπότιτλοι είναι διαθέσιμοι μόνο για ένα βίντεο.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Ορισμένα βίντεο δεν ήταν δυνατό να διαβαστούν και παραλείφθηκαν ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Προστέθηκαν μόνο τα πρώτα $max βίντεο.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Αφαίρεση';
+
+  @override
+  String get batchAudioFolderTitle => 'Αποθήκευση αρχείων ήχου';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Επιλέξτε έναν φάκελο για τα αρχεία ήχου. Όλα τα αρχεία αυτής της παρτίδας θα αποθηκευτούν εκεί.';
+
+  @override
+  String get batchChooseFolder => 'Επιλογή φακέλου';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Βίντεο $current από $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Παράλειψη βίντεο';
+
+  @override
+  String get batchCancelContent =>
+      'Τα βίντεο που έχουν ήδη ολοκληρωθεί παραμένουν αποθηκευμένα.';
+
+  @override
+  String get batchStatusWaiting => 'Σε αναμονή';
+
+  @override
+  String get batchStatusSaved => 'Αποθηκεύτηκε';
+
+  @override
+  String get batchStatusFailed => 'Απέτυχε';
+
+  @override
+  String get batchStatusSkipped => 'Παραλείφθηκε';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Αποθηκεύτηκαν $saved από $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Διαγραφή αρχικών';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Τα αρχικά βίντεο μετακινήθηκαν στον κάδο — μπορείτε να τα επαναφέρετε από εκεί.';
+
+  @override
+  String get batchStatusNoAudio => 'Χωρίς ήχο';
+
+  @override
+  String get noAudioTrack => 'Αυτό το βίντεο δεν έχει κομμάτι ήχου.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Κανένα από αυτά τα βίντεο δεν έχει κομμάτι ήχου.';
 }

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.system.Os
@@ -36,6 +37,20 @@ class OriginalVideoPicker(private val activity: Activity) {
         private const val TAG = "OriginalVideoPicker"
         private const val REQUEST_PICK = 7301
         private const val REQUEST_TRASH = 7302
+        private const val REQUEST_FOLDER = 7303
+
+        // Obergrenze der Batch-Auswahl. Jedes direkt gelesene Video belegt
+        // eine dauerhafte URI-Berechtigung, Android erlaubt 128 (ab Android 11
+        // 512) pro App. Darüber scheitert takePersistableUriPermission, und
+        // jedes weitere Video liefe still über eine Kopie im Cache.
+        const val MAX_VIDEOS = 100
+
+        // Bis Android 10 blendet der System-Dialog den internen Speicher aus
+        // (nur „Downloads“ und Medien-Wurzeln), bis man ihn im ⋮-Menü
+        // einschaltet. Das Extra zeigt ihn gleich. Nicht öffentlich
+        // (DocumentsContract.EXTRA_SHOW_ADVANCED ist @hide), aber seit Android 5
+        // verbreitet; Geräte, die es nicht kennen, ignorieren es.
+        const val EXTRA_SHOW_ADVANCED = "android.content.extra.SHOW_ADVANCED"
 
         // Der Standardpuffer von copyTo (8 KB) bedeutet bei Dateien aus dem
         // MediaStore einen FUSE-Aufruf pro 8 KB — bei einem 1-GB-Video über
@@ -59,21 +74,31 @@ class OriginalVideoPicker(private val activity: Activity) {
     /**
      * Kopierfortschritt 0.0–1.0, auf dem Main-Thread, höchstens einmal pro
      * Prozentpunkt. Bleibt stumm, wenn der Anbieter keine Dateigröße nennt.
+     * Bei mehreren Videos der Fortschritt über alle, siehe [progressOffset].
      */
     var onCopyProgress: ((Double) -> Unit)? = null
 
+    // Rechnet den Kopierfortschritt eines Videos auf die ganze Auswahl um:
+    // Video i von n meldet (i + Anteil) / n. Nur vom Hintergrund-Thread der
+    // Auswahl benutzt, eine Auswahl läuft immer allein (claim).
+    @Volatile private var progressOffset = 0.0
+    @Volatile private var progressScale = 1.0
+
     /**
-     * Öffnet die Dateiauswahl. Ergebnis: null bei Abbruch, sonst
-     * `source` (die `content://`-URI bei Dateien auf dem Gerät, sonst der Pfad
-     * der Kopie im Cache mit echtem Namen), `displayName` und `trashUri`
-     * (MediaStore-URI des Originals, nur ab Android 11 und nur für Dateien aus
-     * dem MediaStore — sonst null, dann gibt es keinen Löschen-Button).
+     * Öffnet die Dateiauswahl, lange drücken wählt mehrere Videos. Ergebnis:
+     * null bei Abbruch, sonst `videos` (je `source` — die `content://`-URI bei
+     * Dateien auf dem Gerät, sonst der Pfad der Kopie im Cache mit echtem
+     * Namen —, `displayName` und `trashUri`, die MediaStore-URI des Originals,
+     * nur ab Android 11 und nur für Dateien aus dem MediaStore), `failed`
+     * (nicht lesbare Videos) und `truncated` (über [MAX_VIDEOS] gewählt).
      */
-    fun pickVideo(result: MethodChannel.Result) {
+    fun pickVideos(result: MethodChannel.Result) {
         if (!claim(result)) return
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "video/*"
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+            putExtra(EXTRA_SHOW_ADVANCED, true)
         }
         try {
             activity.startActivityForResult(intent, REQUEST_PICK)
@@ -87,16 +112,19 @@ class OriginalVideoPicker(private val activity: Activity) {
         }
     }
 
-    /** Legt das Original über den System-Dialog in den Papierkorb. Ergebnis: bestätigt ja/nein. */
-    fun trashOriginal(uri: String?, result: MethodChannel.Result) {
-        if (uri == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+    /**
+     * Legt die Originale über den System-Dialog in den Papierkorb, mehrere
+     * mit einer einzigen Rückfrage. Ergebnis: bestätigt ja/nein.
+     */
+    fun trashOriginals(uris: List<String>?, result: MethodChannel.Result) {
+        if (uris.isNullOrEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             result.success(false)
             return
         }
         if (!claim(result)) return
         try {
             val request = MediaStore.createTrashRequest(
-                activity.contentResolver, listOf(Uri.parse(uri)), true
+                activity.contentResolver, uris.map { Uri.parse(it) }, true
             )
             activity.startIntentSenderForResult(request.intentSender, REQUEST_TRASH, null, 0, 0, 0)
         } catch (e: Exception) {
@@ -107,40 +135,186 @@ class OriginalVideoPicker(private val activity: Activity) {
     }
 
     /**
-     * Gibt alle dauerhaften Leseberechtigungen frei außer der für [keep] (die
-     * URI des gerade geladenen Videos, null für alle). Android begrenzt sie auf
-     * 128 bzw. ab Android 11 512 pro App.
+     * Gibt alle dauerhaften Berechtigungen frei außer denen für [keep] (die
+     * URIs der gerade geladenen Videos und ein laufender Zielordner, leer für
+     * alle). Android begrenzt sie auf 128 bzw. ab Android 11 512 pro App.
      */
-    fun releaseAccess(keep: String?) {
+    fun releaseAccess(keep: Collection<String>) {
         val resolver = activity.contentResolver
         for (permission in resolver.persistedUriPermissions) {
-            if (permission.uri.toString() == keep) continue
-            try {
-                resolver.releasePersistableUriPermission(
-                    permission.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            } catch (e: Exception) {
-                Log.w(TAG, "Freigabe abgelehnt: ${permission.uri}", e)
-            }
+            if (permission.uri.toString() in keep) continue
+            releasePermission(permission.uri, permission.isWritePermission)
         }
+    }
+
+    /** Gibt den Zielordner aus [pickOutputFolder] wieder frei. */
+    fun releaseFolderAccess(uri: String?) {
+        if (uri == null) return
+        releasePermission(Uri.parse(uri), true)
+    }
+
+    private fun releasePermission(uri: Uri, write: Boolean) {
+        val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or
+            (if (write) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0)
+        try {
+            activity.contentResolver.releasePersistableUriPermission(uri, flags)
+        } catch (e: Exception) {
+            Log.w(TAG, "Freigabe abgelehnt: $uri", e)
+        }
+    }
+
+    /**
+     * Lässt einen Ordner wählen, in den eine Batch-Konvertierung ihre
+     * Audiodateien legt — statt eines Speichern-Dialogs pro Datei. Ergebnis:
+     * die Baum-URI oder null bei Abbruch. Braucht keine Speicherberechtigung,
+     * auch nicht unter Android 10. Die Berechtigung wird dauerhaft gemacht,
+     * weil die Konvertierung die Activity überleben kann; freigegeben über
+     * [releaseFolderAccess], spätestens beim nächsten Start über [releaseAccess].
+     */
+    fun pickOutputFolder(result: MethodChannel.Result) {
+        if (!claim(result)) return
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                .putExtra(EXTRA_SHOW_ADVANCED, true)
+            activity.startActivityForResult(intent, REQUEST_FOLDER)
+        } catch (e: Exception) {
+            Log.w(TAG, "Ordnerauswahl nicht verfügbar", e)
+            pendingResult = null
+            result.error("no_picker", e.message, null)
+        }
+    }
+
+    /**
+     * Kopiert [path] als [displayName] in den Ordner [folder] aus
+     * [pickOutputFolder]. Einen vorhandenen Namen benennt der Anbieter selbst
+     * um („Name (1).mp3“). Ergebnis: true oder ein Fehler.
+     */
+    fun saveToFolder(
+        folder: String?,
+        path: String?,
+        displayName: String?,
+        mimeType: String?,
+        result: MethodChannel.Result,
+    ) {
+        if (folder == null || path == null || displayName == null) {
+            result.error("invalid_args", "folder, path und displayName erforderlich", null)
+            return
+        }
+        Thread {
+            val error = try {
+                val tree = Uri.parse(folder)
+                val parent = DocumentsContract.buildDocumentUriUsingTree(
+                    tree, DocumentsContract.getTreeDocumentId(tree)
+                )
+                val target = DocumentsContract.createDocument(
+                    activity.contentResolver, parent, mimeType ?: "audio/*", displayName
+                ) ?: throw IllegalStateException("createDocument lieferte null")
+                activity.contentResolver.openOutputStream(target).use { output ->
+                    requireNotNull(output) { "Kein Datenstrom für $target" }
+                    File(path).inputStream().use { it.copyTo(output, COPY_BUFFER_BYTES) }
+                }
+                null
+            } catch (e: Exception) {
+                Log.w(TAG, "Speichern im Ordner fehlgeschlagen", e)
+                e
+            }
+            activity.runOnUiThread {
+                if (error == null) {
+                    result.success(true)
+                } else {
+                    result.error("save_failed", error.message, null)
+                }
+            }
+        }.start()
     }
 
     /** @return true, wenn der Request hierher gehörte. */
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
-        if (requestCode != REQUEST_PICK && requestCode != REQUEST_TRASH) return false
+        if (requestCode != REQUEST_PICK && requestCode != REQUEST_TRASH &&
+            requestCode != REQUEST_FOLDER
+        ) {
+            return false
+        }
         val result = pendingResult ?: return true
         pendingResult = null
         if (requestCode == REQUEST_TRASH) {
             result.success(resultCode == Activity.RESULT_OK)
             return true
         }
-        val picked = data?.data
-        if (resultCode != Activity.RESULT_OK || picked == null) {
+        if (requestCode == REQUEST_FOLDER) {
+            result.success(if (resultCode == Activity.RESULT_OK) takeFolder(data?.data) else null)
+            return true
+        }
+        val picked = pickedUris(data)
+        if (resultCode != Activity.RESULT_OK || picked.isEmpty()) {
             result.success(null)
             return true
         }
-        resolveInBackground(picked, result)
+        resolveAllInBackground(picked, result)
         return true
+    }
+
+    private fun takeFolder(uri: Uri?): String? {
+        if (uri == null) return null
+        return try {
+            activity.contentResolver.takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            )
+            uri.toString()
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Keine dauerhafte Berechtigung für Ordner $uri", e)
+            null
+        }
+    }
+
+    /** Mehrfachauswahl kommt als ClipData, eine einzelne Datei als data. */
+    private fun pickedUris(data: Intent?): List<Uri> {
+        if (data == null) return emptyList()
+        val clip = data.clipData
+        if (clip != null && clip.itemCount > 0) {
+            return (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri }.distinct()
+        }
+        return listOfNotNull(data.data)
+    }
+
+    /**
+     * Wie [resolveInBackground] für die ganze Auswahl. Ein nicht lesbares
+     * Video fällt heraus, statt die Auswahl scheitern zu lassen; erst wenn
+     * keines lesbar ist, kommt ein Fehler.
+     */
+    private fun resolveAllInBackground(uris: List<Uri>, result: MethodChannel.Result) {
+        val accepted = uris.take(MAX_VIDEOS)
+        Thread {
+            val videos = mutableListOf<Map<String, Any?>>()
+            var failed = 0
+            for ((index, uri) in accepted.withIndex()) {
+                progressOffset = index.toDouble() / accepted.size
+                progressScale = 1.0 / accepted.size
+                try {
+                    videos.add(resolvePicked(uri))
+                } catch (e: Exception) {
+                    Log.w(TAG, "Video nicht lesbar: $uri", e)
+                    failed++
+                }
+                if (accepted.size > 1) reportProgress((index + 1.0) / accepted.size, scaled = false)
+            }
+            progressOffset = 0.0
+            progressScale = 1.0
+            activity.runOnUiThread {
+                if (videos.isEmpty()) {
+                    result.error("copy_failed", "Kein Video konnte gelesen werden", null)
+                } else {
+                    result.success(
+                        mapOf(
+                            "videos" to videos,
+                            "failed" to failed,
+                            "truncated" to (uris.size > accepted.size),
+                        )
+                    )
+                }
+            }
+        }.start()
     }
 
     /**
@@ -263,9 +437,10 @@ class OriginalVideoPicker(private val activity: Activity) {
         return target.path
     }
 
-    private fun reportProgress(fraction: Double) {
+    private fun reportProgress(fraction: Double, scaled: Boolean = true) {
         val callback = onCopyProgress ?: return
-        activity.runOnUiThread { callback(fraction) }
+        val overall = if (scaled) progressOffset + fraction * progressScale else fraction
+        activity.runOnUiThread { callback(overall) }
     }
 
     /** Name und Größe in Bytes; beides null, wenn der Anbieter sie nicht kennt. */

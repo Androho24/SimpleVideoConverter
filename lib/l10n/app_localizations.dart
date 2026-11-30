@@ -1452,6 +1452,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grey background'**
   String get subtitleBackgroundTitle;
+
+  /// Batch: Kopfzeile der Videoliste, Anzahl der gewählten Videos und ihre Gesamtdauer (z. B. 1:02:03). count ist immer mindestens 2
+  ///
+  /// In en, this message translates to:
+  /// **'{count} videos · {duration}'**
+  String batchSummary(int count, String duration);
+
+  /// Batch: Hinweis unter der Videoliste, dass Zuschneiden und Untertitel nur bei einem einzelnen Video gehen
+  ///
+  /// In en, this message translates to:
+  /// **'Trimming and subtitles are only available for a single video.'**
+  String get batchOnlySingleHint;
+
+  /// Batch: SnackBar, einige der gewählten Videos ließen sich nicht lesen und fehlen in der Liste
+  ///
+  /// In en, this message translates to:
+  /// **'Some videos could not be read and were left out ({count}).'**
+  String batchUnreadable(int count);
+
+  /// Batch: SnackBar, mehr Videos gewählt als erlaubt, nur die ersten wurden übernommen
+  ///
+  /// In en, this message translates to:
+  /// **'Only the first {max} videos were added.'**
+  String batchTruncated(int max);
+
+  /// Batch: Tooltip des Knopfs, der ein Video aus der Liste entfernt
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get batchRemoveVideo;
+
+  /// Batch: Dialogtitel vor der Ordnerauswahl für Audiodateien (Nur Audio)
+  ///
+  /// In en, this message translates to:
+  /// **'Save audio files'**
+  String get batchAudioFolderTitle;
+
+  /// Batch: Dialogtext, alle Audiodateien des Batches landen in einem gewählten Ordner
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder for the audio files. All files from this batch will be saved there.'**
+  String get batchAudioFolderContent;
+
+  /// Batch: Knopf im Dialog, öffnet die Ordnerauswahl
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get batchChooseFolder;
+
+  /// Batch: Überschrift während der Konvertierung, laufendes Video von allen
+  ///
+  /// In en, this message translates to:
+  /// **'Video {current} of {total}'**
+  String batchProgressTitle(int current, int total);
+
+  /// Batch: Knopf, bricht das laufende Video ab und macht mit dem nächsten weiter
+  ///
+  /// In en, this message translates to:
+  /// **'Skip video'**
+  String get batchSkipVideo;
+
+  /// Batch: Text im Abbrechen-Dialog, fertige Videos bleiben gespeichert
+  ///
+  /// In en, this message translates to:
+  /// **'Videos that are already finished stay saved.'**
+  String get batchCancelContent;
+
+  /// Batch: Status eines Videos, das noch nicht dran war
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get batchStatusWaiting;
+
+  /// Batch: Status eines fertig konvertierten und gespeicherten Videos
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get batchStatusSaved;
+
+  /// Batch: Status eines Videos, dessen Konvertierung oder Speichern scheiterte
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get batchStatusFailed;
+
+  /// Batch: Status eines übersprungenen oder durch Abbruch nicht konvertierten Videos
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get batchStatusSkipped;
+
+  /// Batch: Ergebnis am Ende, so viele von allen Videos gespeichert
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {total} saved'**
+  String batchResult(int saved, int total);
+
+  /// Batch: Knopf, legt die Originale der gespeicherten Videos in den Papierkorb
+  ///
+  /// In en, this message translates to:
+  /// **'Delete originals'**
+  String get batchDeleteOriginals;
+
+  /// Batch: SnackBar, die Originale liegen im Papierkorb und lassen sich wiederherstellen
+  ///
+  /// In en, this message translates to:
+  /// **'Originals moved to the trash — you can restore them from there.'**
+  String get batchOriginalsTrashed;
+
+  /// Batch: Status eines Videos, das bei „Nur Audio“ übersprungen wurde, weil es keine Tonspur hat. Kurz, steht in der Statusspalte der Liste
+  ///
+  /// In en, this message translates to:
+  /// **'No audio'**
+  String get batchStatusNoAudio;
+
+  /// SnackBar beim Konvertieren mit „Nur Audio“: Das geladene Video hat keine Tonspur, es gibt nichts zu extrahieren
+  ///
+  /// In en, this message translates to:
+  /// **'This video has no audio track.'**
+  String get noAudioTrack;
+
+  /// Batch: SnackBar beim Konvertieren mit „Nur Audio“, keines der gewählten Videos hat eine Tonspur
+  ///
+  /// In en, this message translates to:
+  /// **'None of these videos has an audio track.'**
+  String get batchNoAudioTracks;
 }
 
 class _AppLocalizationsDelegate

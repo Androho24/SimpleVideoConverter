@@ -714,4 +714,80 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'พื้นหลังสีเทา';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'วิดีโอ $count รายการ · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'การตัดต่อและคำบรรยายใช้ได้กับวิดีโอเดียวเท่านั้น';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'อ่านวิดีโอบางรายการไม่ได้ จึงไม่ได้เพิ่ม ($count)';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'เพิ่มเฉพาะวิดีโอ $max รายการแรกเท่านั้น';
+  }
+
+  @override
+  String get batchRemoveVideo => 'นำออก';
+
+  @override
+  String get batchAudioFolderTitle => 'บันทึกไฟล์เสียง';
+
+  @override
+  String get batchAudioFolderContent =>
+      'เลือกโฟลเดอร์สำหรับไฟล์เสียง ไฟล์ทั้งหมดจากชุดนี้จะบันทึกไว้ที่นั่น';
+
+  @override
+  String get batchChooseFolder => 'เลือกโฟลเดอร์';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'วิดีโอ $current จาก $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'ข้ามวิดีโอนี้';
+
+  @override
+  String get batchCancelContent => 'วิดีโอที่เสร็จแล้วยังคงบันทึกอยู่';
+
+  @override
+  String get batchStatusWaiting => 'รอคิว';
+
+  @override
+  String get batchStatusSaved => 'บันทึกแล้ว';
+
+  @override
+  String get batchStatusFailed => 'ไม่สำเร็จ';
+
+  @override
+  String get batchStatusSkipped => 'ข้ามแล้ว';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'บันทึกแล้ว $saved จาก $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'ลบต้นฉบับ';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'ย้ายต้นฉบับไปที่ถังขยะแล้ว — กู้คืนได้จากที่นั่น';
+
+  @override
+  String get batchStatusNoAudio => 'ไม่มีเสียง';
+
+  @override
+  String get noAudioTrack => 'วิดีโอนี้ไม่มีแทร็กเสียง';
+
+  @override
+  String get batchNoAudioTracks => 'ไม่มีวิดีโอใดในนี้ที่มีแทร็กเสียง';
 }

@@ -726,4 +726,81 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Fond gris';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count vidéos · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Le découpage et les sous-titres ne sont disponibles que pour une seule vidéo.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Certaines vidéos n\'ont pas pu être lues et ont été ignorées ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Seules les $max premières vidéos ont été ajoutées.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Retirer';
+
+  @override
+  String get batchAudioFolderTitle => 'Enregistrer les fichiers audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Choisissez un dossier pour les fichiers audio. Tous les fichiers de ce lot y seront enregistrés.';
+
+  @override
+  String get batchChooseFolder => 'Choisir un dossier';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Vidéo $current sur $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Passer la vidéo';
+
+  @override
+  String get batchCancelContent =>
+      'Les vidéos déjà terminées restent enregistrées.';
+
+  @override
+  String get batchStatusWaiting => 'En attente';
+
+  @override
+  String get batchStatusSaved => 'Enregistrée';
+
+  @override
+  String get batchStatusFailed => 'Échec';
+
+  @override
+  String get batchStatusSkipped => 'Ignorée';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved sur $total enregistrées';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Supprimer les originaux';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originaux déplacés dans la corbeille — vous pouvez les y restaurer.';
+
+  @override
+  String get batchStatusNoAudio => 'Sans son';
+
+  @override
+  String get noAudioTrack => 'Cette vidéo n\'a pas de piste audio.';
+
+  @override
+  String get batchNoAudioTracks => 'Aucune de ces vidéos n\'a de piste audio.';
 }

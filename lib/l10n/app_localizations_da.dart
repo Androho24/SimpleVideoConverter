@@ -722,4 +722,81 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Grå baggrund';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videoer · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Beskæring og undertekster er kun tilgængelige for en enkelt video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Nogle videoer kunne ikke læses og blev udeladt ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Kun de første $max videoer blev tilføjet.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Fjern';
+
+  @override
+  String get batchAudioFolderTitle => 'Gem lydfiler';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Vælg en mappe til lydfilerne. Alle filer fra denne omgang gemmes der.';
+
+  @override
+  String get batchChooseFolder => 'Vælg mappe';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current af $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Spring video over';
+
+  @override
+  String get batchCancelContent =>
+      'Videoer, der allerede er færdige, forbliver gemt.';
+
+  @override
+  String get batchStatusWaiting => 'Venter';
+
+  @override
+  String get batchStatusSaved => 'Gemt';
+
+  @override
+  String get batchStatusFailed => 'Mislykkedes';
+
+  @override
+  String get batchStatusSkipped => 'Sprunget over';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved af $total gemt';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Slet originaler';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originalerne er flyttet til papirkurven — du kan gendanne dem derfra.';
+
+  @override
+  String get batchStatusNoAudio => 'Ingen lyd';
+
+  @override
+  String get noAudioTrack => 'Denne video har ikke noget lydspor.';
+
+  @override
+  String get batchNoAudioTracks => 'Ingen af disse videoer har et lydspor.';
 }

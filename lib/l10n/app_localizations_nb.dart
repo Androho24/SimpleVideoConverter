@@ -722,4 +722,81 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Grå bakgrunn';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videoer · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Beskjæring og undertekster er bare tilgjengelig for én video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Noen videoer kunne ikke leses og ble utelatt ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Bare de første $max videoene ble lagt til.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Fjern';
+
+  @override
+  String get batchAudioFolderTitle => 'Lagre lydfiler';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Velg en mappe for lydfilene. Alle filene fra denne runden lagres der.';
+
+  @override
+  String get batchChooseFolder => 'Velg mappe';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current av $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Hopp over video';
+
+  @override
+  String get batchCancelContent =>
+      'Videoer som allerede er ferdige, forblir lagret.';
+
+  @override
+  String get batchStatusWaiting => 'Venter';
+
+  @override
+  String get batchStatusSaved => 'Lagret';
+
+  @override
+  String get batchStatusFailed => 'Mislyktes';
+
+  @override
+  String get batchStatusSkipped => 'Hoppet over';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved av $total lagret';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Slett originalene';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originalene er flyttet til papirkurven — du kan gjenopprette dem derfra.';
+
+  @override
+  String get batchStatusNoAudio => 'Ingen lyd';
+
+  @override
+  String get noAudioTrack => 'Denne videoen har ikke noe lydspor.';
+
+  @override
+  String get batchNoAudioTracks => 'Ingen av disse videoene har lydspor.';
 }

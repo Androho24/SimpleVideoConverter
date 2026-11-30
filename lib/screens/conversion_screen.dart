@@ -17,6 +17,7 @@ import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../services/conversion_service_manager.dart';
+import '../services/ffmpeg_log.dart';
 import '../services/gallery_service.dart';
 import '../services/output_size_estimator.dart';
 import '../services/preferences_service.dart';
@@ -282,7 +283,7 @@ class _ConversionScreenState extends State<ConversionScreen>
           FirebaseCrashlytics.instance.recordError(
             Exception('FFmpeg hardware encoder failed'),
             null,
-            reason: _sanitizeFfmpegLog(log),
+            reason: FfmpegLog.sanitize(log),
           ),
         );
         if (!mounted || _isCancelled) {
@@ -314,7 +315,7 @@ class _ConversionScreenState extends State<ConversionScreen>
           FirebaseCrashlytics.instance.recordError(
             Exception('FFmpeg conversion failed'),
             null,
-            reason: _sanitizeFfmpegLog(log),
+            reason: FfmpegLog.sanitize(log),
           ),
         );
         if (mounted) {
@@ -720,37 +721,5 @@ class _ConversionScreenState extends State<ConversionScreen>
         ),
       ),
     );
-  }
-
-  /// Entfernt personenbezogene Daten aus dem FFmpeg-Log, bevor er an Crashlytics
-  /// geht. Betroffen sind (a) Eingabe-/Ausgabepfade — können den Original-
-  /// Dateinamen des Nutzers enthalten — und (b) der Container-Metadaten-Block,
-  /// den FFmpeg beim Default-Loglevel ausgibt (GPS-Standort, Aufnahmezeitpunkt,
-  /// Gerätehersteller/-modell). Der technisch relevante Rest (Encoder-Fehler,
-  /// "Conversion failed" etc.) bleibt fürs Debugging erhalten.
-  ///
-  /// Bewusst konservativ: lieber ein paar Metadaten-Zeilen zu viel entfernt als
-  /// versehentlich Standort/Dateiname durchgelassen.
-  static String _sanitizeFfmpegLog(String log) {
-    // Sensible Metadaten-Schlüssel aus dem Video-Container (case-insensitive).
-    final metadataKey = RegExp(
-      r"^\s*(location(-\w+)?|creation_time|com\.android\.[\w.]*|"
-      r"com\.apple\.[\w.]*|make|model|artist|title|album|comment|"
-      r"copyright|date)\s*:",
-      caseSensitive: false,
-    );
-    // Pfade in Anführungszeichen: Input #0 ... from '...' / Output #0 ... to '...'
-    final quotedPath = RegExp(r"(from|to)\s+'[^']*'");
-    // content://-URIs (SAF-Eingabe via file_picker).
-    final contentUri = RegExp(r"content://\S+");
-
-    final kept = log.split('\n').where((line) => !metadataKey.hasMatch(line));
-    return kept
-        .join('\n')
-        .replaceAllMapped(
-          quotedPath,
-          (m) => "${m[1]} '<${m[1] == 'from' ? 'input' : 'output'}>'",
-        )
-        .replaceAll(contentUri, 'content://<redacted>');
   }
 }

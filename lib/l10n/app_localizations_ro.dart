@@ -723,4 +723,82 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Fundal gri';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Videoclipuri: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Decuparea și subtitrările sunt disponibile doar pentru un singur videoclip.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Unele videoclipuri nu au putut fi citite și au fost omise ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Au fost adăugate doar primele $max videoclipuri.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Elimină';
+
+  @override
+  String get batchAudioFolderTitle => 'Salvează fișierele audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Alege un dosar pentru fișierele audio. Toate fișierele din acest lot vor fi salvate acolo.';
+
+  @override
+  String get batchChooseFolder => 'Alege dosarul';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Videoclipul $current din $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Sari peste videoclip';
+
+  @override
+  String get batchCancelContent =>
+      'Videoclipurile deja finalizate rămân salvate.';
+
+  @override
+  String get batchStatusWaiting => 'În așteptare';
+
+  @override
+  String get batchStatusSaved => 'Salvat';
+
+  @override
+  String get batchStatusFailed => 'Eșuat';
+
+  @override
+  String get batchStatusSkipped => 'Omis';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Salvate: $saved din $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Șterge originalele';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originalele au fost mutate în coșul de gunoi — le poți restabili de acolo.';
+
+  @override
+  String get batchStatusNoAudio => 'Fără sunet';
+
+  @override
+  String get noAudioTrack => 'Acest videoclip nu are pistă audio.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Niciunul dintre aceste videoclipuri nu are pistă audio.';
 }

@@ -27,17 +27,30 @@ class AppOpenAdManagerImpl : AppOpenAdManager {
         this.application = application
     }
 
-    override fun requestConsent(activity: Activity, onReady: (Boolean) -> Unit) {
-        if (isProPurchased()) {
-            Log.d(TAG, "requestConsent: Pro aktiv – Consent und Ads übersprungen")
+    override fun updateConsent(activity: Activity, onReady: (Boolean) -> Unit) {
+        if (ProStatus.isPro(activity)) {
+            Log.d(TAG, "updateConsent: Pro aktiv – Consent und Ads übersprungen")
             onReady(false)
             return
         }
-        ConsentHelper.requestAndShowIfRequired(activity) { canRequestAds ->
+        ConsentHelper.updateConsentInfo(activity) { canRequestAds ->
+            // Nicht-EU-Nutzer (Status NOT_REQUIRED) bekommen Analytics/Crashlytics
+            // damit schon beim Start, nicht erst nach der ersten Konvertierung.
+            ConsentModeHelper.apply(activity)
+            onReady(canRequestAds)
+        }
+    }
+
+    override fun showConsentFormIfRequired(activity: Activity, onDone: (Boolean) -> Unit) {
+        if (ProStatus.isPro(activity)) {
+            onDone(false)
+            return
+        }
+        ConsentHelper.showFormIfRequired(activity) { canRequestAds ->
             // Frischen Consent auf Firebase anwenden (Analytics/Crashlytics-Signale
             // + Collection), nachdem das Consent-Formular durchlaufen wurde.
             ConsentModeHelper.apply(activity)
-            onReady(canRequestAds)
+            onDone(canRequestAds)
         }
     }
 
@@ -59,8 +72,4 @@ class AppOpenAdManagerImpl : AppOpenAdManager {
             onDone(canRequestAds)
         }
     }
-
-    private fun isProPurchased(): Boolean =
-        application.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-            .getBoolean("flutter.isPro", false)
 }

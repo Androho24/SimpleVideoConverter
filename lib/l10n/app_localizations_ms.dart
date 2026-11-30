@@ -721,4 +721,81 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Latar belakang kelabu';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Pemangkasan dan sari kata hanya tersedia untuk satu video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Sesetengah video tidak dapat dibaca dan ditinggalkan ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Hanya $max video pertama ditambah.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Alih keluar';
+
+  @override
+  String get batchAudioFolderTitle => 'Simpan fail audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Pilih folder untuk fail audio. Semua fail daripada kelompok ini akan disimpan di situ.';
+
+  @override
+  String get batchChooseFolder => 'Pilih folder';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current daripada $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Langkau video';
+
+  @override
+  String get batchCancelContent => 'Video yang sudah siap kekal disimpan.';
+
+  @override
+  String get batchStatusWaiting => 'Menunggu';
+
+  @override
+  String get batchStatusSaved => 'Disimpan';
+
+  @override
+  String get batchStatusFailed => 'Gagal';
+
+  @override
+  String get batchStatusSkipped => 'Dilangkau';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved daripada $total disimpan';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Padam video asal';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Video asal dialihkan ke tong sampah — anda boleh memulihkannya dari situ.';
+
+  @override
+  String get batchStatusNoAudio => 'Tiada audio';
+
+  @override
+  String get noAudioTrack => 'Video ini tiada trek audio.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Tiada satu pun video ini mempunyai trek audio.';
 }

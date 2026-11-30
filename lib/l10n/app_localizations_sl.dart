@@ -723,4 +723,82 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Sivo ozadje';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Videoposnetki: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Obrezovanje in podnapisi so na voljo samo za en videoposnetek.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Nekaterih videoposnetkov ni bilo mogoče prebrati, zato so izpuščeni ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Dodanih je bilo samo prvih $max videoposnetkov.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Odstrani';
+
+  @override
+  String get batchAudioFolderTitle => 'Shrani zvočne datoteke';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Izberite mapo za zvočne datoteke. Vse datoteke iz te serije bodo shranjene tja.';
+
+  @override
+  String get batchChooseFolder => 'Izberi mapo';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Videoposnetek $current od $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Preskoči videoposnetek';
+
+  @override
+  String get batchCancelContent =>
+      'Že dokončani videoposnetki ostanejo shranjeni.';
+
+  @override
+  String get batchStatusWaiting => 'Čaka';
+
+  @override
+  String get batchStatusSaved => 'Shranjeno';
+
+  @override
+  String get batchStatusFailed => 'Ni uspelo';
+
+  @override
+  String get batchStatusSkipped => 'Preskočeno';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Shranjeno $saved od $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Izbriši izvirnike';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Izvirniki so premaknjeni v koš — od tam jih lahko obnovite.';
+
+  @override
+  String get batchStatusNoAudio => 'Brez zvoka';
+
+  @override
+  String get noAudioTrack => 'Ta videoposnetek nima zvočnega posnetka.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Noben od teh videoposnetkov nima zvočnega posnetka.';
 }

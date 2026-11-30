@@ -724,4 +724,81 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Серый фон';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Видео: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Обрезка и субтитры доступны только для одного видео.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Некоторые видео не удалось прочитать, они пропущены ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Добавлены только первые видео (не больше $max).';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Убрать';
+
+  @override
+  String get batchAudioFolderTitle => 'Сохранить аудиофайлы';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Выберите папку для аудиофайлов. Все файлы из этой серии будут сохранены туда.';
+
+  @override
+  String get batchChooseFolder => 'Выбрать папку';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Видео $current из $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Пропустить видео';
+
+  @override
+  String get batchCancelContent => 'Уже готовые видео останутся сохранёнными.';
+
+  @override
+  String get batchStatusWaiting => 'Ожидает';
+
+  @override
+  String get batchStatusSaved => 'Сохранено';
+
+  @override
+  String get batchStatusFailed => 'Ошибка';
+
+  @override
+  String get batchStatusSkipped => 'Пропущено';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Сохранено $saved из $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Удалить оригиналы';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Оригиналы перемещены в корзину — оттуда их можно восстановить.';
+
+  @override
+  String get batchStatusNoAudio => 'Без звука';
+
+  @override
+  String get noAudioTrack => 'В этом видео нет звуковой дорожки.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Ни в одном из этих видео нет звуковой дорожки.';
 }

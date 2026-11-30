@@ -77,6 +77,7 @@ class ConversionService : Service() {
             ACTION_UPDATE_PROGRESS -> {
                 val percent = intent.getIntExtra(EXTRA_PERCENT, 0)
                 val speedText = intent.getStringExtra(EXTRA_SPEED_TEXT) ?: ""
+                intent.getStringExtra(EXTRA_FILE_NAME)?.let { currentFileName = it }
                 notificationManager.notify(
                     NOTIFICATION_ID_PROGRESS,
                     buildProgressNotification(percent, speedText)

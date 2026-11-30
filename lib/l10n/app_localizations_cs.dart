@@ -719,4 +719,80 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Šedé pozadí';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return 'Videa: $count · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Oříznutí a titulky jsou dostupné jen pro jedno video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Některá videa nešlo načíst a byla vynechána ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Bylo přidáno jen prvních $max videí.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Odebrat';
+
+  @override
+  String get batchAudioFolderTitle => 'Uložit zvukové soubory';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Vyberte složku pro zvukové soubory. Uloží se do ní všechny soubory z této dávky.';
+
+  @override
+  String get batchChooseFolder => 'Vybrat složku';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current z $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Přeskočit video';
+
+  @override
+  String get batchCancelContent => 'Hotová videa zůstanou uložená.';
+
+  @override
+  String get batchStatusWaiting => 'Čeká';
+
+  @override
+  String get batchStatusSaved => 'Uloženo';
+
+  @override
+  String get batchStatusFailed => 'Nezdařilo se';
+
+  @override
+  String get batchStatusSkipped => 'Přeskočeno';
+
+  @override
+  String batchResult(int saved, int total) {
+    return 'Uloženo $saved z $total';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Smazat originály';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Originály byly přesunuty do koše — odtud je lze obnovit.';
+
+  @override
+  String get batchStatusNoAudio => 'Bez zvuku';
+
+  @override
+  String get noAudioTrack => 'Toto video nemá zvukovou stopu.';
+
+  @override
+  String get batchNoAudioTracks => 'Žádné z těchto videí nemá zvukovou stopu.';
 }

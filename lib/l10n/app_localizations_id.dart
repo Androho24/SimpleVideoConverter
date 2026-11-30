@@ -721,4 +721,81 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Latar abu-abu';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count video · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'Pemangkasan dan subtitel hanya tersedia untuk satu video.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Beberapa video tidak dapat dibaca dan dilewati ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Hanya $max video pertama yang ditambahkan.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Hapus';
+
+  @override
+  String get batchAudioFolderTitle => 'Simpan file audio';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Pilih folder untuk file audio. Semua file dari kumpulan ini akan disimpan di sana.';
+
+  @override
+  String get batchChooseFolder => 'Pilih folder';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return 'Video $current dari $total';
+  }
+
+  @override
+  String get batchSkipVideo => 'Lewati video';
+
+  @override
+  String get batchCancelContent => 'Video yang sudah selesai tetap tersimpan.';
+
+  @override
+  String get batchStatusWaiting => 'Menunggu';
+
+  @override
+  String get batchStatusSaved => 'Tersimpan';
+
+  @override
+  String get batchStatusFailed => 'Gagal';
+
+  @override
+  String get batchStatusSkipped => 'Dilewati';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved dari $total tersimpan';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Hapus video asli';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Video asli dipindahkan ke sampah — Anda bisa memulihkannya dari sana.';
+
+  @override
+  String get batchStatusNoAudio => 'Tanpa audio';
+
+  @override
+  String get noAudioTrack => 'Video ini tidak memiliki trek audio.';
+
+  @override
+  String get batchNoAudioTracks =>
+      'Tidak satu pun video ini memiliki trek audio.';
 }

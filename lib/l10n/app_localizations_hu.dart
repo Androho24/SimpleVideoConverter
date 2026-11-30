@@ -724,4 +724,80 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get subtitleBackgroundTitle => 'Szürke háttér';
+
+  @override
+  String batchSummary(int count, String duration) {
+    return '$count videó · $duration';
+  }
+
+  @override
+  String get batchOnlySingleHint =>
+      'A vágás és a feliratok csak egyetlen videónál érhetők el.';
+
+  @override
+  String batchUnreadable(int count) {
+    return 'Néhány videót nem sikerült beolvasni, ezek kimaradtak ($count).';
+  }
+
+  @override
+  String batchTruncated(int max) {
+    return 'Csak az első $max videó lett hozzáadva.';
+  }
+
+  @override
+  String get batchRemoveVideo => 'Eltávolítás';
+
+  @override
+  String get batchAudioFolderTitle => 'Hangfájlok mentése';
+
+  @override
+  String get batchAudioFolderContent =>
+      'Válassz mappát a hangfájloknak. A sorozat összes fájlja oda kerül.';
+
+  @override
+  String get batchChooseFolder => 'Mappa kiválasztása';
+
+  @override
+  String batchProgressTitle(int current, int total) {
+    return '$current/$total. videó';
+  }
+
+  @override
+  String get batchSkipVideo => 'Videó kihagyása';
+
+  @override
+  String get batchCancelContent => 'A már elkészült videók mentve maradnak.';
+
+  @override
+  String get batchStatusWaiting => 'Várakozik';
+
+  @override
+  String get batchStatusSaved => 'Mentve';
+
+  @override
+  String get batchStatusFailed => 'Sikertelen';
+
+  @override
+  String get batchStatusSkipped => 'Kihagyva';
+
+  @override
+  String batchResult(int saved, int total) {
+    return '$saved/$total mentve';
+  }
+
+  @override
+  String get batchDeleteOriginals => 'Eredetiek törlése';
+
+  @override
+  String get batchOriginalsTrashed =>
+      'Az eredetiek a kukába kerültek — onnan visszaállíthatod őket.';
+
+  @override
+  String get batchStatusNoAudio => 'Nincs hang';
+
+  @override
+  String get noAudioTrack => 'Ennek a videónak nincs hangsávja.';
+
+  @override
+  String get batchNoAudioTracks => 'Egyik videónak sincs hangsávja.';
 }

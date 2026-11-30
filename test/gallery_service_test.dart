@@ -83,7 +83,7 @@ void main() {
       GalleryService.listenForSharedVideos(() => notified++);
       messenger.setMockMethodCallHandler(channel, (_) async => null);
 
-      await GalleryService.pickVideo();
+      await GalleryService.pickVideos();
       await fromAndroid('sharedVideoAvailable');
 
       expect(notified, 1);
@@ -93,10 +93,71 @@ void main() {
       final progress = <double>[];
       messenger.setMockMethodCallHandler(channel, (_) async => null);
 
-      await GalleryService.pickVideo(onCopyProgress: progress.add);
+      await GalleryService.pickVideos(onCopyProgress: progress.add);
       await fromAndroid('pickProgress', 1.0);
 
       expect(progress, isEmpty);
+    });
+  });
+  group('picking videos', () {
+    test('returns every readable video with failures and truncation', () async {
+      final progress = <double>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'pickVideos');
+        await fromAndroid('pickProgress', 0.5);
+        return {
+          'videos': [
+            {
+              'source': 'content://media/1',
+              'displayName': 'a.mp4',
+              'trashUri': 'content://media/external/video/media/1',
+            },
+            {'source': '/cache/id/b.mov', 'displayName': 'b.mov'},
+          ],
+          'failed': 1,
+          'truncated': true,
+        };
+      });
+
+      final picked = await GalleryService.pickVideos(
+        onCopyProgress: progress.add,
+      );
+
+      expect(picked!.videos.map((v) => v.source), [
+        'content://media/1',
+        '/cache/id/b.mov',
+      ]);
+      expect(picked.videos.first.trashUri, isNotNull);
+      expect(picked.videos.last.trashUri, isNull);
+      expect(picked.failedCount, 1);
+      expect(picked.truncated, isTrue);
+      expect(progress, [0.5]);
+    });
+
+    test('returns null when the picker is cancelled', () async {
+      messenger.setMockMethodCallHandler(channel, (_) async => null);
+      expect(await GalleryService.pickVideos(), isNull);
+    });
+
+    test('sends all kept sources when releasing access', () async {
+      Object? keep;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        keep = (call.arguments as Map)['keep'];
+        return null;
+      });
+      await GalleryService.releaseVideoAccess(keep: {'content://a', 'b'});
+      expect(keep, ['content://a', 'b']);
+    });
+
+    test('trashes several originals in one request', () async {
+      Object? uris;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'trashOriginals');
+        uris = (call.arguments as Map)['uris'];
+        return true;
+      });
+      expect(await GalleryService.trashOriginals(['x', 'y']), isTrue);
+      expect(uris, ['x', 'y']);
     });
   });
 }
