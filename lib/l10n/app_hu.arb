@@ -107,6 +107,10 @@
   "trimArea": "Vágási tartomány",
   "trimStartLabel": "Kezdet: {time}",
   "trimEndLabel": "Vég: {time}",
+  "trimStartHere": "Kezdet itt",
+  "trimEndHere": "Vég itt",
+  "trimNudgeEarlier": "0,1 mp-cel korábban",
+  "trimNudgeLater": "0,1 mp-cel később",
   "adLoading": "Hirdetés betöltése…",
   "convertedPrefix": "atalakitott_",
   "removeAdsTitle": "Hirdetések eltávolítása",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Az eredetiek a kukába kerültek — onnan visszaállíthatod őket.",
   "batchStatusNoAudio": "Nincs hang",
   "noAudioTrack": "Ennek a videónak nincs hangsávja.",
-  "batchNoAudioTracks": "Egyik videónak sincs hangsávja."
+  "batchNoAudioTracks": "Egyik videónak sincs hangsávja.",
+  "welcomeTitle": "Üdv a Videókonvertálóban",
+  "welcomeIntro": "Koppints a „{selectButton}” gombra, válassz minőséget, majd koppints az „{convertButton}” gombra. Minden közvetlenül a telefonodon történik, a videóidat nem tölti fel sehová.",
+  "welcomeDiscover": "Fedezz fel további lehetőségeket",
+  "welcomeBatchTitle": "Több videó egyszerre",
+  "welcomeBatchDescription": "Jelölj ki több videót a választóban. Egymás után alakítja át őket ugyanazokkal a beállításokkal.",
+  "welcomeShareTitle": "Közvetlenül a galériából",
+  "welcomeShareDescription": "A galériában koppints egy videónál a „Megosztás” gombra, és válaszd a „Videókonvertáló” lehetőséget.",
+  "welcomeExpertTitle": "Szakértői mód",
+  "welcomeExpertDescription": "Te választod meg a kodeket, a formátumot, a felbontást és a bitrátát, és feliratot is adhatsz hozzá.",
+  "welcomeOutro": "Jó konvertálást!",
+  "welcomeStart": "Kezdjük"
 }

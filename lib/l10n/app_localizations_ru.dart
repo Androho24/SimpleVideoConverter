@@ -369,6 +369,18 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Начало здесь';
+
+  @override
+  String get trimEndHere => 'Конец здесь';
+
+  @override
+  String get trimNudgeEarlier => 'На 0,1 с раньше';
+
+  @override
+  String get trimNudgeLater => 'На 0,1 с позже';
+
+  @override
   String get adLoading => 'Загрузка рекламы…';
 
   @override
@@ -801,4 +813,42 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Ни в одном из этих видео нет звуковой дорожки.';
+
+  @override
+  String get welcomeTitle => 'Добро пожаловать в Видео конвертер';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Нажмите «$selectButton», выберите качество, а затем «$convertButton». Всё происходит прямо на вашем телефоне, ваши видео никуда не загружаются.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Откройте для себя больше возможностей';
+
+  @override
+  String get welcomeBatchTitle => 'Несколько видео сразу';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Отметьте несколько видео при выборе. Они будут конвертированы одно за другим с одинаковыми настройками.';
+
+  @override
+  String get welcomeShareTitle => 'Прямо из галереи';
+
+  @override
+  String get welcomeShareDescription =>
+      'В галерее нажмите «Поделиться» у видео и выберите «Видео конвертер».';
+
+  @override
+  String get welcomeExpertTitle => 'Режим Эксперт';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Сами задайте кодек, формат, разрешение и битрейт, а также добавьте субтитры.';
+
+  @override
+  String get welcomeOutro => 'Приятной конвертации!';
+
+  @override
+  String get welcomeStart => 'Начать';
 }

@@ -369,6 +369,18 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Mula di sini';
+
+  @override
+  String get trimEndHere => 'Akhir di sini';
+
+  @override
+  String get trimNudgeEarlier => '0.1 s lebih awal';
+
+  @override
+  String get trimNudgeLater => '0.1 s lebih lewat';
+
+  @override
   String get adLoading => 'Memuatkan iklan…';
 
   @override
@@ -798,4 +810,42 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Tiada satu pun video ini mempunyai trek audio.';
+
+  @override
+  String get welcomeTitle => 'Selamat datang ke Penukar Video';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Ketik “$selectButton”, pilih kualiti, kemudian “$convertButton”. Semuanya berlaku terus pada telefon Anda dan video Anda tidak dimuat naik ke mana-mana.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Terokai lebih banyak kemungkinan';
+
+  @override
+  String get welcomeBatchTitle => 'Berbilang video serentak';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Tandakan beberapa video dalam pemilih. Video ditukar satu demi satu dengan tetapan yang sama.';
+
+  @override
+  String get welcomeShareTitle => 'Terus dari galeri';
+
+  @override
+  String get welcomeShareDescription =>
+      'Dalam galeri, ketik “Kongsi” pada video dan pilih “Penukar Video”.';
+
+  @override
+  String get welcomeExpertTitle => 'Mod Pakar';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Tetapkan sendiri kodek, format, resolusi dan kadar bit, serta tambahkan sari kata.';
+
+  @override
+  String get welcomeOutro => 'Selamat menukar video!';
+
+  @override
+  String get welcomeStart => 'Mari mulakan';
 }

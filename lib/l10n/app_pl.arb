@@ -119,6 +119,10 @@
   "trimArea": "Obszar przycinania",
   "trimStartLabel": "Początek: {time}",
   "trimEndLabel": "Koniec: {time}",
+  "trimStartHere": "Początek tutaj",
+  "trimEndHere": "Koniec tutaj",
+  "trimNudgeEarlier": "0,1 s wcześniej",
+  "trimNudgeLater": "0,1 s później",
   "adLoading": "Ładowanie reklam…",
   "convertedPrefix": "skonwertowane_",
   "removeAdsTitle": "Usuń reklamy",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Oryginały przeniesiono do kosza — można je stamtąd przywrócić.",
   "batchStatusNoAudio": "Brak dźwięku",
   "noAudioTrack": "Ten film nie ma ścieżki dźwiękowej.",
-  "batchNoAudioTracks": "Żaden z tych filmów nie ma ścieżki dźwiękowej."
+  "batchNoAudioTracks": "Żaden z tych filmów nie ma ścieżki dźwiękowej.",
+  "welcomeTitle": "Witaj w Konwerterze wideo",
+  "welcomeIntro": "Stuknij „{selectButton}”, wybierz jakość, a potem „{convertButton}”. Wszystko dzieje się bezpośrednio na Twoim telefonie, Twoje filmy nie są nigdzie przesyłane.",
+  "welcomeDiscover": "Odkryj więcej możliwości",
+  "welcomeBatchTitle": "Wiele filmów naraz",
+  "welcomeBatchDescription": "Zaznacz kilka filmów w oknie wyboru. Zostaną przekonwertowane po kolei z tymi samymi ustawieniami.",
+  "welcomeShareTitle": "Prosto z galerii",
+  "welcomeShareDescription": "W galerii stuknij „Udostępnij” przy filmie i wybierz „Konwerter wideo”.",
+  "welcomeExpertTitle": "Tryb ekspercki",
+  "welcomeExpertDescription": "Samodzielnie wybierz kodek, format, rozdzielczość i przepływność oraz dodaj napisy.",
+  "welcomeOutro": "Miłego konwertowania!",
+  "welcomeStart": "Zaczynamy"
 }

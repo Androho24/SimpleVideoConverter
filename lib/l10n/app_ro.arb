@@ -107,6 +107,10 @@
   "trimArea": "Interval de decupare",
   "trimStartLabel": "Început: {time}",
   "trimEndLabel": "Sfârșit: {time}",
+  "trimStartHere": "Început aici",
+  "trimEndHere": "Sfârșit aici",
+  "trimNudgeEarlier": "Cu 0,1 s mai devreme",
+  "trimNudgeLater": "Cu 0,1 s mai târziu",
   "adLoading": "Se încarcă reclama…",
   "convertedPrefix": "convertit_",
   "removeAdsTitle": "Elimină reclamele",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Originalele au fost mutate în coșul de gunoi — le poți restabili de acolo.",
   "batchStatusNoAudio": "Fără sunet",
   "noAudioTrack": "Acest videoclip nu are pistă audio.",
-  "batchNoAudioTracks": "Niciunul dintre aceste videoclipuri nu are pistă audio."
+  "batchNoAudioTracks": "Niciunul dintre aceste videoclipuri nu are pistă audio.",
+  "welcomeTitle": "Bun venit în Convertor video",
+  "welcomeIntro": "Atinge „{selectButton}”, alege o calitate și apoi „{convertButton}”. Totul se întâmplă direct pe telefonul tău, iar videoclipurile tale nu sunt încărcate nicăieri.",
+  "welcomeDiscover": "Descoperă mai multe posibilități",
+  "welcomeBatchTitle": "Mai multe videoclipuri deodată",
+  "welcomeBatchDescription": "Marchează mai multe videoclipuri în selector. Sunt convertite unul după altul, cu aceleași setări.",
+  "welcomeShareTitle": "Direct din galerie",
+  "welcomeShareDescription": "În galerie, atinge „Distribuie” la un videoclip și alege „Convertor video”.",
+  "welcomeExpertTitle": "Mod expert",
+  "welcomeExpertDescription": "Stabilește tu codecul, formatul, rezoluția și rata de biți și adaugă subtitrări.",
+  "welcomeOutro": "Conversii plăcute!",
+  "welcomeStart": "Să începem"
 }

@@ -119,6 +119,10 @@
   "trimArea": "Área de recorte",
   "trimStartLabel": "Inicio: {time}",
   "trimEndLabel": "Fin: {time}",
+  "trimStartHere": "Inicio aquí",
+  "trimEndHere": "Fin aquí",
+  "trimNudgeEarlier": "0,1 s antes",
+  "trimNudgeLater": "0,1 s después",
   "adLoading": "Cargando anuncios…",
   "convertedPrefix": "convertido_",
   "removeAdsTitle": "Eliminar anuncios",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Originales movidos a la papelera: puedes restaurarlos desde allí.",
   "batchStatusNoAudio": "Sin audio",
   "noAudioTrack": "Este vídeo no tiene pista de audio.",
-  "batchNoAudioTracks": "Ninguno de estos vídeos tiene pista de audio."
+  "batchNoAudioTracks": "Ninguno de estos vídeos tiene pista de audio.",
+  "welcomeTitle": "Te damos la bienvenida a Convertidor de Video",
+  "welcomeIntro": "Toca «{selectButton}», elige una calidad y luego «{convertButton}». Todo ocurre directamente en tu móvil; tus vídeos no se suben a ningún sitio.",
+  "welcomeDiscover": "Descubre más posibilidades",
+  "welcomeBatchTitle": "Varios vídeos a la vez",
+  "welcomeBatchDescription": "Selecciona varios vídeos en el selector. Se convierten uno tras otro con los mismos ajustes.",
+  "welcomeShareTitle": "Directamente desde la galería",
+  "welcomeShareDescription": "En la galería, toca «Compartir» en un vídeo y elige «Convertidor de Video».",
+  "welcomeExpertTitle": "Modo experto",
+  "welcomeExpertDescription": "Elige a tu gusto el códec, el formato, la resolución y la velocidad de bits, y añade subtítulos.",
+  "welcomeOutro": "¡Disfruta convirtiendo!",
+  "welcomeStart": "Empezar"
 }

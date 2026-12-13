@@ -366,6 +366,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Bắt đầu tại đây';
+
+  @override
+  String get trimEndHere => 'Kết thúc tại đây';
+
+  @override
+  String get trimNudgeEarlier => 'Sớm hơn 0,1 giây';
+
+  @override
+  String get trimNudgeLater => 'Muộn hơn 0,1 giây';
+
+  @override
   String get adLoading => 'Đang tải quảng cáo…';
 
   @override
@@ -793,4 +805,42 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Không video nào trong số này có bản âm thanh.';
+
+  @override
+  String get welcomeTitle => 'Chào mừng bạn đến với Chuyển đổi video';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Chạm vào “$selectButton”, chọn chất lượng rồi chạm “$convertButton”. Mọi thứ diễn ra ngay trên điện thoại của bạn, video của bạn không bị tải lên bất cứ đâu.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Khám phá thêm tính năng';
+
+  @override
+  String get welcomeBatchTitle => 'Nhiều video cùng lúc';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Đánh dấu nhiều video trong trình chọn. Các video sẽ lần lượt được chuyển đổi với cùng một cài đặt.';
+
+  @override
+  String get welcomeShareTitle => 'Trực tiếp từ thư viện';
+
+  @override
+  String get welcomeShareDescription =>
+      'Trong thư viện, chạm “Chia sẻ” ở một video rồi chọn “Chuyển đổi video”.';
+
+  @override
+  String get welcomeExpertTitle => 'Chế độ chuyên gia';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Tự chọn bộ mã hóa, định dạng, độ phân giải và tốc độ bit, đồng thời thêm phụ đề.';
+
+  @override
+  String get welcomeOutro => 'Chúc bạn chuyển đổi vui vẻ!';
+
+  @override
+  String get welcomeStart => 'Bắt đầu';
 }

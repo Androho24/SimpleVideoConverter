@@ -117,6 +117,10 @@
    "trimArea": "Oblast oříznutí",
    "trimStartLabel": "Začátek: {time}",
    "trimEndLabel": "Konec: {time}",
+  "trimStartHere": "Začátek zde",
+  "trimEndHere": "Konec zde",
+  "trimNudgeEarlier": "O 0,1 s dříve",
+  "trimNudgeLater": "O 0,1 s později",
    "adLoading": "Načítání reklamy…",
    "convertedPrefix": "převedeno_",
    "removeAdsTitle": "Odstranit reklamy",
@@ -269,5 +273,16 @@
   "batchOriginalsTrashed": "Originály byly přesunuty do koše — odtud je lze obnovit.",
   "batchStatusNoAudio": "Bez zvuku",
   "noAudioTrack": "Toto video nemá zvukovou stopu.",
-  "batchNoAudioTracks": "Žádné z těchto videí nemá zvukovou stopu."
+  "batchNoAudioTracks": "Žádné z těchto videí nemá zvukovou stopu.",
+  "welcomeTitle": "Vítejte v aplikaci Převodník videa",
+  "welcomeIntro": "Klepněte na „{selectButton}“, zvolte kvalitu a potom na „{convertButton}“. Vše probíhá přímo ve vašem telefonu, vaše videa se nikam nenahrávají.",
+  "welcomeDiscover": "Objevte další možnosti",
+  "welcomeBatchTitle": "Více videí najednou",
+  "welcomeBatchDescription": "Ve výběru označte více videí. Převedou se postupně se stejným nastavením.",
+  "welcomeShareTitle": "Přímo z galerie",
+  "welcomeShareDescription": "V galerii klepněte u videa na „Sdílet“ a zvolte „Převodník videa“.",
+  "welcomeExpertTitle": "Režim pro pokročilé",
+  "welcomeExpertDescription": "Sami určete kodek, formát, rozlišení a datový tok a přidejte titulky.",
+  "welcomeOutro": "Příjemné převádění!",
+  "welcomeStart": "Pojďme na to"
 }

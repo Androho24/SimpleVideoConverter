@@ -368,6 +368,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Start here';
+
+  @override
+  String get trimEndHere => 'End here';
+
+  @override
+  String get trimNudgeEarlier => '0.1 s earlier';
+
+  @override
+  String get trimNudgeLater => '0.1 s later';
+
+  @override
   String get adLoading => 'Loading ad…';
 
   @override
@@ -798,4 +810,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'None of these videos has an audio track.';
+
+  @override
+  String get welcomeTitle => 'Welcome to Video Converter';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Tap “$selectButton”, choose a quality and then “$convertButton”. Everything happens right on your phone, your videos are never uploaded.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Discover more';
+
+  @override
+  String get welcomeBatchTitle => 'Multiple videos at once';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Select several videos in the picker. They are converted one after another with the same settings.';
+
+  @override
+  String get welcomeShareTitle => 'Straight from your gallery';
+
+  @override
+  String get welcomeShareDescription =>
+      'In your gallery, tap “Share” on a video and choose “Video Converter”.';
+
+  @override
+  String get welcomeExpertTitle => 'Expert mode';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Choose the codec, format, resolution and bitrate yourself, and add subtitles.';
+
+  @override
+  String get welcomeOutro => 'Have fun converting!';
+
+  @override
+  String get welcomeStart => 'Let\'s go';
 }

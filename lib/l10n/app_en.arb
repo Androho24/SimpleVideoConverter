@@ -322,6 +322,18 @@
   "trimEndLabel": "End: {time}",
   "@trimEndLabel": {"description": "Endzeit des Trim-Bereichs", "placeholders": {"time": {"type": "String"}}},
 
+  "trimStartHere": "Start here",
+  "@trimStartHere": {"description": "Tooltip des Scheren-Knopfs links unter dem Trim-Slider: setzt den Anfang auf die aktuelle Wiedergabeposition"},
+
+  "trimEndHere": "End here",
+  "@trimEndHere": {"description": "Tooltip des Scheren-Knopfs rechts unter dem Trim-Slider: setzt das Ende auf die aktuelle Wiedergabeposition"},
+
+  "trimNudgeEarlier": "0.1 s earlier",
+  "@trimNudgeEarlier": {"description": "Tooltip des Pfeils links neben dem Scheren-Knopf: verschiebt den Griff 0,1 Sekunden früher"},
+
+  "trimNudgeLater": "0.1 s later",
+  "@trimNudgeLater": {"description": "Tooltip des Pfeils rechts neben dem Scheren-Knopf: verschiebt den Griff 0,1 Sekunden später"},
+
   "adLoading": "Loading ad…",
   "@adLoading": {"description": "Platzhaltertext während das Native Ad lädt"},
 
@@ -634,5 +646,27 @@
   "noAudioTrack": "This video has no audio track.",
   "@noAudioTrack": {"description": "SnackBar beim Konvertieren mit „Nur Audio“: Das geladene Video hat keine Tonspur, es gibt nichts zu extrahieren"},
   "batchNoAudioTracks": "None of these videos has an audio track.",
-  "@batchNoAudioTracks": {"description": "Batch: SnackBar beim Konvertieren mit „Nur Audio“, keines der gewählten Videos hat eine Tonspur"}
+  "@batchNoAudioTracks": {"description": "Batch: SnackBar beim Konvertieren mit „Nur Audio“, keines der gewählten Videos hat eine Tonspur"},
+  "welcomeTitle": "Welcome to Video Converter",
+  "@welcomeTitle": {"description": "Willkommensdialog (einmalig nach Neuinstallation): Titel. App-Name fest im Satz, damit jede Sprache ihn richtig beugen kann"},
+  "welcomeIntro": "Tap “{selectButton}”, choose a quality and then “{convertButton}”. Everything happens right on your phone, your videos are never uploaded.",
+  "@welcomeIntro": {"description": "Willkommensdialog: Einleitung. Platzhalter sind die Beschriftungen der Knöpfe „Video auswählen“ (selectVideo) und „Konvertieren“ (convertButton), in Anführungszeichen der Sprache", "placeholders": {"selectButton": {"type": "String", "example": "Select video"}, "convertButton": {"type": "String", "example": "Convert"}}},
+  "welcomeDiscover": "Discover more",
+  "@welcomeDiscover": {"description": "Willkommensdialog: Zwischenüberschrift über den drei Funktionszeilen"},
+  "welcomeBatchTitle": "Multiple videos at once",
+  "@welcomeBatchTitle": {"description": "Willkommensdialog: Zeilentitel Batch-Konvertierung (mehrere Videos auf einmal)"},
+  "welcomeBatchDescription": "Select several videos in the picker. They are converted one after another with the same settings.",
+  "@welcomeBatchDescription": {"description": "Willkommensdialog: in der Videoauswahl mehrere Videos markieren, sie werden nacheinander konvertiert"},
+  "welcomeShareTitle": "Straight from your gallery",
+  "@welcomeShareTitle": {"description": "Willkommensdialog: Zeilentitel, Video aus der Galerie über das Teilen-Menü öffnen"},
+  "welcomeShareDescription": "In your gallery, tap “Share” on a video and choose “Video Converter”.",
+  "@welcomeShareDescription": {"description": "Willkommensdialog: „Teilen“ ist der Systemknopf der Galerie, der App-Name der Eintrag im Teilen-Menü (Android-Ressource app_name, nicht appName)"},
+  "welcomeExpertTitle": "Expert mode",
+  "@welcomeExpertTitle": {"description": "Willkommensdialog: Zeilentitel Expert-Modus, Begriff wie in audioOnlyInfoContent"},
+  "welcomeExpertDescription": "Choose the codec, format, resolution and bitrate yourself, and add subtitles.",
+  "@welcomeExpertDescription": {"description": "Willkommensdialog: was der Expert-Modus bietet"},
+  "welcomeOutro": "Have fun converting!",
+  "@welcomeOutro": {"description": "Willkommensdialog: Schlusssatz"},
+  "welcomeStart": "Let's go",
+  "@welcomeStart": {"description": "Willkommensdialog: einziger Knopf, schließt den Dialog"}
 }

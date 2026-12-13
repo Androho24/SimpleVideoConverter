@@ -805,6 +805,30 @@ abstract class AppLocalizations {
   /// **'End: {time}'**
   String trimEndLabel(String time);
 
+  /// Tooltip des Scheren-Knopfs links unter dem Trim-Slider: setzt den Anfang auf die aktuelle Wiedergabeposition
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get trimStartHere;
+
+  /// Tooltip des Scheren-Knopfs rechts unter dem Trim-Slider: setzt das Ende auf die aktuelle Wiedergabeposition
+  ///
+  /// In en, this message translates to:
+  /// **'End here'**
+  String get trimEndHere;
+
+  /// Tooltip des Pfeils links neben dem Scheren-Knopf: verschiebt den Griff 0,1 Sekunden früher
+  ///
+  /// In en, this message translates to:
+  /// **'0.1 s earlier'**
+  String get trimNudgeEarlier;
+
+  /// Tooltip des Pfeils rechts neben dem Scheren-Knopf: verschiebt den Griff 0,1 Sekunden später
+  ///
+  /// In en, this message translates to:
+  /// **'0.1 s later'**
+  String get trimNudgeLater;
+
   /// Platzhaltertext während das Native Ad lädt
   ///
   /// In en, this message translates to:
@@ -1578,6 +1602,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None of these videos has an audio track.'**
   String get batchNoAudioTracks;
+
+  /// Willkommensdialog (einmalig nach Neuinstallation): Titel. App-Name fest im Satz, damit jede Sprache ihn richtig beugen kann
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Video Converter'**
+  String get welcomeTitle;
+
+  /// Willkommensdialog: Einleitung. Platzhalter sind die Beschriftungen der Knöpfe „Video auswählen“ (selectVideo) und „Konvertieren“ (convertButton), in Anführungszeichen der Sprache
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “{selectButton}”, choose a quality and then “{convertButton}”. Everything happens right on your phone, your videos are never uploaded.'**
+  String welcomeIntro(String selectButton, String convertButton);
+
+  /// Willkommensdialog: Zwischenüberschrift über den drei Funktionszeilen
+  ///
+  /// In en, this message translates to:
+  /// **'Discover more'**
+  String get welcomeDiscover;
+
+  /// Willkommensdialog: Zeilentitel Batch-Konvertierung (mehrere Videos auf einmal)
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple videos at once'**
+  String get welcomeBatchTitle;
+
+  /// Willkommensdialog: in der Videoauswahl mehrere Videos markieren, sie werden nacheinander konvertiert
+  ///
+  /// In en, this message translates to:
+  /// **'Select several videos in the picker. They are converted one after another with the same settings.'**
+  String get welcomeBatchDescription;
+
+  /// Willkommensdialog: Zeilentitel, Video aus der Galerie über das Teilen-Menü öffnen
+  ///
+  /// In en, this message translates to:
+  /// **'Straight from your gallery'**
+  String get welcomeShareTitle;
+
+  /// Willkommensdialog: „Teilen“ ist der Systemknopf der Galerie, der App-Name der Eintrag im Teilen-Menü (Android-Ressource app_name, nicht appName)
+  ///
+  /// In en, this message translates to:
+  /// **'In your gallery, tap “Share” on a video and choose “Video Converter”.'**
+  String get welcomeShareDescription;
+
+  /// Willkommensdialog: Zeilentitel Expert-Modus, Begriff wie in audioOnlyInfoContent
+  ///
+  /// In en, this message translates to:
+  /// **'Expert mode'**
+  String get welcomeExpertTitle;
+
+  /// Willkommensdialog: was der Expert-Modus bietet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the codec, format, resolution and bitrate yourself, and add subtitles.'**
+  String get welcomeExpertDescription;
+
+  /// Willkommensdialog: Schlusssatz
+  ///
+  /// In en, this message translates to:
+  /// **'Have fun converting!'**
+  String get welcomeOutro;
+
+  /// Willkommensdialog: einziger Knopf, schließt den Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get welcomeStart;
 }
 
 class _AppLocalizationsDelegate

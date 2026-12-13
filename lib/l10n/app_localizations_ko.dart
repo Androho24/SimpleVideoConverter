@@ -361,6 +361,18 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => '여기서 시작';
+
+  @override
+  String get trimEndHere => '여기서 종료';
+
+  @override
+  String get trimNudgeEarlier => '0.1초 이전으로';
+
+  @override
+  String get trimNudgeLater => '0.1초 이후로';
+
+  @override
   String get adLoading => '광고 불러오는 중…';
 
   @override
@@ -776,4 +788,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => '이 동영상들에는 오디오 트랙이 없습니다.';
+
+  @override
+  String get welcomeTitle => '동영상 변환기에 오신 것을 환영합니다';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '“$selectButton”을 탭하고 화질을 선택한 다음 “$convertButton”을 탭하세요. 모든 작업은 휴대전화에서 바로 처리되며 동영상은 어디에도 업로드되지 않습니다.';
+  }
+
+  @override
+  String get welcomeDiscover => '더 많은 기능 살펴보기';
+
+  @override
+  String get welcomeBatchTitle => '여러 동영상 일괄 변환';
+
+  @override
+  String get welcomeBatchDescription =>
+      '선택 화면에서 여러 동영상을 고르세요. 같은 설정으로 하나씩 차례대로 변환됩니다.';
+
+  @override
+  String get welcomeShareTitle => '갤러리에서 바로';
+
+  @override
+  String get welcomeShareDescription =>
+      '갤러리에서 동영상의 “공유”를 탭하고 “동영상 변환기”를 선택하세요.';
+
+  @override
+  String get welcomeExpertTitle => '전문가 모드';
+
+  @override
+  String get welcomeExpertDescription =>
+      '코덱, 형식, 해상도, 비트레이트를 직접 정하고 자막을 추가할 수 있습니다.';
+
+  @override
+  String get welcomeOutro => '즐겁게 변환하세요!';
+
+  @override
+  String get welcomeStart => '시작하기';
 }

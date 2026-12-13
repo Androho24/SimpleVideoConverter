@@ -119,6 +119,10 @@
   "trimArea": "トリム範囲",
   "trimStartLabel": "冒頭：{time}",
   "trimEndLabel": "終わり：{time}",
+  "trimStartHere": "ここを冒頭に",
+  "trimEndHere": "ここを終わりに",
+  "trimNudgeEarlier": "0.1秒前へ",
+  "trimNudgeLater": "0.1秒後へ",
   "adLoading": "広告を読み込んでいます…",
   "convertedPrefix": "変換済み_",
   "removeAdsTitle": "広告を非表示にする",
@@ -247,5 +251,16 @@
   "batchOriginalsTrashed": "元の動画をゴミ箱に移動しました。ゴミ箱から復元できます。",
   "batchStatusNoAudio": "音声なし",
   "noAudioTrack": "この動画には音声トラックがありません。",
-  "batchNoAudioTracks": "どの動画にも音声トラックがありません。"
+  "batchNoAudioTracks": "どの動画にも音声トラックがありません。",
+  "welcomeTitle": "動画コンバーターへようこそ",
+  "welcomeIntro": "「{selectButton}」をタップし、画質を選んでから「{convertButton}」をタップします。処理はすべてスマートフォン上で行われ、動画がアップロードされることはありません。",
+  "welcomeDiscover": "ほかにもできること",
+  "welcomeBatchTitle": "複数の動画を一括変換",
+  "welcomeBatchDescription": "選択画面で複数の動画を選ぶと、同じ設定で順番に変換されます。",
+  "welcomeShareTitle": "ギャラリーから直接",
+  "welcomeShareDescription": "ギャラリーで動画の「共有」をタップし、「動画コンバーター」を選びます。",
+  "welcomeExpertTitle": "エキスパートモード",
+  "welcomeExpertDescription": "コーデック、形式、解像度、ビットレートを自分で設定し、字幕を追加できます。",
+  "welcomeOutro": "変換をお楽しみください！",
+  "welcomeStart": "はじめる"
 }

@@ -364,6 +364,18 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'เริ่มที่นี่';
+
+  @override
+  String get trimEndHere => 'สิ้นสุดที่นี่';
+
+  @override
+  String get trimNudgeEarlier => 'ถอยหลัง 0.1 วินาที';
+
+  @override
+  String get trimNudgeLater => 'เดินหน้า 0.1 วินาที';
+
+  @override
   String get adLoading => 'กำลังโหลดโฆษณา…';
 
   @override
@@ -790,4 +802,42 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'ไม่มีวิดีโอใดในนี้ที่มีแทร็กเสียง';
+
+  @override
+  String get welcomeTitle => 'ยินดีต้อนรับสู่ตัวแปลงวิดีโอ';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'แตะ “$selectButton” เลือกคุณภาพ แล้วแตะ “$convertButton” ทุกอย่างทำงานบนโทรศัพท์ของคุณโดยตรง วิดีโอของคุณจะไม่ถูกอัปโหลดไปที่ใด';
+  }
+
+  @override
+  String get welcomeDiscover => 'สำรวจความสามารถเพิ่มเติม';
+
+  @override
+  String get welcomeBatchTitle => 'หลายวิดีโอพร้อมกัน';
+
+  @override
+  String get welcomeBatchDescription =>
+      'เลือกหลายวิดีโอในหน้าเลือกไฟล์ ระบบจะแปลงทีละรายการด้วยการตั้งค่าเดียวกัน';
+
+  @override
+  String get welcomeShareTitle => 'จากแกลเลอรีโดยตรง';
+
+  @override
+  String get welcomeShareDescription =>
+      'ในแกลเลอรี แตะ “แชร์” ที่วิดีโอ แล้วเลือก “ตัวแปลงวิดีโอ”';
+
+  @override
+  String get welcomeExpertTitle => 'โหมดขั้นสูง';
+
+  @override
+  String get welcomeExpertDescription =>
+      'กำหนดโคเดก รูปแบบ ความละเอียด และบิตเรตได้เอง พร้อมเพิ่มคำบรรยาย';
+
+  @override
+  String get welcomeOutro => 'ขอให้สนุกกับการแปลงวิดีโอ!';
+
+  @override
+  String get welcomeStart => 'เริ่มเลย';
 }

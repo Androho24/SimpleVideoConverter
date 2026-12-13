@@ -369,6 +369,18 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Začetek tukaj';
+
+  @override
+  String get trimEndHere => 'Konec tukaj';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s prej';
+
+  @override
+  String get trimNudgeLater => '0,1 s pozneje';
+
+  @override
   String get adLoading => 'Nalaganje oglasa…';
 
   @override
@@ -801,4 +813,42 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Noben od teh videoposnetkov nima zvočnega posnetka.';
+
+  @override
+  String get welcomeTitle => 'Dobrodošli v aplikaciji Pretvorba videa';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Tapnite »$selectButton«, izberite kakovost in nato »$convertButton«. Vse poteka neposredno v vašem telefonu, vaši videoposnetki se nikamor ne naložijo.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Odkrijte več možnosti';
+
+  @override
+  String get welcomeBatchTitle => 'Več videoposnetkov hkrati';
+
+  @override
+  String get welcomeBatchDescription =>
+      'V izbirniku označite več videoposnetkov. Pretvorijo se drug za drugim z enakimi nastavitvami.';
+
+  @override
+  String get welcomeShareTitle => 'Neposredno iz galerije';
+
+  @override
+  String get welcomeShareDescription =>
+      'V galeriji pri videoposnetku tapnite »Deli« in izberite »Pretvorba videa«.';
+
+  @override
+  String get welcomeExpertTitle => 'Napredni način';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Sami določite kodek, obliko, ločljivost in bitno hitrost ter dodajte podnapise.';
+
+  @override
+  String get welcomeOutro => 'Prijetno pretvarjanje!';
+
+  @override
+  String get welcomeStart => 'Začnimo';
 }

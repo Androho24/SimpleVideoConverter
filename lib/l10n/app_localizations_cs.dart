@@ -365,6 +365,18 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Začátek zde';
+
+  @override
+  String get trimEndHere => 'Konec zde';
+
+  @override
+  String get trimNudgeEarlier => 'O 0,1 s dříve';
+
+  @override
+  String get trimNudgeLater => 'O 0,1 s později';
+
+  @override
   String get adLoading => 'Načítání reklamy…';
 
   @override
@@ -795,4 +807,42 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Žádné z těchto videí nemá zvukovou stopu.';
+
+  @override
+  String get welcomeTitle => 'Vítejte v aplikaci Převodník videa';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Klepněte na „$selectButton“, zvolte kvalitu a potom na „$convertButton“. Vše probíhá přímo ve vašem telefonu, vaše videa se nikam nenahrávají.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Objevte další možnosti';
+
+  @override
+  String get welcomeBatchTitle => 'Více videí najednou';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Ve výběru označte více videí. Převedou se postupně se stejným nastavením.';
+
+  @override
+  String get welcomeShareTitle => 'Přímo z galerie';
+
+  @override
+  String get welcomeShareDescription =>
+      'V galerii klepněte u videa na „Sdílet“ a zvolte „Převodník videa“.';
+
+  @override
+  String get welcomeExpertTitle => 'Režim pro pokročilé';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Sami určete kodek, formát, rozlišení a datový tok a přidejte titulky.';
+
+  @override
+  String get welcomeOutro => 'Příjemné převádění!';
+
+  @override
+  String get welcomeStart => 'Pojďme na to';
 }

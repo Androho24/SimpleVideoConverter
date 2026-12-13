@@ -368,6 +368,18 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Start här';
+
+  @override
+  String get trimEndHere => 'Slut här';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s tidigare';
+
+  @override
+  String get trimNudgeLater => '0,1 s senare';
+
+  @override
   String get adLoading => 'Läser in annons…';
 
   @override
@@ -798,4 +810,42 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Ingen av de här videorna har något ljudspår.';
+
+  @override
+  String get welcomeTitle => 'Välkommen till Videokonverter';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Tryck på ”$selectButton”, välj en kvalitet och sedan ”$convertButton”. Allt sker direkt i din telefon och dina videor laddas aldrig upp någonstans.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Upptäck fler möjligheter';
+
+  @override
+  String get welcomeBatchTitle => 'Flera videor samtidigt';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Markera flera videor i väljaren. De konverteras efter varandra med samma inställningar.';
+
+  @override
+  String get welcomeShareTitle => 'Direkt från galleriet';
+
+  @override
+  String get welcomeShareDescription =>
+      'Tryck på ”Dela” på en video i galleriet och välj ”Videokonverter”.';
+
+  @override
+  String get welcomeExpertTitle => 'Expertläge';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Välj själv kodek, format, upplösning och bithastighet, och lägg till undertexter.';
+
+  @override
+  String get welcomeOutro => 'Trevlig konvertering!';
+
+  @override
+  String get welcomeStart => 'Sätt igång';
 }

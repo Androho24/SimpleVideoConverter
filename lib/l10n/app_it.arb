@@ -119,6 +119,10 @@
   "trimArea": "Area di ritaglio",
   "trimStartLabel": "Inizio: {time}",
   "trimEndLabel": "Fine: {time}",
+  "trimStartHere": "Inizio qui",
+  "trimEndHere": "Fine qui",
+  "trimNudgeEarlier": "0,1 s prima",
+  "trimNudgeLater": "0,1 s dopo",
   "adLoading": "Caricamento pubblicità in corso…",
   "convertedPrefix": "convertito_",
   "removeAdsTitle": "Rimuovi pubblicità",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Originali spostati nel cestino: puoi ripristinarli da lì.",
   "batchStatusNoAudio": "Senza audio",
   "noAudioTrack": "Questo video non ha una traccia audio.",
-  "batchNoAudioTracks": "Nessuno di questi video ha una traccia audio."
+  "batchNoAudioTracks": "Nessuno di questi video ha una traccia audio.",
+  "welcomeTitle": "Ti diamo il benvenuto in Convertitore Video",
+  "welcomeIntro": "Tocca «{selectButton}», scegli una qualità e poi «{convertButton}». Tutto avviene direttamente sul tuo telefono, i tuoi video non vengono caricati da nessuna parte.",
+  "welcomeDiscover": "Scopri altre possibilità",
+  "welcomeBatchTitle": "Più video insieme",
+  "welcomeBatchDescription": "Seleziona più video nella schermata di scelta. Vengono convertiti uno dopo l'altro con le stesse impostazioni.",
+  "welcomeShareTitle": "Direttamente dalla galleria",
+  "welcomeShareDescription": "Nella galleria, tocca «Condividi» su un video e scegli «Convertitore Video».",
+  "welcomeExpertTitle": "Modalità Esperto",
+  "welcomeExpertDescription": "Scegli tu codec, formato, risoluzione e bitrate, e aggiungi i sottotitoli.",
+  "welcomeOutro": "Buona conversione!",
+  "welcomeStart": "Iniziamo"
 }

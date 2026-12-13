@@ -372,6 +372,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Début ici';
+
+  @override
+  String get trimEndHere => 'Fin ici';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s plus tôt';
+
+  @override
+  String get trimNudgeLater => '0,1 s plus tard';
+
+  @override
   String get adLoading => 'Chargement des publicités…';
 
   @override
@@ -803,4 +815,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Aucune de ces vidéos n\'a de piste audio.';
+
+  @override
+  String get welcomeTitle => 'Bienvenue dans Convertisseur Vidéo';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Appuyez sur « $selectButton », choisissez une qualité, puis sur « $convertButton ». Tout se passe directement sur votre téléphone, vos vidéos ne sont envoyées nulle part.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Découvrez d\'autres possibilités';
+
+  @override
+  String get welcomeBatchTitle => 'Plusieurs vidéos à la fois';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Sélectionnez plusieurs vidéos dans le sélecteur. Elles sont converties l\'une après l\'autre avec les mêmes réglages.';
+
+  @override
+  String get welcomeShareTitle => 'Directement depuis la galerie';
+
+  @override
+  String get welcomeShareDescription =>
+      'Dans la galerie, appuyez sur « Partager » sur une vidéo et choisissez « Convertisseur Vidéo ».';
+
+  @override
+  String get welcomeExpertTitle => 'Mode Expert';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Choisissez vous-même le codec, le format, la résolution et le débit binaire, et ajoutez des sous-titres.';
+
+  @override
+  String get welcomeOutro => 'Bonnes conversions !';
+
+  @override
+  String get welcomeStart => 'C\'est parti';
 }

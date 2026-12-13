@@ -3,6 +3,7 @@
 
 import 'dart:async';
 
+import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit_config.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -16,11 +17,15 @@ import 'services/app_locale_resolver.dart';
 import 'services/purchase_service.dart';
 import 'services/system_bars_service.dart';
 import 'services/theme_controller.dart';
+import 'services/welcome_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AdsService.configure();
+  // Vor ThemeController.load: Das schreibt Theme und Versionsstand, danach
+  // ist eine Neuinstallation nicht mehr zu erkennen.
+  await WelcomeService.markPendingIfFreshInstall();
   // Theme vor dem ersten Frame laden, sonst blitzt das helle Theme kurz auf.
   await ThemeController.load();
   SystemChrome.setSystemUIOverlayStyle(
@@ -102,6 +107,16 @@ void main() async {
   // Erst nach runApp: isAvailable() wartet ohne Timeout auf den Billing-Dienst.
   // Antwortet der nicht, hing sonst der Start im Splash Screen fest.
   unawaited(PurchaseService.initialize());
+  // FFmpegKit holt nach jedem Lauf die Session per ID aus seiner nativen
+  // History (Standard: 10). Ist sie verdrängt, wirft das Plugin unbehandelt
+  // SESSION_NOT_FOUND und ruft unseren Complete-Callback nie auf — die
+  // Konvertierung hängt (Play Console, 2.4.0). 50 hält genug Puffer; jede
+  // Session behält ihre Logs, daher nicht unbegrenzt.
+  unawaited(
+    FFmpegKitConfig.setSessionHistorySize(50).catchError((Object e) {
+      debugPrint('FFmpegKit: setSessionHistorySize fehlgeschlagen: $e');
+    }),
+  );
 }
 
 /// Transiente Plugin-Fehler, die nicht als fatal gemeldet werden:

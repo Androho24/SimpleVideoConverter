@@ -107,6 +107,10 @@
   "trimArea": "Leikkausalue",
   "trimStartLabel": "Alku: {time}",
   "trimEndLabel": "Loppu: {time}",
+  "trimStartHere": "Alku tähän",
+  "trimEndHere": "Loppu tähän",
+  "trimNudgeEarlier": "0,1 s aiemmin",
+  "trimNudgeLater": "0,1 s myöhemmin",
   "adLoading": "Ladataan mainosta…",
   "convertedPrefix": "muunnettu_",
   "removeAdsTitle": "Poista mainokset",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Alkuperäiset siirrettiin roskakoriin — voit palauttaa ne sieltä.",
   "batchStatusNoAudio": "Ei ääntä",
   "noAudioTrack": "Tässä videossa ei ole ääniraitaa.",
-  "batchNoAudioTracks": "Missään näistä videoista ei ole ääniraitaa."
+  "batchNoAudioTracks": "Missään näistä videoista ei ole ääniraitaa.",
+  "welcomeTitle": "Tervetuloa Videomuuntimeen",
+  "welcomeIntro": "Napauta ”{selectButton}”, valitse laatu ja sitten ”{convertButton}”. Kaikki tapahtuu suoraan puhelimessasi, eikä videoitasi ladata minnekään.",
+  "welcomeDiscover": "Tutustu muihin mahdollisuuksiin",
+  "welcomeBatchTitle": "Useita videoita kerralla",
+  "welcomeBatchDescription": "Merkitse valinnassa useita videoita. Ne muunnetaan peräkkäin samoilla asetuksilla.",
+  "welcomeShareTitle": "Suoraan galleriasta",
+  "welcomeShareDescription": "Napauta galleriassa videon kohdalla ”Jaa” ja valitse ”Videomuunnin”.",
+  "welcomeExpertTitle": "Asiantuntijatila",
+  "welcomeExpertDescription": "Valitse itse koodekki, muoto, resoluutio ja bittinopeus sekä lisää tekstitykset.",
+  "welcomeOutro": "Mukavia muunnoshetkiä!",
+  "welcomeStart": "Aloitetaan"
 }

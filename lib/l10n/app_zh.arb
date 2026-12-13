@@ -107,6 +107,10 @@
   "trimArea": "裁剪范围",
   "trimStartLabel": "开始：{time}",
   "trimEndLabel": "结束：{time}",
+  "trimStartHere": "从此处开始",
+  "trimEndHere": "在此处结束",
+  "trimNudgeEarlier": "提前 0.1 秒",
+  "trimNudgeLater": "延后 0.1 秒",
   "adLoading": "正在加载广告…",
   "convertedPrefix": "已转换_",
   "removeAdsTitle": "移除广告",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "原视频已移至回收站，可从中恢复。",
   "batchStatusNoAudio": "无音频",
   "noAudioTrack": "此视频没有音轨。",
-  "batchNoAudioTracks": "这些视频都没有音轨。"
+  "batchNoAudioTracks": "这些视频都没有音轨。",
+  "welcomeTitle": "欢迎使用视频转换器",
+  "welcomeIntro": "点按“{selectButton}”，选择画质，然后点按“{convertButton}”。所有处理都直接在你的手机上完成，视频不会上传到任何地方。",
+  "welcomeDiscover": "发现更多功能",
+  "welcomeBatchTitle": "批量转换",
+  "welcomeBatchDescription": "在选择界面中勾选多个视频，它们会使用相同设置依次转换。",
+  "welcomeShareTitle": "直接从相册分享",
+  "welcomeShareDescription": "在相册中对视频点按“分享”，然后选择“视频转换器”。",
+  "welcomeExpertTitle": "专家模式",
+  "welcomeExpertDescription": "自行设置编解码器、格式、分辨率和码率，还可以添加字幕。",
+  "welcomeOutro": "祝你转换愉快！",
+  "welcomeStart": "开始使用"
 }

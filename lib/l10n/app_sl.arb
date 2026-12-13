@@ -107,6 +107,10 @@
   "trimArea": "Obseg obrezovanja",
   "trimStartLabel": "Začetek: {time}",
   "trimEndLabel": "Konec: {time}",
+  "trimStartHere": "Začetek tukaj",
+  "trimEndHere": "Konec tukaj",
+  "trimNudgeEarlier": "0,1 s prej",
+  "trimNudgeLater": "0,1 s pozneje",
   "adLoading": "Nalaganje oglasa…",
   "convertedPrefix": "pretvorjeno_",
   "removeAdsTitle": "Odstrani oglase",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Izvirniki so premaknjeni v koš — od tam jih lahko obnovite.",
   "batchStatusNoAudio": "Brez zvoka",
   "noAudioTrack": "Ta videoposnetek nima zvočnega posnetka.",
-  "batchNoAudioTracks": "Noben od teh videoposnetkov nima zvočnega posnetka."
+  "batchNoAudioTracks": "Noben od teh videoposnetkov nima zvočnega posnetka.",
+  "welcomeTitle": "Dobrodošli v aplikaciji Pretvorba videa",
+  "welcomeIntro": "Tapnite »{selectButton}«, izberite kakovost in nato »{convertButton}«. Vse poteka neposredno v vašem telefonu, vaši videoposnetki se nikamor ne naložijo.",
+  "welcomeDiscover": "Odkrijte več možnosti",
+  "welcomeBatchTitle": "Več videoposnetkov hkrati",
+  "welcomeBatchDescription": "V izbirniku označite več videoposnetkov. Pretvorijo se drug za drugim z enakimi nastavitvami.",
+  "welcomeShareTitle": "Neposredno iz galerije",
+  "welcomeShareDescription": "V galeriji pri videoposnetku tapnite »Deli« in izberite »Pretvorba videa«.",
+  "welcomeExpertTitle": "Napredni način",
+  "welcomeExpertDescription": "Sami določite kodek, obliko, ločljivost in bitno hitrost ter dodajte podnapise.",
+  "welcomeOutro": "Prijetno pretvarjanje!",
+  "welcomeStart": "Začnimo"
 }

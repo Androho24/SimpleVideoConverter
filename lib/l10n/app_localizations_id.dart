@@ -370,6 +370,18 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Awal di sini';
+
+  @override
+  String get trimEndHere => 'Akhir di sini';
+
+  @override
+  String get trimNudgeEarlier => '0,1 dtk lebih awal';
+
+  @override
+  String get trimNudgeLater => '0,1 dtk lebih lambat';
+
+  @override
   String get adLoading => 'Iklan sedang dimuat…';
 
   @override
@@ -798,4 +810,42 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Tidak satu pun video ini memiliki trek audio.';
+
+  @override
+  String get welcomeTitle => 'Selamat datang di Konverter Video';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Ketuk “$selectButton”, pilih kualitas, lalu ketuk “$convertButton”. Semuanya berlangsung langsung di ponsel Anda, video Anda tidak diunggah ke mana pun.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Temukan kemampuan lainnya';
+
+  @override
+  String get welcomeBatchTitle => 'Banyak video sekaligus';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Tandai beberapa video di pemilih. Video akan dikonversi satu per satu dengan pengaturan yang sama.';
+
+  @override
+  String get welcomeShareTitle => 'Langsung dari galeri';
+
+  @override
+  String get welcomeShareDescription =>
+      'Di galeri, ketuk “Bagikan” pada video, lalu pilih “Konverter Video”.';
+
+  @override
+  String get welcomeExpertTitle => 'Mode Ahli';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Tentukan sendiri codec, format, resolusi, dan bitrate, serta tambahkan subtitle.';
+
+  @override
+  String get welcomeOutro => 'Selamat mengonversi!';
+
+  @override
+  String get welcomeStart => 'Ayo mulai';
 }

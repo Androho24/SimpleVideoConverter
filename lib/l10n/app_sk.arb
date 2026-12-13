@@ -107,6 +107,10 @@
   "trimArea": "Rozsah orezania",
   "trimStartLabel": "Začiatok: {time}",
   "trimEndLabel": "Koniec: {time}",
+  "trimStartHere": "Začiatok tu",
+  "trimEndHere": "Koniec tu",
+  "trimNudgeEarlier": "O 0,1 s skôr",
+  "trimNudgeLater": "O 0,1 s neskôr",
   "adLoading": "Načítava sa reklama…",
   "convertedPrefix": "konvertovane_",
   "removeAdsTitle": "Odstrániť reklamy",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Originály sa presunuli do koša — odtiaľ ich môžete obnoviť.",
   "batchStatusNoAudio": "Bez zvuku",
   "noAudioTrack": "Toto video nemá zvukovú stopu.",
-  "batchNoAudioTracks": "Žiadne z týchto videí nemá zvukovú stopu."
+  "batchNoAudioTracks": "Žiadne z týchto videí nemá zvukovú stopu.",
+  "welcomeTitle": "Vitajte v aplikácii Konvertor videa",
+  "welcomeIntro": "Ťuknite na „{selectButton}“, zvoľte kvalitu a potom na „{convertButton}“. Všetko prebieha priamo vo vašom telefóne, vaše videá sa nikam nenahrávajú.",
+  "welcomeDiscover": "Objavte ďalšie možnosti",
+  "welcomeBatchTitle": "Viac videí naraz",
+  "welcomeBatchDescription": "Vo výbere označte viac videí. Skonvertujú sa postupne s rovnakými nastaveniami.",
+  "welcomeShareTitle": "Priamo z galérie",
+  "welcomeShareDescription": "V galérii ťuknite pri videu na „Zdieľať“ a zvoľte „Konvertor videa“.",
+  "welcomeExpertTitle": "Expertný režim",
+  "welcomeExpertDescription": "Sami určte kodek, formát, rozlíšenie a dátový tok a pridajte titulky.",
+  "welcomeOutro": "Príjemné konvertovanie!",
+  "welcomeStart": "Poďme na to"
 }

@@ -370,6 +370,18 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Simula rito';
+
+  @override
+  String get trimEndHere => 'Dulo rito';
+
+  @override
+  String get trimNudgeEarlier => '0.1 s mas maaga';
+
+  @override
+  String get trimNudgeLater => '0.1 s mas huli';
+
+  @override
   String get adLoading => 'Nilo-load ang ad…';
 
   @override
@@ -801,4 +813,42 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Wala sa mga video na ito ang may audio track.';
+
+  @override
+  String get welcomeTitle => 'Maligayang pagdating sa Pang-convert ng Video';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'I-tap ang “$selectButton”, pumili ng kalidad, at pagkatapos ay ang “$convertButton”. Lahat ay nangyayari mismo sa iyong telepono at hindi ina-upload kahit saan ang iyong mga video.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Tumuklas ng higit pang magagawa';
+
+  @override
+  String get welcomeBatchTitle => 'Maraming video nang sabay-sabay';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Pumili ng maraming video sa picker. Iko-convert ang mga ito nang sunud-sunod gamit ang parehong mga setting.';
+
+  @override
+  String get welcomeShareTitle => 'Direkta mula sa gallery';
+
+  @override
+  String get welcomeShareDescription =>
+      'Sa gallery, i-tap ang “Ibahagi” sa isang video at piliin ang “Video Converter”.';
+
+  @override
+  String get welcomeExpertTitle => 'Expert Mode';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Ikaw mismo ang pumili ng codec, format, resolution at bitrate, at magdagdag ng mga subtitle.';
+
+  @override
+  String get welcomeOutro => 'Mag-enjoy sa pag-convert!';
+
+  @override
+  String get welcomeStart => 'Simulan na';
 }

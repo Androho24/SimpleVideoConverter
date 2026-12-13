@@ -127,6 +127,14 @@
   "trimStartLabel": "เริ่มต้น: {time}",
   "trimEndLabel": "สิ้นสุด: {time}",
 
+  "trimStartHere": "เริ่มที่นี่",
+
+  "trimEndHere": "สิ้นสุดที่นี่",
+
+  "trimNudgeEarlier": "ถอยหลัง 0.1 วินาที",
+
+  "trimNudgeLater": "เดินหน้า 0.1 วินาที",
+
   "adLoading": "กำลังโหลดโฆษณา…",
 
   "convertedPrefix": "converted_",
@@ -287,5 +295,16 @@
   "batchOriginalsTrashed": "ย้ายต้นฉบับไปที่ถังขยะแล้ว — กู้คืนได้จากที่นั่น",
   "batchStatusNoAudio": "ไม่มีเสียง",
   "noAudioTrack": "วิดีโอนี้ไม่มีแทร็กเสียง",
-  "batchNoAudioTracks": "ไม่มีวิดีโอใดในนี้ที่มีแทร็กเสียง"
+  "batchNoAudioTracks": "ไม่มีวิดีโอใดในนี้ที่มีแทร็กเสียง",
+  "welcomeTitle": "ยินดีต้อนรับสู่ตัวแปลงวิดีโอ",
+  "welcomeIntro": "แตะ “{selectButton}” เลือกคุณภาพ แล้วแตะ “{convertButton}” ทุกอย่างทำงานบนโทรศัพท์ของคุณโดยตรง วิดีโอของคุณจะไม่ถูกอัปโหลดไปที่ใด",
+  "welcomeDiscover": "สำรวจความสามารถเพิ่มเติม",
+  "welcomeBatchTitle": "หลายวิดีโอพร้อมกัน",
+  "welcomeBatchDescription": "เลือกหลายวิดีโอในหน้าเลือกไฟล์ ระบบจะแปลงทีละรายการด้วยการตั้งค่าเดียวกัน",
+  "welcomeShareTitle": "จากแกลเลอรีโดยตรง",
+  "welcomeShareDescription": "ในแกลเลอรี แตะ “แชร์” ที่วิดีโอ แล้วเลือก “ตัวแปลงวิดีโอ”",
+  "welcomeExpertTitle": "โหมดขั้นสูง",
+  "welcomeExpertDescription": "กำหนดโคเดก รูปแบบ ความละเอียด และบิตเรตได้เอง พร้อมเพิ่มคำบรรยาย",
+  "welcomeOutro": "ขอให้สนุกกับการแปลงวิดีโอ!",
+  "welcomeStart": "เริ่มเลย"
 }

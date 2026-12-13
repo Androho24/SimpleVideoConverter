@@ -27,6 +27,7 @@ class PreferencesService {
   static const _keyAv1Experimental = 'av1Experimental';
   static const _keyThemeMode = 'themeMode';
   static const _keyLastVersionCode = 'lastVersionCode';
+  static const _keyWelcomePending = 'welcomePending';
 
   /// Gewähltes Theme, oder `null`, wenn noch nie eines festgelegt wurde.
   /// Den Startwert bestimmt in dem Fall der [ThemeController].
@@ -207,5 +208,17 @@ class PreferencesService {
   static Future<void> setProHintShown() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyProHintShown, true);
+  }
+
+  /// Ob der Willkommensdialog noch aussteht. Gesetzt nur bei einer
+  /// Neuinstallation (siehe WelcomeService), gelöscht nach dem Anzeigen.
+  static Future<bool> getWelcomePending() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_keyWelcomePending) ?? false;
+  }
+
+  static Future<void> setWelcomePending(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyWelcomePending, value);
   }
 }

@@ -32,7 +32,9 @@ class ConversionService : Service() {
         private const val CHANNEL_PROGRESS_ID = "conversion_progress"
         private const val CHANNEL_DONE_ID = "conversion_done"
 
-        // Watchdog: 4,5h — auf API 34 greift das dataSync-6h-Limit. Stoppen wir vorher sauber.
+        // Watchdog: 4,5h pro Service-Instanz. Das 6h-Limit für dataSync/mediaProcessing
+        // (ab API 35) zählt aber über 24h und über alle Läufe zusammen — mehrere lange
+        // Konvertierungen am Tag reißen es auch ohne Watchdog-Ablauf. Dafür ist onTimeout da.
         private const val WATCHDOG_MS = 4 * 60 * 60 * 1000L + 30 * 60 * 1000L
     }
 
@@ -96,6 +98,15 @@ class ConversionService : Service() {
             }
         }
         return START_NOT_STICKY
+    }
+
+    // API 35+: Das System meldet das Ende des mediaProcessing-Kontingents (6h in 24h,
+    // über alle Läufe summiert). Wer dann nicht binnen Sekunden stoppt, stürzt mit
+    // ForegroundServiceDidNotStopInTimeException ab (Play Console, 2.4.0). FFmpeg läuft
+    // weiter; ohne Foreground-Status kann Android den Prozess im Hintergrund aber beenden.
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        stopForegroundCompat()
+        stopSelf()
     }
 
     override fun onDestroy() {

@@ -370,6 +370,18 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Початок тут';
+
+  @override
+  String get trimEndHere => 'Кінець тут';
+
+  @override
+  String get trimNudgeEarlier => 'На 0,1 с раніше';
+
+  @override
+  String get trimNudgeLater => 'На 0,1 с пізніше';
+
+  @override
   String get adLoading => 'Завантажується реклама…';
 
   @override
@@ -800,4 +812,42 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'У жодному з цих відео немає звукової доріжки.';
+
+  @override
+  String get welcomeTitle => 'Вітаємо у Відеоконвертері';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Торкнись «$selectButton», вибери якість, а потім «$convertButton». Усе відбувається прямо на твоєму телефоні, твої відео нікуди не завантажуються.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Відкрий для себе більше можливостей';
+
+  @override
+  String get welcomeBatchTitle => 'Кілька відео одночасно';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Познач кілька відео під час вибору. Вони конвертуються одне за одним з однаковими налаштуваннями.';
+
+  @override
+  String get welcomeShareTitle => 'Прямо з галереї';
+
+  @override
+  String get welcomeShareDescription =>
+      'У галереї торкнись «Поділитися» біля відео та вибери «Відеоконвертер».';
+
+  @override
+  String get welcomeExpertTitle => 'Експертний режим';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Задавай кодек, формат, роздільну здатність і бітрейт на свій розсуд та додавай субтитри.';
+
+  @override
+  String get welcomeOutro => 'Приємної конвертації!';
+
+  @override
+  String get welcomeStart => 'Почнімо';
 }

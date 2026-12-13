@@ -370,6 +370,18 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Początek tutaj';
+
+  @override
+  String get trimEndHere => 'Koniec tutaj';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s wcześniej';
+
+  @override
+  String get trimNudgeLater => '0,1 s później';
+
+  @override
   String get adLoading => 'Ładowanie reklam…';
 
   @override
@@ -799,4 +811,42 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Żaden z tych filmów nie ma ścieżki dźwiękowej.';
+
+  @override
+  String get welcomeTitle => 'Witaj w Konwerterze wideo';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Stuknij „$selectButton”, wybierz jakość, a potem „$convertButton”. Wszystko dzieje się bezpośrednio na Twoim telefonie, Twoje filmy nie są nigdzie przesyłane.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Odkryj więcej możliwości';
+
+  @override
+  String get welcomeBatchTitle => 'Wiele filmów naraz';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Zaznacz kilka filmów w oknie wyboru. Zostaną przekonwertowane po kolei z tymi samymi ustawieniami.';
+
+  @override
+  String get welcomeShareTitle => 'Prosto z galerii';
+
+  @override
+  String get welcomeShareDescription =>
+      'W galerii stuknij „Udostępnij” przy filmie i wybierz „Konwerter wideo”.';
+
+  @override
+  String get welcomeExpertTitle => 'Tryb ekspercki';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Samodzielnie wybierz kodek, format, rozdzielczość i przepływność oraz dodaj napisy.';
+
+  @override
+  String get welcomeOutro => 'Miłego konwertowania!';
+
+  @override
+  String get welcomeStart => 'Zaczynamy';
 }

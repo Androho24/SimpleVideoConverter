@@ -370,6 +370,18 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Kezdet itt';
+
+  @override
+  String get trimEndHere => 'Vég itt';
+
+  @override
+  String get trimNudgeEarlier => '0,1 mp-cel korábban';
+
+  @override
+  String get trimNudgeLater => '0,1 mp-cel később';
+
+  @override
   String get adLoading => 'Hirdetés betöltése…';
 
   @override
@@ -800,4 +812,42 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Egyik videónak sincs hangsávja.';
+
+  @override
+  String get welcomeTitle => 'Üdv a Videókonvertálóban';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Koppints a „$selectButton” gombra, válassz minőséget, majd koppints az „$convertButton” gombra. Minden közvetlenül a telefonodon történik, a videóidat nem tölti fel sehová.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Fedezz fel további lehetőségeket';
+
+  @override
+  String get welcomeBatchTitle => 'Több videó egyszerre';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Jelölj ki több videót a választóban. Egymás után alakítja át őket ugyanazokkal a beállításokkal.';
+
+  @override
+  String get welcomeShareTitle => 'Közvetlenül a galériából';
+
+  @override
+  String get welcomeShareDescription =>
+      'A galériában koppints egy videónál a „Megosztás” gombra, és válaszd a „Videókonvertáló” lehetőséget.';
+
+  @override
+  String get welcomeExpertTitle => 'Szakértői mód';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Te választod meg a kodeket, a formátumot, a felbontást és a bitrátát, és feliratot is adhatsz hozzá.';
+
+  @override
+  String get welcomeOutro => 'Jó konvertálást!';
+
+  @override
+  String get welcomeStart => 'Kezdjük';
 }

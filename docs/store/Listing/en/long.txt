@@ -28,6 +28,9 @@ Reduce video size and save storage space on your device.
 🎬 <b>Convert formats</b>
 Convert videos to common formats, including MP4, MKV, and WebM.
 
+🗂️ <b>Batch convert videos</b>
+Select multiple videos and convert or compress them all at once with the same settings.
+
 🎵 <b>Extract audio</b>
 Save the sound of a video as an audio file, for example as MP3.
 

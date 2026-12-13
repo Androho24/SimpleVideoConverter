@@ -119,6 +119,10 @@
   "trimArea": "Área de corte",
   "trimStartLabel": "Início: {time}",
   "trimEndLabel": "Fim: {time}",
+  "trimStartHere": "Início aqui",
+  "trimEndHere": "Fim aqui",
+  "trimNudgeEarlier": "0,1 s antes",
+  "trimNudgeLater": "0,1 s depois",
   "adLoading": "A carregar anúncios…",
   "convertedPrefix": "convertido_",
   "removeAdsTitle": "Remover anúncios",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Originais movidos para o lixo — pode restaurá-los a partir daí.",
   "batchStatusNoAudio": "Sem áudio",
   "noAudioTrack": "Este vídeo não tem faixa de áudio.",
-  "batchNoAudioTracks": "Nenhum destes vídeos tem faixa de áudio."
+  "batchNoAudioTracks": "Nenhum destes vídeos tem faixa de áudio.",
+  "welcomeTitle": "Boas-vindas ao Conversor de Vídeo",
+  "welcomeIntro": "Toque em «{selectButton}», escolha uma qualidade e depois em «{convertButton}». Tudo acontece diretamente no seu telemóvel e os seus vídeos não são carregados para lado nenhum.",
+  "welcomeDiscover": "Descubra mais possibilidades",
+  "welcomeBatchTitle": "Vários vídeos de uma vez",
+  "welcomeBatchDescription": "Selecione vários vídeos no seletor. São convertidos um a seguir ao outro com as mesmas definições.",
+  "welcomeShareTitle": "Diretamente da galeria",
+  "welcomeShareDescription": "Na galeria, toque em «Partilhar» num vídeo e escolha «Conversor de Vídeo».",
+  "welcomeExpertTitle": "Modo Especialista",
+  "welcomeExpertDescription": "Escolha o codec, o formato, a resolução e a taxa de bits e adicione legendas.",
+  "welcomeOutro": "Boas conversões!",
+  "welcomeStart": "Começar"
 }

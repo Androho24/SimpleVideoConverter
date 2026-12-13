@@ -1,0 +1,110 @@
+// Copyright (C) 2026 Androho Software info@androho.com
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:simple_video_converter/l10n/app_localizations.dart';
+import 'package:simple_video_converter/models/video_metadata.dart';
+import 'package:simple_video_converter/widgets/trim_slider.dart';
+
+void main() {
+  const metadata = VideoMetadata(durationMs: 60000, width: 1920, height: 1080);
+
+  Future<List<RangeValues>> pumpSlider(
+    WidgetTester tester, {
+    double start = 0.25,
+    double end = 0.75,
+    Future<int?> Function()? readPositionMs,
+    Locale locale = const Locale('en'),
+    double width = 360,
+  }) async {
+    final changes = <RangeValues>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: locale,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SizedBox(
+            width: width,
+            child: TrimSlider(
+              trimStart: start,
+              trimEnd: end,
+              isConverting: false,
+              metadata: metadata,
+              readPositionMs: readPositionMs,
+              onChanged: changes.add,
+            ),
+          ),
+        ),
+      ),
+    );
+    return changes;
+  }
+
+  testWidgets('shows times with tenths', (tester) async {
+    await pumpSlider(tester);
+    expect(find.text('Start: 0:15.0'), findsOneWidget);
+    expect(find.text('End: 0:45.0'), findsOneWidget);
+  });
+
+  testWidgets('uses the decimal comma in German', (tester) async {
+    await pumpSlider(tester, locale: const Locale('de'));
+    expect(find.text('Anfang: 0:15,0'), findsOneWidget);
+  });
+
+  testWidgets('arrows move the start and end handle by 0.1 s', (tester) async {
+    final changes = await pumpSlider(tester);
+    await tester.tap(find.byTooltip('0.1 s earlier').first);
+    await tester.tap(find.byTooltip('0.1 s later').last);
+    expect(changes, hasLength(2));
+    expect(changes[0].start * 60000, closeTo(14900, 0.5));
+    expect(changes[0].end, 0.75);
+    expect(changes[1].start, 0.25);
+    expect(changes[1].end * 60000, closeTo(45100, 0.5));
+  });
+
+  testWidgets('hides the "here" buttons without a preview', (tester) async {
+    await pumpSlider(tester);
+    expect(find.byTooltip('Start here'), findsNothing);
+    expect(find.byTooltip('End here'), findsNothing);
+  });
+
+  testWidgets('"Start here" takes the player position', (tester) async {
+    final changes = await pumpSlider(tester, readPositionMs: () async => 20000);
+    await tester.tap(find.byTooltip('Start here'));
+    await tester.pump();
+    expect(changes, hasLength(1));
+    expect(changes.single.start * 60000, closeTo(20000, 0.5));
+    expect(changes.single.end, 0.75);
+  });
+
+  testWidgets('"End here" before the start restarts the range at zero', (
+    tester,
+  ) async {
+    final changes = await pumpSlider(tester, readPositionMs: () async => 5000);
+    await tester.tap(find.byTooltip('End here'));
+    await tester.pump();
+    expect(changes.single.start, 0);
+    expect(changes.single.end * 60000, closeTo(5000, 0.5));
+  });
+
+  testWidgets('fits 320 dp in every app language', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      await pumpSlider(
+        tester,
+        locale: locale,
+        width: 320,
+        readPositionMs: () async => 0,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
+  });
+}

@@ -107,6 +107,10 @@
   "trimArea": "Julat pangkasan",
   "trimStartLabel": "Mula: {time}",
   "trimEndLabel": "Akhir: {time}",
+  "trimStartHere": "Mula di sini",
+  "trimEndHere": "Akhir di sini",
+  "trimNudgeEarlier": "0.1 s lebih awal",
+  "trimNudgeLater": "0.1 s lebih lewat",
   "adLoading": "Memuatkan iklan…",
   "convertedPrefix": "ditukar_",
   "removeAdsTitle": "Buang iklan",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Video asal dialihkan ke tong sampah — anda boleh memulihkannya dari situ.",
   "batchStatusNoAudio": "Tiada audio",
   "noAudioTrack": "Video ini tiada trek audio.",
-  "batchNoAudioTracks": "Tiada satu pun video ini mempunyai trek audio."
+  "batchNoAudioTracks": "Tiada satu pun video ini mempunyai trek audio.",
+  "welcomeTitle": "Selamat datang ke Penukar Video",
+  "welcomeIntro": "Ketik “{selectButton}”, pilih kualiti, kemudian “{convertButton}”. Semuanya berlaku terus pada telefon Anda dan video Anda tidak dimuat naik ke mana-mana.",
+  "welcomeDiscover": "Terokai lebih banyak kemungkinan",
+  "welcomeBatchTitle": "Berbilang video serentak",
+  "welcomeBatchDescription": "Tandakan beberapa video dalam pemilih. Video ditukar satu demi satu dengan tetapan yang sama.",
+  "welcomeShareTitle": "Terus dari galeri",
+  "welcomeShareDescription": "Dalam galeri, ketik “Kongsi” pada video dan pilih “Penukar Video”.",
+  "welcomeExpertTitle": "Mod Pakar",
+  "welcomeExpertDescription": "Tetapkan sendiri kodek, format, resolusi dan kadar bit, serta tambahkan sari kata.",
+  "welcomeOutro": "Selamat menukar video!",
+  "welcomeStart": "Mari mulakan"
 }

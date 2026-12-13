@@ -369,6 +369,18 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Začiatok tu';
+
+  @override
+  String get trimEndHere => 'Koniec tu';
+
+  @override
+  String get trimNudgeEarlier => 'O 0,1 s skôr';
+
+  @override
+  String get trimNudgeLater => 'O 0,1 s neskôr';
+
+  @override
   String get adLoading => 'Načítava sa reklama…';
 
   @override
@@ -799,4 +811,42 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Žiadne z týchto videí nemá zvukovú stopu.';
+
+  @override
+  String get welcomeTitle => 'Vitajte v aplikácii Konvertor videa';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Ťuknite na „$selectButton“, zvoľte kvalitu a potom na „$convertButton“. Všetko prebieha priamo vo vašom telefóne, vaše videá sa nikam nenahrávajú.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Objavte ďalšie možnosti';
+
+  @override
+  String get welcomeBatchTitle => 'Viac videí naraz';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Vo výbere označte viac videí. Skonvertujú sa postupne s rovnakými nastaveniami.';
+
+  @override
+  String get welcomeShareTitle => 'Priamo z galérie';
+
+  @override
+  String get welcomeShareDescription =>
+      'V galérii ťuknite pri videu na „Zdieľať“ a zvoľte „Konvertor videa“.';
+
+  @override
+  String get welcomeExpertTitle => 'Expertný režim';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Sami určte kodek, formát, rozlíšenie a dátový tok a pridajte titulky.';
+
+  @override
+  String get welcomeOutro => 'Príjemné konvertovanie!';
+
+  @override
+  String get welcomeStart => 'Poďme na to';
 }

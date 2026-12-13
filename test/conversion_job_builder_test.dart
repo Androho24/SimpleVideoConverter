@@ -3,6 +3,7 @@
 
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit_config.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:simple_video_converter/models/burn_in_subtitle.dart';
 import 'package:simple_video_converter/models/expert_settings.dart';
 import 'package:simple_video_converter/models/quality_option.dart';
 import 'package:simple_video_converter/models/video_metadata.dart';
@@ -36,6 +37,8 @@ ConversionJob _build({
   String? fallbackInput,
   double startSec = 0,
   double endSec = 60,
+  BurnInSubtitle? subtitle,
+  String? trackSubtitlePath,
 }) => ConversionJobBuilder.build(
   metadata: metadata,
   expertMode: expertMode,
@@ -54,6 +57,8 @@ ConversionJob _build({
   startSec: startSec,
   endSec: endSec,
   timestampMs: 1234,
+  subtitle: subtitle,
+  trackSubtitlePath: trackSubtitlePath,
 );
 
 void main() {
@@ -64,7 +69,7 @@ void main() {
       expect(job.defaultFileName, 'converted_Urlaub 2026.mp4');
       expect(job.fallbackCommand, isNull);
       expect(job.isAudioOutput, isFalse);
-      expect(job.command, startsWith('-i "saf:7.mp4" -ss 0.0 -to 60.0 -vf '));
+      expect(job.command, startsWith('-ss 0.0 -to 60.0 -i "saf:7.mp4" -vf '));
       expect(job.command, contains('-c:v libx264 '));
       expect(job.command, contains('-crf 23'));
       expect(job.command, contains('-c:a aac -b:a 128k'));
@@ -74,7 +79,14 @@ void main() {
     test('keeps the output path in one argument for FFmpegKit', () {
       final arguments = FFmpegKitConfig.parseArguments(_build().command);
       expect(arguments.last, '/cache/conversions/Urlaub 2026.mp4');
-      expect(arguments[1], 'saf:7.mp4');
+      expect(arguments.take(6), [
+        '-ss',
+        '0.0',
+        '-to',
+        '60.0',
+        '-i',
+        'saf:7.mp4',
+      ]);
     });
 
     test('reports the trimmed length, not the source length', () {
@@ -142,8 +154,72 @@ void main() {
         expert: hardware,
         fallbackInput: '"saf:8.mp4"',
       );
-      expect(job.fallbackCommand, startsWith('-i "saf:8.mp4" '));
+      expect(
+        job.fallbackCommand,
+        startsWith('-ss 0.0 -to 60.0 -i "saf:8.mp4" '),
+      );
       expect(job.fallbackCommand, contains('-c:v libx265 '));
+    });
+
+    test('seeks before the input so FFmpeg skips the part before the cut', () {
+      const expertVideo = ExpertSettings(width: 1920, height: 1080);
+      const audioOnly = ExpertSettings(audioOnly: true);
+      for (final job in [
+        _build(startSec: 12.5, endSec: 40),
+        _build(
+          startSec: 12.5,
+          endSec: 40,
+          expertMode: true,
+          expert: expertVideo,
+        ),
+        _build(startSec: 12.5, endSec: 40, expertMode: true, expert: audioOnly),
+        _build(
+          startSec: 12.5,
+          endSec: 40,
+          normal: NormalConversionSettings(
+            quality: qualityOptions[9],
+            videoCodec: 'h264',
+            audioOnly: true,
+          ),
+        ),
+      ]) {
+        expect(job.command, startsWith('-ss 12.5 -to 40.0 -i "saf:7.mp4" '));
+        expect(job.totalDurationMs, 27500);
+      }
+    });
+
+    test('keeps seeking after the input for burned-in subtitles', () {
+      // Mit -ss vor -i begänne die Zeit am subtitles-Filter bei 0 und die
+      // Untertitel liefen um den Startpunkt verschoben.
+      const subtitle = BurnInSubtitle(
+        path: '/cache/subtitle_1.srt',
+        displayName: 'film.srt',
+        format: SubtitleFormat.srt,
+      );
+      final burnIn = _build(
+        startSec: 12.5,
+        endSec: 40,
+        expertMode: true,
+        expert: const ExpertSettings(width: 1920, height: 1080),
+        subtitle: subtitle,
+      );
+      expect(burnIn.command, startsWith('-i "saf:7.mp4" -ss 12.5 -to 40.0 '));
+      expect(burnIn.command, contains('subtitles='));
+
+      final track = _build(
+        startSec: 12.5,
+        endSec: 40,
+        expertMode: true,
+        expert: const ExpertSettings(
+          width: 1920,
+          height: 1080,
+          container: 'mkv',
+        ),
+        subtitle: subtitle,
+        trackSubtitlePath: '/cache/subtitle_1_track.srt',
+      );
+      expect(track.command, startsWith('-ss 12.5 -to 40.0 -i "saf:7.mp4" '));
+      expect(track.command, isNot(contains('subtitles=')));
     });
 
     test('never uses the hardware encoder in normal mode', () {

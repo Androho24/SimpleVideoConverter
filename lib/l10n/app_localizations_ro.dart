@@ -369,6 +369,18 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Început aici';
+
+  @override
+  String get trimEndHere => 'Sfârșit aici';
+
+  @override
+  String get trimNudgeEarlier => 'Cu 0,1 s mai devreme';
+
+  @override
+  String get trimNudgeLater => 'Cu 0,1 s mai târziu';
+
+  @override
   String get adLoading => 'Se încarcă reclama…';
 
   @override
@@ -801,4 +813,42 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Niciunul dintre aceste videoclipuri nu are pistă audio.';
+
+  @override
+  String get welcomeTitle => 'Bun venit în Convertor video';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Atinge „$selectButton”, alege o calitate și apoi „$convertButton”. Totul se întâmplă direct pe telefonul tău, iar videoclipurile tale nu sunt încărcate nicăieri.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Descoperă mai multe posibilități';
+
+  @override
+  String get welcomeBatchTitle => 'Mai multe videoclipuri deodată';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Marchează mai multe videoclipuri în selector. Sunt convertite unul după altul, cu aceleași setări.';
+
+  @override
+  String get welcomeShareTitle => 'Direct din galerie';
+
+  @override
+  String get welcomeShareDescription =>
+      'În galerie, atinge „Distribuie” la un videoclip și alege „Convertor video”.';
+
+  @override
+  String get welcomeExpertTitle => 'Mod expert';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Stabilește tu codecul, formatul, rezoluția și rata de biți și adaugă subtitrări.';
+
+  @override
+  String get welcomeOutro => 'Conversii plăcute!';
+
+  @override
+  String get welcomeStart => 'Să începem';
 }

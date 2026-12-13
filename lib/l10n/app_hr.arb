@@ -107,6 +107,10 @@
   "trimArea": "Raspon obrezivanja",
   "trimStartLabel": "Početak: {time}",
   "trimEndLabel": "Kraj: {time}",
+  "trimStartHere": "Početak ovdje",
+  "trimEndHere": "Kraj ovdje",
+  "trimNudgeEarlier": "0,1 s ranije",
+  "trimNudgeLater": "0,1 s kasnije",
   "adLoading": "Učitavanje oglasa…",
   "convertedPrefix": "pretvoreno_",
   "removeAdsTitle": "Ukloni oglase",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Izvornici su premješteni u smeće — odatle ih možete vratiti.",
   "batchStatusNoAudio": "Bez zvuka",
   "noAudioTrack": "Ovaj videozapis nema zvučni zapis.",
-  "batchNoAudioTracks": "Nijedan od ovih videozapisa nema zvučni zapis."
+  "batchNoAudioTracks": "Nijedan od ovih videozapisa nema zvučni zapis.",
+  "welcomeTitle": "Dobro došli u Pretvarač videa",
+  "welcomeIntro": "Dodirnite „{selectButton}“, odaberite kvalitetu, a zatim „{convertButton}“. Sve se odvija izravno na vašem telefonu, a vaši se videozapisi nigdje ne prenose.",
+  "welcomeDiscover": "Otkrijte još mogućnosti",
+  "welcomeBatchTitle": "Više videozapisa odjednom",
+  "welcomeBatchDescription": "U odabiru označite više videozapisa. Pretvaraju se jedan za drugim s istim postavkama.",
+  "welcomeShareTitle": "Izravno iz galerije",
+  "welcomeShareDescription": "U galeriji dodirnite „Dijeli“ kod videozapisa i odaberite „Pretvarač videa“.",
+  "welcomeExpertTitle": "Stručni način rada",
+  "welcomeExpertDescription": "Sami odredite kodek, format, razlučivost i brzinu prijenosa te dodajte titlove.",
+  "welcomeOutro": "Ugodno pretvaranje!",
+  "welcomeStart": "Krenimo"
 }

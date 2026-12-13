@@ -119,6 +119,10 @@
   "trimArea": "Область обрезки",
   "trimStartLabel": "Начало: {time}",
   "trimEndLabel": "Конец: {time}",
+  "trimStartHere": "Начало здесь",
+  "trimEndHere": "Конец здесь",
+  "trimNudgeEarlier": "На 0,1 с раньше",
+  "trimNudgeLater": "На 0,1 с позже",
   "adLoading": "Загрузка рекламы…",
   "convertedPrefix": "конвертировано_",
   "removeAdsTitle": "Удалить рекламу",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Оригиналы перемещены в корзину — оттуда их можно восстановить.",
   "batchStatusNoAudio": "Без звука",
   "noAudioTrack": "В этом видео нет звуковой дорожки.",
-  "batchNoAudioTracks": "Ни в одном из этих видео нет звуковой дорожки."
+  "batchNoAudioTracks": "Ни в одном из этих видео нет звуковой дорожки.",
+  "welcomeTitle": "Добро пожаловать в Видео конвертер",
+  "welcomeIntro": "Нажмите «{selectButton}», выберите качество, а затем «{convertButton}». Всё происходит прямо на вашем телефоне, ваши видео никуда не загружаются.",
+  "welcomeDiscover": "Откройте для себя больше возможностей",
+  "welcomeBatchTitle": "Несколько видео сразу",
+  "welcomeBatchDescription": "Отметьте несколько видео при выборе. Они будут конвертированы одно за другим с одинаковыми настройками.",
+  "welcomeShareTitle": "Прямо из галереи",
+  "welcomeShareDescription": "В галерее нажмите «Поделиться» у видео и выберите «Видео конвертер».",
+  "welcomeExpertTitle": "Режим Эксперт",
+  "welcomeExpertDescription": "Сами задайте кодек, формат, разрешение и битрейт, а также добавьте субтитры.",
+  "welcomeOutro": "Приятной конвертации!",
+  "welcomeStart": "Начать"
 }

@@ -119,6 +119,10 @@
   "trimArea":"Zone de découpe",
  "trimStartLabel": "Début : {time}",
   "trimEndLabel": "Fin : {time}",
+  "trimStartHere": "Début ici",
+  "trimEndHere": "Fin ici",
+  "trimNudgeEarlier": "0,1 s plus tôt",
+  "trimNudgeLater": "0,1 s plus tard",
   "adLoading": "Chargement des publicités…",
   "convertedPrefix": "converti_",
   "removeAdsTitle": "Supprimer les publicités",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Originaux déplacés dans la corbeille — vous pouvez les y restaurer.",
   "batchStatusNoAudio": "Sans son",
   "noAudioTrack": "Cette vidéo n'a pas de piste audio.",
-  "batchNoAudioTracks": "Aucune de ces vidéos n'a de piste audio."
+  "batchNoAudioTracks": "Aucune de ces vidéos n'a de piste audio.",
+  "welcomeTitle": "Bienvenue dans Convertisseur Vidéo",
+  "welcomeIntro": "Appuyez sur « {selectButton} », choisissez une qualité, puis sur « {convertButton} ». Tout se passe directement sur votre téléphone, vos vidéos ne sont envoyées nulle part.",
+  "welcomeDiscover": "Découvrez d'autres possibilités",
+  "welcomeBatchTitle": "Plusieurs vidéos à la fois",
+  "welcomeBatchDescription": "Sélectionnez plusieurs vidéos dans le sélecteur. Elles sont converties l'une après l'autre avec les mêmes réglages.",
+  "welcomeShareTitle": "Directement depuis la galerie",
+  "welcomeShareDescription": "Dans la galerie, appuyez sur « Partager » sur une vidéo et choisissez « Convertisseur Vidéo ».",
+  "welcomeExpertTitle": "Mode Expert",
+  "welcomeExpertDescription": "Choisissez vous-même le codec, le format, la résolution et le débit binaire, et ajoutez des sous-titres.",
+  "welcomeOutro": "Bonnes conversions !",
+  "welcomeStart": "C'est parti"
 }

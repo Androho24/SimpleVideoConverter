@@ -358,6 +358,18 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => '从此处开始';
+
+  @override
+  String get trimEndHere => '在此处结束';
+
+  @override
+  String get trimNudgeEarlier => '提前 0.1 秒';
+
+  @override
+  String get trimNudgeLater => '延后 0.1 秒';
+
+  @override
   String get adLoading => '正在加载广告…';
 
   @override
@@ -768,6 +780,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => '这些视频都没有音轨。';
+
+  @override
+  String get welcomeTitle => '欢迎使用视频转换器';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '点按“$selectButton”，选择画质，然后点按“$convertButton”。所有处理都直接在你的手机上完成，视频不会上传到任何地方。';
+  }
+
+  @override
+  String get welcomeDiscover => '发现更多功能';
+
+  @override
+  String get welcomeBatchTitle => '批量转换';
+
+  @override
+  String get welcomeBatchDescription => '在选择界面中勾选多个视频，它们会使用相同设置依次转换。';
+
+  @override
+  String get welcomeShareTitle => '直接从相册分享';
+
+  @override
+  String get welcomeShareDescription => '在相册中对视频点按“分享”，然后选择“视频转换器”。';
+
+  @override
+  String get welcomeExpertTitle => '专家模式';
+
+  @override
+  String get welcomeExpertDescription => '自行设置编解码器、格式、分辨率和码率，还可以添加字幕。';
+
+  @override
+  String get welcomeOutro => '祝你转换愉快！';
+
+  @override
+  String get welcomeStart => '开始使用';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1122,6 +1169,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String trimEndLabel(String time) {
     return '終點：$time';
   }
+
+  @override
+  String get trimStartHere => '起點設在此';
+
+  @override
+  String get trimEndHere => '終點設在此';
+
+  @override
+  String get trimNudgeEarlier => '提前 0.1 秒';
+
+  @override
+  String get trimNudgeLater => '延後 0.1 秒';
 
   @override
   String get adLoading => '正在載入廣告…';
@@ -1534,4 +1593,39 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get batchNoAudioTracks => '這些影片都沒有音軌。';
+
+  @override
+  String get welcomeTitle => '歡迎使用影片轉檔工具';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '輕觸「$selectButton」，選擇畫質，再輕觸「$convertButton」。所有處理都直接在你的手機上完成，影片不會上傳到任何地方。';
+  }
+
+  @override
+  String get welcomeDiscover => '探索更多功能';
+
+  @override
+  String get welcomeBatchTitle => '批次轉換';
+
+  @override
+  String get welcomeBatchDescription => '在選取畫面中勾選多部影片，系統會以相同設定依序轉檔。';
+
+  @override
+  String get welcomeShareTitle => '直接從相簿分享';
+
+  @override
+  String get welcomeShareDescription => '在相簿中對影片輕觸「分享」，再選擇「影片轉檔工具」。';
+
+  @override
+  String get welcomeExpertTitle => '專家模式';
+
+  @override
+  String get welcomeExpertDescription => '自行設定編解碼器、格式、解析度和位元率，還能加入字幕。';
+
+  @override
+  String get welcomeOutro => '祝你轉檔愉快！';
+
+  @override
+  String get welcomeStart => '開始使用';
 }

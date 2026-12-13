@@ -192,6 +192,13 @@ class MainActivity : FlutterActivity() {
                         val speedText = call.argument<String>("speedText") ?: ""
                         // Nur im Batch: Titel wechselt mit jedem Video.
                         val title = call.argument<String>("title")
+                        // Nach onTimeout (6h-Kontingent) ist der Service weg. Ein
+                        // startService würde ihn ohne Foreground-Status neu anlegen
+                        // bzw. im Hintergrund ab API 31 eine Exception werfen.
+                        if (!ConversionService.isRunning) {
+                            result.success(null)
+                            return@setMethodCallHandler
+                        }
                         startService(Intent(this, ConversionService::class.java).apply {
                             action = ConversionService.ACTION_UPDATE_PROGRESS
                             putExtra(ConversionService.EXTRA_PERCENT, percent)

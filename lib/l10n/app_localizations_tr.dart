@@ -371,6 +371,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Burada başla';
+
+  @override
+  String get trimEndHere => 'Burada bitir';
+
+  @override
+  String get trimNudgeEarlier => '0,1 sn önce';
+
+  @override
+  String get trimNudgeLater => '0,1 sn sonra';
+
+  @override
   String get adLoading => 'Reklam yükleniyor…';
 
   @override
@@ -800,4 +812,42 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Bu videoların hiçbirinde ses parçası yok.';
+
+  @override
+  String get welcomeTitle => 'Video Dönüştürücü\'ye hoş geldin';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '“$selectButton” düğmesine dokun, kaliteyi seç, sonra “$convertButton” düğmesine dokun. Her şey doğrudan telefonunda gerçekleşir, videoların hiçbir yere yüklenmez.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Daha fazla olanağı keşfet';
+
+  @override
+  String get welcomeBatchTitle => 'Aynı anda birden fazla video';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Seçim ekranında birden fazla video işaretle. Hepsi aynı ayarlarla sırayla dönüştürülür.';
+
+  @override
+  String get welcomeShareTitle => 'Doğrudan galeriden';
+
+  @override
+  String get welcomeShareDescription =>
+      'Galeride bir videoda “Paylaş” seçeneğine dokun ve “Video Dönüştürücü”yü seç.';
+
+  @override
+  String get welcomeExpertTitle => 'Uzman Mod';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Kodeği, biçimi, çözünürlüğü ve bit hızını kendin belirle, altyazı ekle.';
+
+  @override
+  String get welcomeOutro => 'Keyifli dönüştürmeler!';
+
+  @override
+  String get welcomeStart => 'Haydi başlayalım';
 }

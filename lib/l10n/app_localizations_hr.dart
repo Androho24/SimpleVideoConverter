@@ -370,6 +370,18 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Početak ovdje';
+
+  @override
+  String get trimEndHere => 'Kraj ovdje';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s ranije';
+
+  @override
+  String get trimNudgeLater => '0,1 s kasnije';
+
+  @override
   String get adLoading => 'Učitavanje oglasa…';
 
   @override
@@ -802,4 +814,42 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Nijedan od ovih videozapisa nema zvučni zapis.';
+
+  @override
+  String get welcomeTitle => 'Dobro došli u Pretvarač videa';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Dodirnite „$selectButton“, odaberite kvalitetu, a zatim „$convertButton“. Sve se odvija izravno na vašem telefonu, a vaši se videozapisi nigdje ne prenose.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Otkrijte još mogućnosti';
+
+  @override
+  String get welcomeBatchTitle => 'Više videozapisa odjednom';
+
+  @override
+  String get welcomeBatchDescription =>
+      'U odabiru označite više videozapisa. Pretvaraju se jedan za drugim s istim postavkama.';
+
+  @override
+  String get welcomeShareTitle => 'Izravno iz galerije';
+
+  @override
+  String get welcomeShareDescription =>
+      'U galeriji dodirnite „Dijeli“ kod videozapisa i odaberite „Pretvarač videa“.';
+
+  @override
+  String get welcomeExpertTitle => 'Stručni način rada';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Sami odredite kodek, format, razlučivost i brzinu prijenosa te dodajte titlove.';
+
+  @override
+  String get welcomeOutro => 'Ugodno pretvaranje!';
+
+  @override
+  String get welcomeStart => 'Krenimo';
 }

@@ -119,6 +119,10 @@
   "trimArea": "Kırpma alanı",
   "trimStartLabel": "Başlangıç: {time}",
   "trimEndLabel": "Bitiş: {time}",
+  "trimStartHere": "Burada başla",
+  "trimEndHere": "Burada bitir",
+  "trimNudgeEarlier": "0,1 sn önce",
+  "trimNudgeLater": "0,1 sn sonra",
   "adLoading": "Reklam yükleniyor…",
   "convertedPrefix": "dönüştürülmüş_",
   "removeAdsTitle": "Reklamları kaldır",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Orijinaller çöp kutusuna taşındı — oradan geri yükleyebilirsiniz.",
   "batchStatusNoAudio": "Ses yok",
   "noAudioTrack": "Bu videoda ses parçası yok.",
-  "batchNoAudioTracks": "Bu videoların hiçbirinde ses parçası yok."
+  "batchNoAudioTracks": "Bu videoların hiçbirinde ses parçası yok.",
+  "welcomeTitle": "Video Dönüştürücü'ye hoş geldin",
+  "welcomeIntro": "“{selectButton}” düğmesine dokun, kaliteyi seç, sonra “{convertButton}” düğmesine dokun. Her şey doğrudan telefonunda gerçekleşir, videoların hiçbir yere yüklenmez.",
+  "welcomeDiscover": "Daha fazla olanağı keşfet",
+  "welcomeBatchTitle": "Aynı anda birden fazla video",
+  "welcomeBatchDescription": "Seçim ekranında birden fazla video işaretle. Hepsi aynı ayarlarla sırayla dönüştürülür.",
+  "welcomeShareTitle": "Doğrudan galeriden",
+  "welcomeShareDescription": "Galeride bir videoda “Paylaş” seçeneğine dokun ve “Video Dönüştürücü”yü seç.",
+  "welcomeExpertTitle": "Uzman Mod",
+  "welcomeExpertDescription": "Kodeği, biçimi, çözünürlüğü ve bit hızını kendin belirle, altyazı ekle.",
+  "welcomeOutro": "Keyifli dönüştürmeler!",
+  "welcomeStart": "Haydi başlayalım"
 }

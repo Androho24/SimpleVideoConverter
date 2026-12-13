@@ -119,6 +119,10 @@
   "trimArea": "Trimgebied",
   "trimStartLabel": "Begin: {time}",
   "trimEndLabel": "Einde: {time}",
+  "trimStartHere": "Begin hier",
+  "trimEndHere": "Einde hier",
+  "trimNudgeEarlier": "0,1 s eerder",
+  "trimNudgeLater": "0,1 s later",
   "adLoading": "Advertenties worden geladen…",
   "convertedPrefix": "geconverteerd_",
   "removeAdsTitle": "Advertenties verwijderen",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Originelen naar de prullenbak verplaatst — daar kun je ze herstellen.",
   "batchStatusNoAudio": "Geen geluid",
   "noAudioTrack": "Deze video heeft geen audiospoor.",
-  "batchNoAudioTracks": "Geen van deze video's heeft een audiospoor."
+  "batchNoAudioTracks": "Geen van deze video's heeft een audiospoor.",
+  "welcomeTitle": "Welkom bij Video Converter",
+  "welcomeIntro": "Tik op “{selectButton}”, kies een kwaliteit en daarna “{convertButton}”. Alles gebeurt direct op je telefoon, je video's worden nergens geüpload.",
+  "welcomeDiscover": "Ontdek meer mogelijkheden",
+  "welcomeBatchTitle": "Meerdere video's tegelijk",
+  "welcomeBatchDescription": "Selecteer meerdere video's in de kiezer. Ze worden na elkaar geconverteerd met dezelfde instellingen.",
+  "welcomeShareTitle": "Direct vanuit de galerij",
+  "welcomeShareDescription": "Tik in de galerij bij een video op “Delen” en kies “Video Converter”.",
+  "welcomeExpertTitle": "Expertmodus",
+  "welcomeExpertDescription": "Kies zelf codec, formaat, resolutie en bitsnelheid, en voeg ondertitels toe.",
+  "welcomeOutro": "Veel plezier met converteren!",
+  "welcomeStart": "Aan de slag"
 }

@@ -176,9 +176,35 @@ class FfmpegCodecOptions {
         _ => 'mov_text',
       };
 
+  /// Eingabe mit Trim-Bereich, normalerweise als Input-Seeking (`-ss/-to`
+  /// vor `-i`).
+  ///
+  /// So springt FFmpeg direkt zum Keyframe vor dem Start, statt alles davor
+  /// zu dekodieren und zu verwerfen. Weil die App immer neu kodiert, bleibt
+  /// der Schnitt trotzdem bildgenau. `-to` vor `-i` ist weiter eine Zeit in
+  /// der Quelle, keine Dauer. Gegen FFmpeg 8 gemessen (Bildschirmaufnahme
+  /// 2424×1080 VFR, Ausschnitt 40,5–44 s): 0,6 s statt 3,5 s, die ersten 196
+  /// Bilder bitgleich mit dem alten Weg, das Ende ±1 Bild.
+  ///
+  /// Ausnahme eingebrannte Untertitel ([seekBeforeInput] false): Mit
+  /// Input-Seeking beginnt die Zeit am `subtitles`-Filter bei 0, die
+  /// Untertitel liefen um den Startpunkt verschoben. Dort bleibt vorerst der
+  /// alte, langsame Weg. Umstellen ginge mit einer zugeschnittenen Datei wie
+  /// bei der Spur (`SubtitleService.clipForTrack`), braucht aber einen
+  /// eigenen Gerätetest mit libass.
+  static String trimmedInput(
+    String input, {
+    required double startSec,
+    required double endSec,
+    bool seekBeforeInput = true,
+  }) => seekBeforeInput
+      ? '-ss $startSec -to $endSec -i $input'
+      : '-i $input -ss $startSec -to $endSec';
+
   /// Eingaben und Zuordnung für eine zuschaltbare Untertitelspur.
   ///
-  /// Anders als sonst steht `-ss/-to` hier vor dem `-i` des Videos, und
+  /// `-ss/-to` steht wie bei [trimmedInput] vor dem `-i` des Videos (hier gab
+  /// es das schon, bevor alle anderen Wege umgestellt wurden), und
   /// [subtitlePath] muss schon auf den Ausschnitt zugeschnitten sein
   /// (`SubtitleService.writeTrackFile`). Beides gegen FFmpeg 8 gemessen:
   ///   * `-ss` hinter `-i` verwirft Cues vor dem Schnitt, verschiebt die
@@ -200,7 +226,8 @@ class FfmpegCodecOptions {
     required SubtitleFormat format,
   }) {
     final encoder = subtitleTrackEncoder(container, format);
-    return '-ss $startSec -to $endSec -i $input -i "$subtitlePath" '
+    final videoInput = trimmedInput(input, startSec: startSec, endSec: endSec);
+    return '$videoInput -i "$subtitlePath" '
         '-map 0:V:0 -map 0:a:0? -map 1:0 '
         '-c:s $encoder -disposition:s:0 default';
   }

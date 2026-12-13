@@ -107,6 +107,10 @@
   "trimArea": "Bahaging iti-trim",
   "trimStartLabel": "Simula: {time}",
   "trimEndLabel": "Dulo: {time}",
+  "trimStartHere": "Simula rito",
+  "trimEndHere": "Dulo rito",
+  "trimNudgeEarlier": "0.1 s mas maaga",
+  "trimNudgeLater": "0.1 s mas huli",
   "adLoading": "Nilo-load ang ad…",
   "convertedPrefix": "na_convert_",
   "removeAdsTitle": "Alisin ang mga Ad",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Nailipat na ang mga orihinal sa trash — maaari mo itong ibalik mula roon.",
   "batchStatusNoAudio": "Walang audio",
   "noAudioTrack": "Walang audio track ang video na ito.",
-  "batchNoAudioTracks": "Wala sa mga video na ito ang may audio track."
+  "batchNoAudioTracks": "Wala sa mga video na ito ang may audio track.",
+  "welcomeTitle": "Maligayang pagdating sa Pang-convert ng Video",
+  "welcomeIntro": "I-tap ang “{selectButton}”, pumili ng kalidad, at pagkatapos ay ang “{convertButton}”. Lahat ay nangyayari mismo sa iyong telepono at hindi ina-upload kahit saan ang iyong mga video.",
+  "welcomeDiscover": "Tumuklas ng higit pang magagawa",
+  "welcomeBatchTitle": "Maraming video nang sabay-sabay",
+  "welcomeBatchDescription": "Pumili ng maraming video sa picker. Iko-convert ang mga ito nang sunud-sunod gamit ang parehong mga setting.",
+  "welcomeShareTitle": "Direkta mula sa gallery",
+  "welcomeShareDescription": "Sa gallery, i-tap ang “Ibahagi” sa isang video at piliin ang “Video Converter”.",
+  "welcomeExpertTitle": "Expert Mode",
+  "welcomeExpertDescription": "Ikaw mismo ang pumili ng codec, format, resolution at bitrate, at magdagdag ng mga subtitle.",
+  "welcomeOutro": "Mag-enjoy sa pag-convert!",
+  "welcomeStart": "Simulan na"
 }

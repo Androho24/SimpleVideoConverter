@@ -39,6 +39,7 @@ import '../services/review_service.dart';
 import '../services/subtitle_service.dart';
 import '../services/video_scale_service.dart';
 import '../services/video_source.dart';
+import '../services/welcome_service.dart';
 import '../widgets/app_header.dart';
 import '../widgets/batch_video_list.dart';
 import '../widgets/convert_section.dart';
@@ -46,6 +47,7 @@ import '../widgets/expert_controls.dart';
 import '../widgets/quality_selector.dart';
 import '../widgets/trim_slider.dart';
 import '../widgets/video_preview.dart';
+import '../widgets/welcome_dialog.dart';
 
 class VideoConverterApp extends StatefulWidget {
   const VideoConverterApp({super.key});
@@ -115,9 +117,13 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     super.initState();
     _loadPreferences();
     _cacheCleaned = _cleanAppCache();
-    // Fallback: Falls die Prompts nach einer Konvertierung nicht gezeigt wurden
-    // (App vorher geschlossen), spätestens beim nächsten Start nachholen.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Erst der Willkommensdialog (nur nach Neuinstallation), dann als Fallback
+    // die Prompts, falls sie nach einer Konvertierung nicht gezeigt wurden
+    // (App vorher geschlossen). Nacheinander, damit nie zwei Dialoge
+    // übereinanderliegen.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await _maybeShowWelcome();
       if (mounted) _maybeShowEngagementPrompts();
     });
     if (Platform.isAndroid) {
@@ -192,6 +198,22 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
         backgroundColor: Colors.red,
       ),
     );
+  }
+
+  /// Zeigt den Willkommensdialog, wenn er nach einer Neuinstallation noch
+  /// aussteht.
+  ///
+  /// Kam der Start über „Teilen“, will der Nutzer gleich konvertieren: Der
+  /// Dialog bleibt dann vorgemerkt und kommt beim nächsten normalen Start.
+  /// Die Prüfung auf [_isLoading] fängt den Fall ab, dass [_openSharedVideo]
+  /// das Video schon abgeholt hat, bevor hier die Antwort kam.
+  Future<void> _maybeShowWelcome() async {
+    if (!await WelcomeService.isPending()) return;
+    if (Platform.isAndroid && await GalleryService.hasSharedVideo()) return;
+    if (!mounted || _isLoading || _videoSource != null || _isBatch) return;
+    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    await showWelcomeDialog(context);
+    await WelcomeService.markShown();
   }
 
   /// Zeigt – falls fällig – nacheinander den Review-Dialog (ab 10 Konvertierungen)
@@ -1450,6 +1472,12 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     trimEnd: _trimEnd,
                     isConverting: false,
                     metadata: _metadata!,
+                    readPositionMs: _playerController == null
+                        ? null
+                        : () async {
+                            final pos = await _playerController?.position;
+                            return pos?.inMilliseconds;
+                          },
                     onChanged: (values) {
                       final seekFraction = values.start != _trimStart
                           ? values.start

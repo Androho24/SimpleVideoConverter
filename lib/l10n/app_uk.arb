@@ -119,6 +119,10 @@
   "trimArea": "Діапазон обрізання",
   "trimStartLabel": "Початок: {time}",
   "trimEndLabel": "Кінець: {time}",
+  "trimStartHere": "Початок тут",
+  "trimEndHere": "Кінець тут",
+  "trimNudgeEarlier": "На 0,1 с раніше",
+  "trimNudgeLater": "На 0,1 с пізніше",
   "adLoading": "Завантажується реклама…",
   "convertedPrefix": "конвертовано_",
   "removeAdsTitle": "Видалити рекламу",
@@ -247,5 +251,16 @@
   "batchOriginalsTrashed": "Оригінали переміщено до кошика — звідти їх можна відновити.",
   "batchStatusNoAudio": "Без звуку",
   "noAudioTrack": "У цьому відео немає звукової доріжки.",
-  "batchNoAudioTracks": "У жодному з цих відео немає звукової доріжки."
+  "batchNoAudioTracks": "У жодному з цих відео немає звукової доріжки.",
+  "welcomeTitle": "Вітаємо у Відеоконвертері",
+  "welcomeIntro": "Торкнись «{selectButton}», вибери якість, а потім «{convertButton}». Усе відбувається прямо на твоєму телефоні, твої відео нікуди не завантажуються.",
+  "welcomeDiscover": "Відкрий для себе більше можливостей",
+  "welcomeBatchTitle": "Кілька відео одночасно",
+  "welcomeBatchDescription": "Познач кілька відео під час вибору. Вони конвертуються одне за одним з однаковими налаштуваннями.",
+  "welcomeShareTitle": "Прямо з галереї",
+  "welcomeShareDescription": "У галереї торкнись «Поділитися» біля відео та вибери «Відеоконвертер».",
+  "welcomeExpertTitle": "Експертний режим",
+  "welcomeExpertDescription": "Задавай кодек, формат, роздільну здатність і бітрейт на свій розсуд та додавай субтитри.",
+  "welcomeOutro": "Приємної конвертації!",
+  "welcomeStart": "Почнімо"
 }

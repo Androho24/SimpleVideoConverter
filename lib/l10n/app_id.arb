@@ -119,6 +119,10 @@
   "trimArea": "Area pemotongan",
   "trimStartLabel": "Awal: {time}",
   "trimEndLabel": "Akhir: {time}",
+  "trimStartHere": "Awal di sini",
+  "trimEndHere": "Akhir di sini",
+  "trimNudgeEarlier": "0,1 dtk lebih awal",
+  "trimNudgeLater": "0,1 dtk lebih lambat",
   "adLoading": "Iklan sedang dimuat…",
   "convertedPrefix": "telah dikonversi_",
   "removeAdsTitle": "Hapus Iklan",
@@ -268,5 +272,16 @@
   "batchOriginalsTrashed": "Video asli dipindahkan ke sampah — Anda bisa memulihkannya dari sana.",
   "batchStatusNoAudio": "Tanpa audio",
   "noAudioTrack": "Video ini tidak memiliki trek audio.",
-  "batchNoAudioTracks": "Tidak satu pun video ini memiliki trek audio."
+  "batchNoAudioTracks": "Tidak satu pun video ini memiliki trek audio.",
+  "welcomeTitle": "Selamat datang di Konverter Video",
+  "welcomeIntro": "Ketuk “{selectButton}”, pilih kualitas, lalu ketuk “{convertButton}”. Semuanya berlangsung langsung di ponsel Anda, video Anda tidak diunggah ke mana pun.",
+  "welcomeDiscover": "Temukan kemampuan lainnya",
+  "welcomeBatchTitle": "Banyak video sekaligus",
+  "welcomeBatchDescription": "Tandai beberapa video di pemilih. Video akan dikonversi satu per satu dengan pengaturan yang sama.",
+  "welcomeShareTitle": "Langsung dari galeri",
+  "welcomeShareDescription": "Di galeri, ketuk “Bagikan” pada video, lalu pilih “Konverter Video”.",
+  "welcomeExpertTitle": "Mode Ahli",
+  "welcomeExpertDescription": "Tentukan sendiri codec, format, resolusi, dan bitrate, serta tambahkan subtitle.",
+  "welcomeOutro": "Selamat mengonversi!",
+  "welcomeStart": "Ayo mulai"
 }

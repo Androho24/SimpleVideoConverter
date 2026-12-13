@@ -107,6 +107,10 @@
   "trimArea": "Trimmeområde",
   "trimStartLabel": "Start: {time}",
   "trimEndLabel": "Slutt: {time}",
+  "trimStartHere": "Start her",
+  "trimEndHere": "Slutt her",
+  "trimNudgeEarlier": "0,1 s tidligere",
+  "trimNudgeLater": "0,1 s senere",
   "adLoading": "Laster inn annonse…",
   "convertedPrefix": "konvertert_",
   "removeAdsTitle": "Fjern annonser",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Originalene er flyttet til papirkurven — du kan gjenopprette dem derfra.",
   "batchStatusNoAudio": "Ingen lyd",
   "noAudioTrack": "Denne videoen har ikke noe lydspor.",
-  "batchNoAudioTracks": "Ingen av disse videoene har lydspor."
+  "batchNoAudioTracks": "Ingen av disse videoene har lydspor.",
+  "welcomeTitle": "Velkommen til Videokonverter",
+  "welcomeIntro": "Trykk på «{selectButton}», velg en kvalitet og deretter «{convertButton}». Alt skjer direkte på telefonen din, og videoene dine lastes aldri opp.",
+  "welcomeDiscover": "Oppdag flere muligheter",
+  "welcomeBatchTitle": "Flere videoer samtidig",
+  "welcomeBatchDescription": "Merk flere videoer i velgeren. De konverteres etter hverandre med de samme innstillingene.",
+  "welcomeShareTitle": "Rett fra galleriet",
+  "welcomeShareDescription": "Trykk på «Del» på en video i galleriet, og velg «Videokonverter».",
+  "welcomeExpertTitle": "Ekspertmodus",
+  "welcomeExpertDescription": "Velg selv kodek, format, oppløsning og bithastighet, og legg til undertekster.",
+  "welcomeOutro": "God fornøyelse med konverteringen!",
+  "welcomeStart": "Sett i gang"
 }

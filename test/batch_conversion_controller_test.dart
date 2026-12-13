@@ -176,7 +176,7 @@ void main() {
       await _settle(platform, c);
       expect(platform.commands.last, contains('libx265'));
       // Eigener saf-Verweis für den Ersatzlauf.
-      expect(platform.commands.last, startsWith('-i "saf:2"'));
+      expect(platform.commands.last, contains('-i "saf:2" '));
       platform.finish(FfmpegOutcome.success);
       await done;
 

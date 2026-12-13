@@ -360,6 +360,18 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'ここを冒頭に';
+
+  @override
+  String get trimEndHere => 'ここを終わりに';
+
+  @override
+  String get trimNudgeEarlier => '0.1秒前へ';
+
+  @override
+  String get trimNudgeLater => '0.1秒後へ';
+
+  @override
   String get adLoading => '広告を読み込んでいます…';
 
   @override
@@ -774,4 +786,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'どの動画にも音声トラックがありません。';
+
+  @override
+  String get welcomeTitle => '動画コンバーターへようこそ';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '「$selectButton」をタップし、画質を選んでから「$convertButton」をタップします。処理はすべてスマートフォン上で行われ、動画がアップロードされることはありません。';
+  }
+
+  @override
+  String get welcomeDiscover => 'ほかにもできること';
+
+  @override
+  String get welcomeBatchTitle => '複数の動画を一括変換';
+
+  @override
+  String get welcomeBatchDescription => '選択画面で複数の動画を選ぶと、同じ設定で順番に変換されます。';
+
+  @override
+  String get welcomeShareTitle => 'ギャラリーから直接';
+
+  @override
+  String get welcomeShareDescription => 'ギャラリーで動画の「共有」をタップし、「動画コンバーター」を選びます。';
+
+  @override
+  String get welcomeExpertTitle => 'エキスパートモード';
+
+  @override
+  String get welcomeExpertDescription =>
+      'コーデック、形式、解像度、ビットレートを自分で設定し、字幕を追加できます。';
+
+  @override
+  String get welcomeOutro => '変換をお楽しみください！';
+
+  @override
+  String get welcomeStart => 'はじめる';
 }

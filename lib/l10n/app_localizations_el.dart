@@ -369,6 +369,18 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Έναρξη εδώ';
+
+  @override
+  String get trimEndHere => 'Λήξη εδώ';
+
+  @override
+  String get trimNudgeEarlier => '0,1 δευτ. νωρίτερα';
+
+  @override
+  String get trimNudgeLater => '0,1 δευτ. αργότερα';
+
+  @override
   String get adLoading => 'Φόρτωση διαφήμισης…';
 
   @override
@@ -803,4 +815,42 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Κανένα από αυτά τα βίντεο δεν έχει κομμάτι ήχου.';
+
+  @override
+  String get welcomeTitle => 'Καλώς ήρθατε στον Μετατροπέα βίντεο';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Πατήστε «$selectButton», επιλέξτε ποιότητα και μετά «$convertButton». Όλα γίνονται απευθείας στο κινητό σας και τα βίντεό σας δεν ανεβαίνουν πουθενά.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Ανακαλύψτε περισσότερες δυνατότητες';
+
+  @override
+  String get welcomeBatchTitle => 'Πολλά βίντεο ταυτόχρονα';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Επιλέξτε πολλά βίντεο μαζί στο παράθυρο επιλογής. Μετατρέπονται το ένα μετά το άλλο με τις ίδιες ρυθμίσεις.';
+
+  @override
+  String get welcomeShareTitle => 'Απευθείας από τη συλλογή';
+
+  @override
+  String get welcomeShareDescription =>
+      'Στη συλλογή, πατήστε «Κοινοποίηση» σε ένα βίντεο και επιλέξτε «Μετατροπή βίντεο».';
+
+  @override
+  String get welcomeExpertTitle => 'Λειτουργία για προχωρημένους';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Ορίστε μόνοι σας κωδικοποιητή, μορφή, ανάλυση και ρυθμό μετάδοσης bit και προσθέστε υπότιτλους.';
+
+  @override
+  String get welcomeOutro => 'Καλές μετατροπές!';
+
+  @override
+  String get welcomeStart => 'Ξεκινάμε';
 }

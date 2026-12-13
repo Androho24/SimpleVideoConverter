@@ -33,7 +33,39 @@ class _VideoPreviewState extends State<VideoPreview> {
     super.dispose();
   }
 
-  void _onControllerUpdate() => setState(() {});
+  void _onControllerUpdate() {
+    _keepInsideTrimRange();
+    setState(() {});
+  }
+
+  /// Läuft gerade ein Rücksprung? Bis der Seek durch ist, melden die
+  /// 100-ms-Positionsabfragen noch die alte Position hinter dem Ende —
+  /// ohne Sperre folgte darauf ein Seek pro Meldung.
+  bool _wrapping = false;
+
+  /// Abtastung um den Start herum: ExoPlayer meldet direkt nach einem Seek
+  /// auf den Start teils ein paar Millisekunden davor.
+  static const int _startToleranceMs = 250;
+
+  /// Spielt nur den gewählten Bereich in Schleife: Am Ende (oder wenn die
+  /// Wiedergabe vor dem Start steht, etwa nach dem Looping des ganzen Videos
+  /// zurück auf 0) geht es zurück zum Start. So sieht man vor dem Konvertieren,
+  /// ob beide Schnittpunkte sitzen.
+  void _keepInsideTrimRange() {
+    final controller = widget.controller;
+    final value = controller.value;
+    if (_wrapping || !value.isInitialized || !value.isPlaying) return;
+    final totalMs = value.duration.inMilliseconds;
+    if (totalMs <= 0) return;
+    final startMs = (widget.trimStart * totalMs).round();
+    final endMs = (widget.trimEnd * totalMs).round();
+    final posMs = value.position.inMilliseconds;
+    if (posMs < endMs && posMs >= startMs - _startToleranceMs) return;
+    _wrapping = true;
+    controller.seekTo(Duration(milliseconds: startMs)).whenComplete(() {
+      _wrapping = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

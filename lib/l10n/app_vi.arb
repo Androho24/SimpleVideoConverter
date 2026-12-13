@@ -107,6 +107,10 @@
   "trimArea": "Phạm vi cắt",
   "trimStartLabel": "Bắt đầu: {time}",
   "trimEndLabel": "Kết thúc: {time}",
+  "trimStartHere": "Bắt đầu tại đây",
+  "trimEndHere": "Kết thúc tại đây",
+  "trimNudgeEarlier": "Sớm hơn 0,1 giây",
+  "trimNudgeLater": "Muộn hơn 0,1 giây",
   "adLoading": "Đang tải quảng cáo…",
   "convertedPrefix": "da_chuyen_doi_",
   "removeAdsTitle": "Xóa quảng cáo",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Đã chuyển các bản gốc vào thùng rác — bạn có thể khôi phục từ đó.",
   "batchStatusNoAudio": "Không có âm thanh",
   "noAudioTrack": "Video này không có bản âm thanh.",
-  "batchNoAudioTracks": "Không video nào trong số này có bản âm thanh."
+  "batchNoAudioTracks": "Không video nào trong số này có bản âm thanh.",
+  "welcomeTitle": "Chào mừng bạn đến với Chuyển đổi video",
+  "welcomeIntro": "Chạm vào “{selectButton}”, chọn chất lượng rồi chạm “{convertButton}”. Mọi thứ diễn ra ngay trên điện thoại của bạn, video của bạn không bị tải lên bất cứ đâu.",
+  "welcomeDiscover": "Khám phá thêm tính năng",
+  "welcomeBatchTitle": "Nhiều video cùng lúc",
+  "welcomeBatchDescription": "Đánh dấu nhiều video trong trình chọn. Các video sẽ lần lượt được chuyển đổi với cùng một cài đặt.",
+  "welcomeShareTitle": "Trực tiếp từ thư viện",
+  "welcomeShareDescription": "Trong thư viện, chạm “Chia sẻ” ở một video rồi chọn “Chuyển đổi video”.",
+  "welcomeExpertTitle": "Chế độ chuyên gia",
+  "welcomeExpertDescription": "Tự chọn bộ mã hóa, định dạng, độ phân giải và tốc độ bit, đồng thời thêm phụ đề.",
+  "welcomeOutro": "Chúc bạn chuyển đổi vui vẻ!",
+  "welcomeStart": "Bắt đầu"
 }

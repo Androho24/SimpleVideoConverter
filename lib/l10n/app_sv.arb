@@ -107,6 +107,10 @@
   "trimArea": "Trimningsintervall",
   "trimStartLabel": "Start: {time}",
   "trimEndLabel": "Slut: {time}",
+  "trimStartHere": "Start här",
+  "trimEndHere": "Slut här",
+  "trimNudgeEarlier": "0,1 s tidigare",
+  "trimNudgeLater": "0,1 s senare",
   "adLoading": "Läser in annons…",
   "convertedPrefix": "konverterad_",
   "removeAdsTitle": "Ta bort annonser",
@@ -235,5 +239,16 @@
   "batchOriginalsTrashed": "Originalen har flyttats till papperskorgen — du kan återställa dem därifrån.",
   "batchStatusNoAudio": "Inget ljud",
   "noAudioTrack": "Den här videon har inget ljudspår.",
-  "batchNoAudioTracks": "Ingen av de här videorna har något ljudspår."
+  "batchNoAudioTracks": "Ingen av de här videorna har något ljudspår.",
+  "welcomeTitle": "Välkommen till Videokonverter",
+  "welcomeIntro": "Tryck på ”{selectButton}”, välj en kvalitet och sedan ”{convertButton}”. Allt sker direkt i din telefon och dina videor laddas aldrig upp någonstans.",
+  "welcomeDiscover": "Upptäck fler möjligheter",
+  "welcomeBatchTitle": "Flera videor samtidigt",
+  "welcomeBatchDescription": "Markera flera videor i väljaren. De konverteras efter varandra med samma inställningar.",
+  "welcomeShareTitle": "Direkt från galleriet",
+  "welcomeShareDescription": "Tryck på ”Dela” på en video i galleriet och välj ”Videokonverter”.",
+  "welcomeExpertTitle": "Expertläge",
+  "welcomeExpertDescription": "Välj själv kodek, format, upplösning och bithastighet, och lägg till undertexter.",
+  "welcomeOutro": "Trevlig konvertering!",
+  "welcomeStart": "Sätt igång"
 }

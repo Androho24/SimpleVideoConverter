@@ -369,6 +369,18 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Alku tähän';
+
+  @override
+  String get trimEndHere => 'Loppu tähän';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s aiemmin';
+
+  @override
+  String get trimNudgeLater => '0,1 s myöhemmin';
+
+  @override
   String get adLoading => 'Ladataan mainosta…';
 
   @override
@@ -799,4 +811,42 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Missään näistä videoista ei ole ääniraitaa.';
+
+  @override
+  String get welcomeTitle => 'Tervetuloa Videomuuntimeen';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Napauta ”$selectButton”, valitse laatu ja sitten ”$convertButton”. Kaikki tapahtuu suoraan puhelimessasi, eikä videoitasi ladata minnekään.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Tutustu muihin mahdollisuuksiin';
+
+  @override
+  String get welcomeBatchTitle => 'Useita videoita kerralla';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Merkitse valinnassa useita videoita. Ne muunnetaan peräkkäin samoilla asetuksilla.';
+
+  @override
+  String get welcomeShareTitle => 'Suoraan galleriasta';
+
+  @override
+  String get welcomeShareDescription =>
+      'Napauta galleriassa videon kohdalla ”Jaa” ja valitse ”Videomuunnin”.';
+
+  @override
+  String get welcomeExpertTitle => 'Asiantuntijatila';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Valitse itse koodekki, muoto, resoluutio ja bittinopeus sekä lisää tekstitykset.';
+
+  @override
+  String get welcomeOutro => 'Mukavia muunnoshetkiä!';
+
+  @override
+  String get welcomeStart => 'Aloitetaan';
 }

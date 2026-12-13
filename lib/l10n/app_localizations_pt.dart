@@ -370,6 +370,18 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Início aqui';
+
+  @override
+  String get trimEndHere => 'Fim aqui';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s antes';
+
+  @override
+  String get trimNudgeLater => '0,1 s depois';
+
+  @override
   String get adLoading => 'A carregar anúncios…';
 
   @override
@@ -801,6 +813,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get batchNoAudioTracks => 'Nenhum destes vídeos tem faixa de áudio.';
+
+  @override
+  String get welcomeTitle => 'Boas-vindas ao Conversor de Vídeo';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Toque em «$selectButton», escolha uma qualidade e depois em «$convertButton». Tudo acontece diretamente no seu telemóvel e os seus vídeos não são carregados para lado nenhum.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Descubra mais possibilidades';
+
+  @override
+  String get welcomeBatchTitle => 'Vários vídeos de uma vez';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Selecione vários vídeos no seletor. São convertidos um a seguir ao outro com as mesmas definições.';
+
+  @override
+  String get welcomeShareTitle => 'Diretamente da galeria';
+
+  @override
+  String get welcomeShareDescription =>
+      'Na galeria, toque em «Partilhar» num vídeo e escolha «Conversor de Vídeo».';
+
+  @override
+  String get welcomeExpertTitle => 'Modo Especialista';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Escolha o codec, o formato, a resolução e a taxa de bits e adicione legendas.';
+
+  @override
+  String get welcomeOutro => 'Boas conversões!';
+
+  @override
+  String get welcomeStart => 'Começar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1167,6 +1217,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String trimEndLabel(String time) {
     return 'Fim: $time';
   }
+
+  @override
+  String get trimStartHere => 'Início aqui';
+
+  @override
+  String get trimEndHere => 'Fim aqui';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s antes';
+
+  @override
+  String get trimNudgeLater => '0,1 s depois';
 
   @override
   String get adLoading => 'Carregando anúncios…';
@@ -1598,4 +1660,42 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get batchNoAudioTracks => 'Nenhum destes vídeos tem faixa de áudio.';
+
+  @override
+  String get welcomeTitle => 'Boas-vindas ao Conversor de Vídeo';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Toque em “$selectButton”, escolha uma qualidade e depois em “$convertButton”. Tudo acontece direto no seu celular, e seus vídeos não são enviados para lugar nenhum.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Descubra mais recursos';
+
+  @override
+  String get welcomeBatchTitle => 'Vários vídeos de uma vez';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Selecione vários vídeos no seletor. Eles são convertidos um após o outro com as mesmas configurações.';
+
+  @override
+  String get welcomeShareTitle => 'Direto da galeria';
+
+  @override
+  String get welcomeShareDescription =>
+      'Na galeria, toque em “Compartilhar” em um vídeo e escolha “Conversor de Vídeo”.';
+
+  @override
+  String get welcomeExpertTitle => 'Modo Avançado';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Defina codec, formato, resolução e taxa de bits do seu jeito e adicione legendas.';
+
+  @override
+  String get welcomeOutro => 'Boas conversões!';
+
+  @override
+  String get welcomeStart => 'Começar';
 }

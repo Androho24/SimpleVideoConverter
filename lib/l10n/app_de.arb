@@ -233,6 +233,14 @@
 
   "trimEndLabel": "Ende: {time}",
 
+  "trimStartHere": "Anfang hier",
+
+  "trimEndHere": "Ende hier",
+
+  "trimNudgeEarlier": "0,1 s früher",
+
+  "trimNudgeLater": "0,1 s später",
+
   "adLoading": "Werbung wird geladen…",
 
   "convertedPrefix": "konvertiert_",
@@ -409,5 +417,16 @@
   "batchOriginalsTrashed": "Originale in den Papierkorb verschoben — dort lassen sie sich wiederherstellen.",
   "batchStatusNoAudio": "Kein Ton",
   "noAudioTrack": "Dieses Video hat keine Tonspur.",
-  "batchNoAudioTracks": "Keines dieser Videos hat eine Tonspur."
+  "batchNoAudioTracks": "Keines dieser Videos hat eine Tonspur.",
+  "welcomeTitle": "Willkommen beim Video Konverter",
+  "welcomeIntro": "Tippe auf „{selectButton}“, wähle eine Qualität und dann „{convertButton}“. Alles läuft direkt auf deinem Handy, deine Videos werden nirgendwo hochgeladen.",
+  "welcomeDiscover": "Entdecke weitere Möglichkeiten",
+  "welcomeBatchTitle": "Mehrere Videos auf einmal",
+  "welcomeBatchDescription": "Markiere in der Auswahl mehrere Videos. Sie werden nacheinander mit denselben Einstellungen konvertiert.",
+  "welcomeShareTitle": "Direkt aus der Galerie",
+  "welcomeShareDescription": "Tippe in der Galerie bei einem Video auf „Teilen“ und wähle „Video Konverter“.",
+  "welcomeExpertTitle": "Expert-Modus",
+  "welcomeExpertDescription": "Bestimme Codec, Format, Auflösung und Bitrate selbst und füge Untertitel hinzu.",
+  "welcomeOutro": "Viel Spaß beim Konvertieren!",
+  "welcomeStart": "Los geht's"
 }

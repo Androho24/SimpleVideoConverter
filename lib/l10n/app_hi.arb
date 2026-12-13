@@ -108,6 +108,10 @@
   "trimArea": "ट्रिम क्षेत्र",
   "trimStartLabel": "शुरुआत: {time}",
   "trimEndLabel": "अंत: {time}",
+  "trimStartHere": "शुरुआत यहाँ",
+  "trimEndHere": "अंत यहाँ",
+  "trimNudgeEarlier": "0.1 से. पहले",
+  "trimNudgeLater": "0.1 से. बाद",
   "adLoading": "विज्ञापन लोड हो रहे हैं…",
   "convertedPrefix": "परिवर्तित_",
   "removeAdsTitle": "विज्ञापन हटाएँ",
@@ -255,5 +259,16 @@
   "batchOriginalsTrashed": "मूल वीडियो ट्रैश में भेजे गए — आप उन्हें वहाँ से वापस ला सकते हैं।",
   "batchStatusNoAudio": "ऑडियो नहीं",
   "noAudioTrack": "इस वीडियो में कोई ऑडियो ट्रैक नहीं है।",
-  "batchNoAudioTracks": "इनमें से किसी भी वीडियो में ऑडियो ट्रैक नहीं है।"
+  "batchNoAudioTracks": "इनमें से किसी भी वीडियो में ऑडियो ट्रैक नहीं है।",
+  "welcomeTitle": "वीडियो कनवर्टर में आपका स्वागत है",
+  "welcomeIntro": "“{selectButton}” पर टैप करें, गुणवत्ता चुनें और फिर “{convertButton}” पर टैप करें। सब कुछ सीधे आपके फ़ोन पर होता है, आपके वीडियो कहीं अपलोड नहीं किए जाते।",
+  "welcomeDiscover": "और सुविधाएँ जानें",
+  "welcomeBatchTitle": "एक साथ कई वीडियो",
+  "welcomeBatchDescription": "चयन स्क्रीन में कई वीडियो चुनें। वे एक ही सेटिंग के साथ एक-एक करके कन्वर्ट होंगे।",
+  "welcomeShareTitle": "सीधे गैलरी से",
+  "welcomeShareDescription": "गैलरी में किसी वीडियो पर “शेयर करें” पर टैप करें और “वीडियो कनवर्टर” चुनें।",
+  "welcomeExpertTitle": "विशेषज्ञ मोड",
+  "welcomeExpertDescription": "कोडेक, फ़ॉर्मेट, रिज़ॉल्यूशन और बिटरेट खुद चुनें और सबटाइटल जोड़ें।",
+  "welcomeOutro": "कन्वर्ट करने का आनंद लें!",
+  "welcomeStart": "शुरू करें"
 }

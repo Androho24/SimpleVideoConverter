@@ -369,6 +369,18 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'Begin hier';
+
+  @override
+  String get trimEndHere => 'Einde hier';
+
+  @override
+  String get trimNudgeEarlier => '0,1 s eerder';
+
+  @override
+  String get trimNudgeLater => '0,1 s later';
+
+  @override
   String get adLoading => 'Advertenties worden geladen…';
 
   @override
@@ -800,4 +812,42 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'Geen van deze video\'s heeft een audiospoor.';
+
+  @override
+  String get welcomeTitle => 'Welkom bij Video Converter';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return 'Tik op “$selectButton”, kies een kwaliteit en daarna “$convertButton”. Alles gebeurt direct op je telefoon, je video\'s worden nergens geüpload.';
+  }
+
+  @override
+  String get welcomeDiscover => 'Ontdek meer mogelijkheden';
+
+  @override
+  String get welcomeBatchTitle => 'Meerdere video\'s tegelijk';
+
+  @override
+  String get welcomeBatchDescription =>
+      'Selecteer meerdere video\'s in de kiezer. Ze worden na elkaar geconverteerd met dezelfde instellingen.';
+
+  @override
+  String get welcomeShareTitle => 'Direct vanuit de galerij';
+
+  @override
+  String get welcomeShareDescription =>
+      'Tik in de galerij bij een video op “Delen” en kies “Video Converter”.';
+
+  @override
+  String get welcomeExpertTitle => 'Expertmodus';
+
+  @override
+  String get welcomeExpertDescription =>
+      'Kies zelf codec, formaat, resolutie en bitsnelheid, en voeg ondertitels toe.';
+
+  @override
+  String get welcomeOutro => 'Veel plezier met converteren!';
+
+  @override
+  String get welcomeStart => 'Aan de slag';
 }

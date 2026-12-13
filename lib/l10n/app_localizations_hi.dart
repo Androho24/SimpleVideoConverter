@@ -368,6 +368,18 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get trimStartHere => 'शुरुआत यहाँ';
+
+  @override
+  String get trimEndHere => 'अंत यहाँ';
+
+  @override
+  String get trimNudgeEarlier => '0.1 से. पहले';
+
+  @override
+  String get trimNudgeLater => '0.1 से. बाद';
+
+  @override
   String get adLoading => 'विज्ञापन लोड हो रहे हैं…';
 
   @override
@@ -797,4 +809,42 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get batchNoAudioTracks =>
       'इनमें से किसी भी वीडियो में ऑडियो ट्रैक नहीं है।';
+
+  @override
+  String get welcomeTitle => 'वीडियो कनवर्टर में आपका स्वागत है';
+
+  @override
+  String welcomeIntro(String selectButton, String convertButton) {
+    return '“$selectButton” पर टैप करें, गुणवत्ता चुनें और फिर “$convertButton” पर टैप करें। सब कुछ सीधे आपके फ़ोन पर होता है, आपके वीडियो कहीं अपलोड नहीं किए जाते।';
+  }
+
+  @override
+  String get welcomeDiscover => 'और सुविधाएँ जानें';
+
+  @override
+  String get welcomeBatchTitle => 'एक साथ कई वीडियो';
+
+  @override
+  String get welcomeBatchDescription =>
+      'चयन स्क्रीन में कई वीडियो चुनें। वे एक ही सेटिंग के साथ एक-एक करके कन्वर्ट होंगे।';
+
+  @override
+  String get welcomeShareTitle => 'सीधे गैलरी से';
+
+  @override
+  String get welcomeShareDescription =>
+      'गैलरी में किसी वीडियो पर “शेयर करें” पर टैप करें और “वीडियो कनवर्टर” चुनें।';
+
+  @override
+  String get welcomeExpertTitle => 'विशेषज्ञ मोड';
+
+  @override
+  String get welcomeExpertDescription =>
+      'कोडेक, फ़ॉर्मेट, रिज़ॉल्यूशन और बिटरेट खुद चुनें और सबटाइटल जोड़ें।';
+
+  @override
+  String get welcomeOutro => 'कन्वर्ट करने का आनंद लें!';
+
+  @override
+  String get welcomeStart => 'शुरू करें';
 }

@@ -165,11 +165,17 @@ class ConversionJobBuilder {
     BurnInSubtitle? subtitle,
     String? trackSubtitlePath,
   }) {
-    // Länge der Ausgabe, nicht der Quelle: Mit -ss/-to hinter -i beginnt die
-    // Zeit in FFmpegs Statistik bei 0 und endet bei endSec - startSec. Mit
+    // Länge der Ausgabe, nicht der Quelle: Mit -ss/-to (vor oder hinter -i)
+    // beginnt die Zeit in FFmpegs Statistik bei 0 und endet bei
+    // endSec - startSec. Mit
     // der vollen Länge blieben Fortschritt, Restzeit und Hochrechnung der
     // Endgröße beim Trimmen um den Faktor Gesamt/Ausschnitt daneben.
     final totalDurationMs = (endSec - startSec) * 1000.0;
+    final trimmedInput = FfmpegCodecOptions.trimmedInput(
+      input,
+      startSec: startSec,
+      endSec: endSec,
+    );
 
     final String command;
     final String outputPath;
@@ -185,11 +191,12 @@ class ConversionJobBuilder {
             ? '-ac ${expert.audioChannels}'
             : '';
         command =
-            '-i $input -ss $startSec -to $endSec '
+            '$trimmedInput '
             '-vn -c:a $encoderName -b:a ${expert.audioBitrate}k $channelOptAudio -y "$outputPath"';
       } else {
         // ── Expert: Video konvertieren ────────────────────────────────────
         final subtitleAsTrack = subtitle != null && trackSubtitlePath != null;
+        final burnsInSubtitle = subtitle != null && !subtitleAsTrack;
         outputPath = '$outputDir/$baseName.${expert.container}';
         final scaleGraph = VideoScaleService.expertGraph(
           width: expert.width,
@@ -269,7 +276,14 @@ class ConversionJobBuilder {
                   container: expert.container,
                   format: subtitle.format,
                 )
-              : '-i $input -ss $startSec -to $endSec';
+              : FfmpegCodecOptions.trimmedInput(
+                  input,
+                  startSec: startSec,
+                  endSec: endSec,
+                  // Eingebrannte Untertitel laufen sonst um den Start
+                  // verschoben, siehe trimmedInput.
+                  seekBeforeInput: !burnsInSubtitle,
+                );
           return '$inputOpt $vfFilter '
               '-c:v $videoCodec $codecTagOpt $encoderOpt $pixelFormatOpt '
               '$qualityOpt $fpsOpt $audioOpt -y "$outputPath"';
@@ -284,7 +298,7 @@ class ConversionJobBuilder {
       // ── Normal: nur Audio extrahieren (MP3 192k) ────────────────────────
       outputPath = '$outputDir/converted_$timestampMs.mp3';
       command =
-          '-i $input -ss $startSec -to $endSec '
+          '$trimmedInput '
           '-vn -c:a libmp3lame -b:a 192k -y "$outputPath"';
     } else {
       // ── Normal: Video konvertieren ────────────────────────────────────
@@ -331,7 +345,7 @@ class ConversionJobBuilder {
       // Wert würde bei 30-fps-Material jeden Frame verdoppeln — mehr Rechenzeit
       // und größere Dateien ohne sichtbaren Gewinn.
       command =
-          '-i $input -ss $startSec -to $endSec $vfFilter '
+          '$trimmedInput $vfFilter '
           '-c:v $videoEncoder $codecTagOpt $encoderOpt $pixelFormatOpt '
           '$qualityOpt $audioOpt -y "$outputPath"';
     }
