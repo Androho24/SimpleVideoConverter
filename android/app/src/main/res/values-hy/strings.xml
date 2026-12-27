@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Վիդեո փոխարկիչ</string>
+    <string name="notification_converting">Փոխարկվում է…</string>
+    <string name="notification_done_title">Փոխարկումն ավարտվեց</string>
+    <string name="notification_done_tap">Սեղմեք՝ պահպանելու կամ հեռացնելու համար</string>
+    <string name="notification_channel_progress">Փոխարկման ընթացք</string>
+    <string name="notification_channel_done">Փոխարկումն ավարտված է</string>
+</resources>

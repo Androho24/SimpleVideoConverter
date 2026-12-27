@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -12,37 +14,37 @@ class AppLocalizationsCs extends AppLocalizations {
   String get qualityLabel => 'Kvalita';
 
   @override
-  String get quality2160pHigh => '2160p Vysoká';
+  String get quality2160pHigh => '2160p vysoká';
 
   @override
-  String get quality2160pMedium => '2160p Střední';
+  String get quality2160pMedium => '2160p střední';
 
   @override
-  String get quality2160pLow => '2160p Nízká';
+  String get quality2160pLow => '2160p nízká';
 
   @override
   String get quality2160pVeryLow => '2160p velmi nízká';
 
   @override
-  String get quality1440pHigh => '1440p Vysoká';
+  String get quality1440pHigh => '1440p vysoká';
 
   @override
-  String get quality1440pMedium => '1440p Střední';
+  String get quality1440pMedium => '1440p střední';
 
   @override
-  String get quality1440pLow => '1440p Nízká';
+  String get quality1440pLow => '1440p nízká';
 
   @override
   String get quality1440pVeryLow => '1440p velmi nízká';
 
   @override
-  String get quality1080pHigh => '1080p Vysoká';
+  String get quality1080pHigh => '1080p vysoká';
 
   @override
-  String get quality1080pMedium => '1080p Střední';
+  String get quality1080pMedium => '1080p střední';
 
   @override
-  String get quality1080pLow => '1080p Nízká';
+  String get quality1080pLow => '1080p nízká';
 
   @override
   String get quality1080pVeryLow => '1080p velmi nízká';
@@ -60,28 +62,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quality720pVeryLow => '720p velmi nízká';
 
   @override
-  String get quality480pHigh => '480p Vysoká';
+  String get quality480pHigh => '480p vysoká';
 
   @override
-  String get quality480pMedium => '480p Střední';
+  String get quality480pMedium => '480p střední';
 
   @override
-  String get quality480pLow => '480p Nízká';
+  String get quality480pLow => '480p nízká';
 
   @override
-  String get quality480pVeryLow => '480p Velmi nízká';
+  String get quality480pVeryLow => '480p velmi nízká';
 
   @override
-  String get quality360pHigh => ' 360p Vysoká';
+  String get quality360pHigh => '360p vysoká';
 
   @override
-  String get quality360pMedium => '360p Střední';
+  String get quality360pMedium => '360p střední';
 
   @override
-  String get quality360pLow => '360p Nízká';
+  String get quality360pLow => '360p nízká';
 
   @override
-  String get quality360pVeryLow => '360p Velmi nízká';
+  String get quality360pVeryLow => '360p velmi nízká';
 
   @override
   String get mute => 'Ztlumit';
@@ -102,7 +104,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get modeExpert => 'Expert';
 
   @override
-  String get invalidVideoFile => 'Vyberte prosím platný video soubor.';
+  String get invalidVideoFile => 'Vyberte prosím platný videosoubor.';
 
   @override
   String get fileLoadError =>
@@ -120,7 +122,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Náhled není k dispozici\n(Rozlišení je pro toto zařízení příliš vysoké)';
 
   @override
-  String get noVideoLoaded => 'Nejprve nahrajte video.';
+  String get noVideoLoaded => 'Nejprve načtěte video.';
 
   @override
   String get cancelConversionTitle => 'Zrušit převod?';
@@ -135,7 +137,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cancel => 'Zrušit';
 
   @override
-  String get discardVideoTitle => 'Zrušit video?';
+  String get discardVideoTitle => 'Zahodit video?';
 
   @override
   String get discardVideoContent =>
@@ -145,7 +147,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get keep => 'Ponechat';
 
   @override
-  String get discard => 'Zrušit';
+  String get discard => 'Zahodit';
 
   @override
   String get save => 'Uložit';
@@ -172,10 +174,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get autoSaveSubtitle => 'Videa se po převodu ukládají automaticky.';
 
   @override
-  String get videoCodecTitle => 'Video kodek';
+  String get videoCodecTitle => 'Kodek videa';
 
   @override
-  String get videoCodecSubtitle => 'Video kodek pro převody v normálním režimu';
+  String get videoCodecSubtitle => 'Kodek videa pro převody v režimu Normální';
 
   @override
   String get videoCodecInfoTitle => 'H.264, H.265/HEVC nebo AV1?';
@@ -226,7 +228,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get adConsentTitle => 'Nastavení soukromí';
 
   @override
-  String get imprintTitle => 'Impressum';
+  String get imprintTitle => 'Údaje o provozovateli';
 
   @override
   String get linkOpenError => 'Odkaz se nepodařilo otevřít.';
@@ -290,7 +292,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Orig → Zachovat FPS zdrojového videa\n24 → Kinový standard\n25 → Standard PAL/TV (Evropa)\n30 → NTSC/TV, sociální média\n60 → Plynulé, hry, sport';
 
   @override
-  String get audioBitrateLabel => 'Audio bitrate';
+  String get audioBitrateLabel => 'Datový tok zvuku';
 
   @override
   String get silent => 'Ztlumeno';
@@ -300,11 +302,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Ztlumeno → žádný zvuk\n64 kbps → řeč, podcasty\n96 kbps → dobrá kvalita řeči\n128 kbps → standardní hudba\n192 kbps → vysoká kvalita zvuku\n320 kbps → maximální kvalita MP3';
 
   @override
-  String get audioCodecLabel => 'Audio kodek';
+  String get audioCodecLabel => 'Zvukový kodek';
 
   @override
   String get expertVideoCodecInfoContent =>
-      'H.264 → nejlepší kompatibilita a obvykle rychlejší převod\nH.265 → menší soubory při srovnatelné kvalitě, pomalejší převod\nVP9 → efektivní otevřený kodek pro WebM a MKV, pomalejší softwarové kódování\nAV1 → moderní kodek pro malé soubory, pouze softwarové kódování\nXvid → starší kodek MPEG-4 pro AVI a starší přehrávače\n\nDostupné výstupní formáty se řídí zvolenými video a audio kodeky.';
+      'H.264 → nejlepší kompatibilita a obvykle rychlejší kódování\nH.265 → menší soubory při srovnatelné kvalitě, pomalejší kódování\nVP9 → efektivní otevřený kodek pro WebM a MKV, pomalejší softwarové kódování\nAV1 → moderní kodek pro malé soubory, pouze softwarové kódování\nXvid → starší kodek MPEG-4 pro AVI a starší přehrávače\n\nDostupné výstupní formáty se řídí zvolenými kodeky videa a zvuku.';
 
   @override
   String get xvidLegacyLabel => 'Xvid (starší)';
@@ -325,7 +327,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get outputFormatInfoContent =>
-      'MP4 → univerzální, nejlepší kompatibilita\nMKV → flexibilní kontejner pro všechny nabízené kodeky\nMOV → pracovní postupy Apple/QuickTime\nAVI → starší formát s Xvid\nMPEG-TS → transportní proud pro TV a streamování\nWebM → moderní webový formát s VP9 a Opus nebo Vorbis\n\nNekompatibilní formáty jsou zobrazeny ztlumeně. Při výběru se automaticky nastaví výchozí video kodek a v případě potřeby kompatibilní audio kodek.';
+      'MP4 → univerzální, nejlepší kompatibilita\nMKV → flexibilní kontejner pro všechny nabízené kodeky\nMOV → pracovní postupy Apple/QuickTime\nAVI → starší formát s Xvid\nMPEG-TS → transportní proud pro TV a streamování\nWebM → moderní webový formát s VP9 a Opus nebo Vorbis\n\nNekompatibilní formáty jsou zobrazeny ztlumeně. Při výběru se automaticky nastaví výchozí kodek videa a v případě potřeby kompatibilní zvukový kodek.';
 
   @override
   String compatibleFormatsHint(
@@ -349,13 +351,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p (640×360) → velmi malý soubor,\n např. pro WhatsApp\n\n480p (854×480) → standardní rozlišení (SD)\n\n720p (1280×720) → HD, vhodné pro mobilní zařízení\n\n1080p (1920×1080) → Full HD, standard pro\n YouTube a televizi\n\nVysoká/Střední/Nízká popisuje kvalitu při stejném rozlišení — vyšší = větší soubor.';
+      '360p (640×360) → velmi malý soubor,\n např. pro WhatsApp\n\n480p (854×480) → standardní rozlišení (SD)\n\n720p (1280×720) → HD, vhodné pro mobilní zařízení\n\n1080p (1920×1080) → Full HD, standard pro\n YouTube a televizi\n\nOznačení „vysoká“, „střední“ a „nízká“ popisují kvalitu při stejném rozlišení — vyšší kvalita = větší soubor.';
 
   @override
   String get resolutionTooltip => 'Vysvětlení rozlišení';
 
   @override
-  String get trimArea => 'Oblast oříznutí';
+  String get trimArea => 'Rozsah střihu';
 
   @override
   String trimStartLabel(String time) {
@@ -422,7 +424,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get audioOnlyInfoContent =>
-      'Extrahuje z videa pouze zvukovou stopu – bez obrazu.\n\nNormální režim: MP3 s 192 kbps.\nRežim pro pokročilé: Kodek a datový tok podle nastavení zvuku.\n\nUžitečné například pro ukládání hudby nebo podcastů z videí.';
+      'Extrahuje z videa pouze zvukovou stopu – bez obrazu.\n\nRežim Normální: MP3 s 192 kbps.\nRežim Expert: Kodek a datový tok podle nastavení zvuku.\n\nUžitečné například pro ukládání hudby nebo podcastů z videí.';
 
   @override
   String get aspectLocked => 'Poměr stran uzamčen';
@@ -435,17 +437,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Toto video je delší než 5 minut. Na starších zařízeních může konverze vést k vysokému zatížení procesoru – to je normální.\n\nMůžeš telefon jednoduše odložit, aplikace bude pokračovat v běhu na pozadí.';
+      'Toto video je delší než 5 minut. Na starších zařízeních může převod vést k vysokému zatížení procesoru – to je normální.\n\nMůžete telefon jednoduše odložit, aplikace bude pokračovat v běhu na pozadí.';
 
   @override
-  String get cpuWarningCheckbox => 'Zobrazovat již ne';
+  String get cpuWarningCheckbox => 'Již nezobrazovat';
 
   @override
   String get storageWarningTitle => 'Nedostatek místa';
 
   @override
   String storageWarningContent(String available, String required) {
-    return 'Tvé zařízení má volných pouze $available MB. Pro konverzi je potřeba přibližně $required MB. Nejprve uvolni místo.';
+    return 'Vaše zařízení má volných pouze $available MB. Pro převod je potřeba přibližně $required MB. Nejprve uvolněte místo.';
   }
 
   @override
@@ -453,7 +455,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get feedbackSubtitle =>
-      'Odeslat chyby, návrhy na vylepšení nebo zpětnou vazbu';
+      'Nahlásit chybu, poslat návrh na vylepšení nebo zpětnou vazbu';
 
   @override
   String get feedbackCategoryLabel => 'Kategorie';
@@ -478,7 +480,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get notificationPermissionContent =>
-      'Povolte oznámení, aby převod mohl pokračovat i při používání jiných aplikací. Bez tohoto oprávnění musí aplikace zůstat spuštěná.';
+      'Povolte oznámení, aby převod mohl pokračovat i při používání jiných aplikací. Bez tohoto oprávnění musí aplikace zůstat otevřená.';
 
   @override
   String get notificationPermissionNotNow => 'Ne teď';
@@ -488,7 +490,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Zapněte oznámení v nastavení pro převod na pozadí.';
+      'Zapněte oznámení v Nastavení, aby mohl převod probíhat na pozadí.';
 
   @override
   String get notificationPermissionOpenSettings => 'Nastavení';
@@ -532,7 +534,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'Originální → zachovat rozložení zdrojových kanálů\nStereo → 2.0 (v případě potřeby downmix)\nMono → 1 kanál (nejmenší soubor)\n5.1 → 6kanálový prostorový zvuk (pouze pro prostorové zdroje)\n\nDownmix (např. 5.1 → Stereo) je podporován. Upmix není k dispozici.';
+      'Původní → zachovat rozložení zdrojových kanálů\nStereo → 2.0 (v případě potřeby downmix)\nMono → 1 kanál (nejmenší soubor)\n5.1 → 6kanálový prostorový zvuk (pouze pro zdroje s prostorovým zvukem)\n\nDownmix (např. 5.1 → Stereo) je podporován. Upmix není k dispozici.';
 
   @override
   String get audioChannelOriginal => 'Původní';
@@ -544,10 +546,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get audioChannelMono => 'Mono';
 
   @override
-  String get targetBitrateLabel => 'Cílová přenosová rychlost';
+  String get targetBitrateLabel => 'Cílový datový tok';
 
   @override
-  String get targetBitrateInfoTitle => 'Cílová přenosová rychlost';
+  String get targetBitrateInfoTitle => 'Cílový datový tok';
 
   @override
   String get targetBitrateInfoContent =>
@@ -565,14 +567,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get proHintBody =>
-      'Jednorázovým nákupem trvale odstraníš reklamy z aplikace.';
+      'Jednorázovým nákupem trvale odstraníte reklamy z aplikace.';
 
   @override
   String get proHintLater => 'Později';
 
   @override
   String get restoreError =>
-      'Přestavby nákupů se nepodařilo provést. Obchod Play není momentálně k dispozici – zkuste to prosím znovu.';
+      'Nákupy se nepodařilo obnovit. Obchod Play není momentálně k dispozici – zkuste to prosím znovu.';
 
   @override
   String get restoreNoPurchases => 'Nebyly nalezeny žádné předchozí nákupy.';
@@ -677,13 +679,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Trvalé: titulky se vykreslí do obrazu videa. Jsou viditelné v každém přehrávači a později je nelze vypnout. U videí, která zůstanou v HDR, mohou působit velmi jasně.\n\nVolitelné: titulky se přidají jako samostatná stopa, kterou lze v přehrávači zapnout nebo vypnout. Ne každý přehrávač je zobrazí a při sdílení videa se často ztratí. Není k dispozici pro AVI a MPEG-TS.\n\nPodporuje soubory SRT a ASS. Formátování a pozice ASS zůstanou plně zachovány u možnosti „Trvalé“ a v souborech MKV. Ostatní formáty zachovají jen část formátování a žádné pozice.';
+      'Trvalé: titulky se vykreslí do obrazu videa. Jsou viditelné v každém přehrávači a později je nelze vypnout. U videí, která zůstanou v HDR, mohou působit velmi jasně.\n\nPřepínatelné: titulky se přidají jako samostatná stopa, kterou lze v přehrávači zapnout nebo vypnout. Ne každý přehrávač je zobrazí a při sdílení videa se často ztratí. Není k dispozici pro AVI a MPEG-TS.\n\nPodporuje soubory SRT a ASS. Formátování a pozice ASS zůstanou plně zachovány u možnosti „Trvalé“ a v souborech MKV. Ostatní formáty zachovají jen část formátování a žádné pozice.';
 
   @override
   String get subtitleModeBurnIn => 'Trvalé';
 
   @override
-  String get subtitleModeTrack => 'Volitelné';
+  String get subtitleModeTrack => 'Přepínatelné';
 
   @override
   String get subtitleTrackEmpty =>
@@ -742,7 +744,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Oříznutí a titulky jsou dostupné jen pro jedno video.';
+      'Střih a titulky jsou dostupné jen pro jedno video.';
 
   @override
   String batchUnreadable(int count) {
@@ -837,7 +839,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'V galerii klepněte u videa na „Sdílet“ a zvolte „Převodník videa“.';
 
   @override
-  String get welcomeExpertTitle => 'Režim pro pokročilé';
+  String get welcomeExpertTitle => 'Režim Expert';
 
   @override
   String get welcomeExpertDescription =>
@@ -869,7 +871,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Soubor s titulky a oblast oříznutí se neukládají.';
+      'Soubor s titulky a rozsah střihu se neukládají.';
 
   @override
   String get presetNameTaken => 'Tento název se už používá.';
@@ -900,7 +902,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Titulky se natrvalo vykreslí do obrazu. Jsou vidět v každém přehrávači a později je nelze vypnout.\n\nPodporuje soubory SRT a ASS. Velikost textu, pozici a volitelné titulky najdete v režimu pro pokročilé.';
+      'Titulky se natrvalo vykreslí do obrazu. Jsou vidět v každém přehrávači a později je nelze vypnout.\n\nPodporuje soubory SRT a ASS. Velikost textu, pozici a přepínatelné titulky najdete v režimu Expert.';
 
   @override
   String get streamCopyLabel => 'Originál (kopírovat)';

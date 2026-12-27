@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -48,43 +50,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quality1080pVeryLow => '1080p बहुत कम';
 
   @override
-  String get quality720pHigh => '720p हाई';
+  String get quality720pHigh => '720p उच्च';
 
   @override
-  String get quality720pMedium => '720p मीडियम';
+  String get quality720pMedium => '720p मध्यम';
 
   @override
-  String get quality720pLow => '720p लो';
+  String get quality720pLow => '720p निम्न';
 
   @override
   String get quality720pVeryLow => '720p बहुत कम';
 
   @override
-  String get quality480pHigh => '480p हाई';
+  String get quality480pHigh => '480p उच्च';
 
   @override
-  String get quality480pMedium => '480p मीडियम';
+  String get quality480pMedium => '480p मध्यम';
 
   @override
-  String get quality480pLow => '480p लो';
+  String get quality480pLow => '480p निम्न';
 
   @override
   String get quality480pVeryLow => '480p बहुत कम';
 
   @override
-  String get quality360pHigh => ' 360p हाई';
+  String get quality360pHigh => '360p उच्च';
 
   @override
-  String get quality360pMedium => '360p मीडियम';
+  String get quality360pMedium => '360p मध्यम';
 
   @override
-  String get quality360pLow => '360p लो';
+  String get quality360pLow => '360p निम्न';
 
   @override
   String get quality360pVeryLow => '360p बहुत कम';
 
   @override
-  String get mute => 'Mute';
+  String get mute => 'म्यूट';
 
   @override
   String get ok => 'OK';
@@ -123,7 +125,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noVideoLoaded => 'कृपया पहले एक वीडियो लोड करें।';
 
   @override
-  String get cancelConversionTitle => 'परिवर्तन रद्द करें?';
+  String get cancelConversionTitle => 'कन्वर्ज़न रद्द करें?';
 
   @override
   String get cancelConversionContent => 'अब तक हुई सारी प्रगति चली जाएगी।';
@@ -145,7 +147,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get keep => 'रखें';
 
   @override
-  String get discard => 'ड्रॉप';
+  String get discard => 'हटाएँ';
 
   @override
   String get save => 'सहेजें';
@@ -154,7 +156,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get saveVideoDialogTitle => 'वीडियो सहेजें';
 
   @override
-  String get savedSuccess => 'सफलतापूर्वक सहेजा!';
+  String get savedSuccess => 'सहेज लिया गया!';
 
   @override
   String get open => 'खोलें';
@@ -170,7 +172,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get autoSaveSubtitle =>
-      'परिवर्तन के बाद वीडियो स्वचालित रूप से सहेजे जाते हैं।';
+      'कन्वर्ज़न के बाद वीडियो स्वचालित रूप से सहेजे जाते हैं।';
 
   @override
   String get videoCodecTitle => 'वीडियो कोडेक';
@@ -192,19 +194,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get saveErrorOutOfMemory =>
-      'इस फ़ाइल को सहेजने के लिए पर्याप्त मेमोरी नहीं है। एक छोटा क्लिप या कम गुणवत्ता आज़माएँ।';
+      'इस फ़ाइल को सहेजने के लिए पर्याप्त मेमोरी नहीं है। छोटी क्लिप या कम गुणवत्ता आज़माएँ।';
 
   @override
   String get conversionDone => 'हो गया!';
 
   @override
   String conversionProgress(String percent) {
-    return 'रूपांतरण: $percent%';
+    return 'कन्वर्ज़न: $percent%';
   }
 
   @override
   String conversionFailed(String error) {
-    return 'रूपांतरण विफल हो गया: $error';
+    return 'कन्वर्ज़न विफल हो गया: $error';
   }
 
   @override
@@ -253,15 +255,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get crfLabel => 'वीडियो गुणवत्ता (CRF)';
 
   @override
-  String get crfInfoTitle => 'सीआरएफ — वीडियो गुणवत्ता';
+  String get crfInfoTitle => 'CRF — वीडियो गुणवत्ता';
 
   @override
   String get crfInfoContent =>
-      '18 → लगभग बिना हानि के\n23 → मानक (अच्छा संतुलन)\n28 → गुणवत्ता में स्पष्ट कमी\n51 → सबसे कम गुणवत्ता\n\nअनुशंसा: 18–28\n\nH.265: 28 पर फ़ाइलें काफ़ी छोटी होती हैं, लेकिन गुणवत्ता 23 वाले H.264 से थोड़ी कम होती है।';
+      '18 → दिखने में गुणवत्ता लगभग बरकरार\n23 → मानक (अच्छा संतुलन)\n28 → गुणवत्ता में स्पष्ट कमी\n51 → सबसे कम गुणवत्ता\n\nअनुशंसा: 18–28\n\nH.265: 28 पर फ़ाइलें काफ़ी छोटी होती हैं, लेकिन गुणवत्ता 23 वाले H.264 से थोड़ी कम होती है।';
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → लगभग बिना हानि के\n30 → मानक (अच्छा संतुलन)\n38 → गुणवत्ता में स्पष्ट कमी\n63 → सबसे कम गुणवत्ता\n\nअनुशंसा: 25–38\n\nVP9 और AV1 0–63 पैमाने का उपयोग करते हैं: वही संख्या H.264/H.265 की तुलना में अलग गुणवत्ता दर्शाती है।';
+      '25 → दिखने में गुणवत्ता लगभग बरकरार\n30 → मानक (अच्छा संतुलन)\n38 → गुणवत्ता में स्पष्ट कमी\n63 → सबसे कम गुणवत्ता\n\nअनुशंसा: 25–38\n\nVP9 और AV1 0–63 पैमाने का उपयोग करते हैं: वही संख्या H.264/H.265 की तुलना में अलग गुणवत्ता दर्शाती है।';
 
   @override
   String get resolutionLabel => 'रिज़ॉल्यूशन';
@@ -271,7 +273,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resolutionInfoContent =>
-      '3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — फुल एचडी\n1280 × 720 — एचडी\n 854 × 480 — 480p\n 640 × 360 — 360p\n 426 × 240 — 240p\n\nसुझाव: एक फ़ील्ड खाली छोड़ें = दूसरा आनुपातिक रूप से गणना किया जाएगा।';
+      '3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — Full HD\n1280 × 720 — HD\n 854 × 480 — 480p\n 640 × 360 — 360p\n 426 × 240 — 240p\n\nसुझाव: एक फ़ील्ड खाली छोड़ें = दूसरे का मान आनुपातिक रूप से निकाला जाएगा।';
 
   @override
   String get widthLabel => 'चौड़ाई';
@@ -290,7 +292,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fpsInfoContent =>
-      'ओरिज → स्रोत वीडियो का FPS बनाए रखें\n24 → सिनेमा मानक\n25 → PAL/टीवी मानक (यूरोप)\n30 → NTSC/टीवी, सोशल मीडिया\n60 → स्मूथ, गेमिंग, स्पोर्ट';
+      'मूल → स्रोत वीडियो का FPS बनाए रखें\n24 → सिनेमा मानक\n25 → PAL/टीवी मानक (यूरोप)\n30 → NTSC/टीवी, सोशल मीडिया\n60 → स्मूथ, गेमिंग, स्पोर्ट';
 
   @override
   String get audioBitrateLabel => 'ऑडियो बिटरेट';
@@ -300,14 +302,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get audioBitrateInfoContent =>
-      'म्यूट → कोई ऑडियो नहीं\n64 kbps → भाषण, पॉडकास्ट\n96 kbps → अच्छा भाषण गुणवत्ता\n128 kbps → मानक संगीत\n192 kbps → उच्च ऑडियो गुणवत्ता\n320 kbps → अधिकतम MP3 गुणवत्ता';
+      'म्यूट → कोई ऑडियो नहीं\n64 kbps → भाषण, पॉडकास्ट\n96 kbps → आवाज़ की अच्छी गुणवत्ता\n128 kbps → मानक संगीत\n192 kbps → उच्च ऑडियो गुणवत्ता\n320 kbps → अधिकतम MP3 गुणवत्ता';
 
   @override
   String get audioCodecLabel => 'ऑडियो कोडेक';
 
   @override
   String get expertVideoCodecInfoContent =>
-      'H.264 → सर्वोत्तम संगतता और आम तौर पर तेज़ कन्वर्ज़न\nH.265 → समान गुणवत्ता पर छोटी फ़ाइलें, लेकिन धीमा\nVP9 → WebM और MKV के लिए कुशल ओपन कोडेक, सॉफ़्टवेयर एन्कोडिंग धीमी\nAV1 → छोटी फ़ाइलों के लिए आधुनिक कोडेक, केवल सॉफ़्टवेयर एन्कोडिंग\nXvid → AVI और पुराने प्लेयर के लिए पुराना MPEG-4 कोडेक\n\nउपलब्ध आउटपुट प्रारूप चुने गए वीडियो और ऑडियो कोडेक पर निर्भर करते हैं।';
+      'H.264 → सर्वोत्तम संगतता और आम तौर पर तेज़ एन्कोडिंग\nH.265 → समान गुणवत्ता पर छोटी फ़ाइलें, धीमी एन्कोडिंग\nVP9 → WebM और MKV के लिए कुशल ओपन कोडेक, सॉफ़्टवेयर एन्कोडिंग धीमी\nAV1 → छोटी फ़ाइलों के लिए आधुनिक कोडेक, केवल सॉफ़्टवेयर एन्कोडिंग\nXvid → AVI और पुराने प्लेयर के लिए पुराना MPEG-4 कोडेक\n\nउपलब्ध आउटपुट प्रारूप चुने गए वीडियो और ऑडियो कोडेक पर निर्भर करते हैं।';
 
   @override
   String get xvidLegacyLabel => 'Xvid (पुराना)';
@@ -352,7 +354,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p (640×360) → बहुत छोटी फ़ाइल, उदा. व्हाट्सएप के लिए \n\n480p (854×480) → स्टैंडर्ड डेफ़िनिशन (SD) \n\n720p (1280×720) → HD, मोबाइल डिवाइस के लिए अच्छा \n\n1080p (1920×1080) → फुल एचडी, YouTube और टीवी के लिए मानक\n\nउच्च/मध्यम/निम्न समान रिज़ॉल्यूशन पर गुणवत्ता का वर्णन करते हैं — उच्च = बड़ी फ़ाइल।';
+      '360p (640×360) → बहुत छोटी फ़ाइल,\nजैसे WhatsApp पर भेजने के लिए\n\n480p (854×480) → स्टैंडर्ड डेफ़िनिशन (SD)\n\n720p (1280×720) → HD, मोबाइल डिवाइस के लिए अच्छा\n\n1080p (1920×1080) → Full HD,\nYouTube और टीवी के लिए मानक\n\nउच्च/मध्यम/निम्न समान रिज़ॉल्यूशन पर गुणवत्ता का वर्णन करते हैं — उच्च = बड़ी फ़ाइल।';
 
   @override
   String get resolutionTooltip => 'रिज़ॉल्यूशन समझाया गया';
@@ -383,7 +385,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get trimNudgeLater => '0.1 से. बाद';
 
   @override
-  String get adLoading => 'विज्ञापन लोड हो रहे हैं…';
+  String get adLoading => 'विज्ञापन लोड हो रहा है…';
 
   @override
   String get convertedPrefix => 'परिवर्तित_';
@@ -393,7 +395,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String removeAdsSubtitle(String price) {
-    return 'एक-बार की खरीदारी – $price';
+    return 'एक बार की खरीदारी – $price';
   }
 
   @override
@@ -421,7 +423,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get audioOnly => 'केवल ऑडियो';
 
   @override
-  String get audioOnlyTooltip => 'ऑडियो केवल समझाया गया';
+  String get audioOnlyTooltip => 'केवल ऑडियो की जानकारी';
 
   @override
   String get audioOnlyInfoContent =>
@@ -438,17 +440,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'यह वीडियो 5 मिनट से लंबा है। पुराने डिवाइसों पर, रूपांतरण के कारण उच्च सीपीयू उपयोग हो सकता है – यह सामान्य है।\n\nआप बस अपने फ़ोन को एक तरफ रख सकते हैं; ऐप बैकग्राउंड में चलता रहेगा।';
+      'यह वीडियो 5 मिनट से लंबा है। पुराने डिवाइसों पर, कन्वर्ज़न के कारण उच्च सीपीयू उपयोग हो सकता है – यह सामान्य है।\n\nआप बस अपने फ़ोन को एक तरफ रख सकते हैं; ऐप बैकग्राउंड में चलता रहेगा।';
 
   @override
-  String get cpuWarningCheckbox => 'छिपाएँ';
+  String get cpuWarningCheckbox => 'फिर न दिखाएँ';
 
   @override
   String get storageWarningTitle => 'पर्याप्त स्टोरेज स्थान नहीं है';
 
   @override
   String storageWarningContent(String available, String required) {
-    return 'आपके डिवाइस में केवल $available एमबी मुफ़्त स्थान है। रूपांतरण के लिए लगभग $required एमबी की आवश्यकता है। कृपया पहले कुछ स्टोरेज खाली करें।';
+    return 'आपके डिवाइस में केवल $available एमबी जगह खाली है। कन्वर्ज़न के लिए लगभग $required एमबी की आवश्यकता है। कृपया पहले कुछ स्टोरेज खाली करें।';
   }
 
   @override
@@ -477,11 +479,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get feedbackSendButton => 'भेजें';
 
   @override
-  String get notificationPermissionTitle => 'पृष्ठभूमि रूपांतरण';
+  String get notificationPermissionTitle => 'पृष्ठभूमि कन्वर्ज़न';
 
   @override
   String get notificationPermissionContent =>
-      'सूचनाओं की अनुमति दें ताकि आप अन्य ऐप्स का उपयोग करते समय रूपांतरण जारी रख सकें। इस अनुमति के बिना, ऐप खुला रहना चाहिए।';
+      'सूचनाओं की अनुमति दें ताकि आप अन्य ऐप्स का उपयोग करते समय कन्वर्ज़न जारी रख सकें। इस अनुमति के बिना, ऐप खुला रहना चाहिए।';
 
   @override
   String get notificationPermissionNotNow => 'अभी नहीं';
@@ -491,7 +493,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'पृष्ठभूमि रूपांतरण सेटिंग्स में सूचनाएं सक्षम करें।';
+      'पृष्ठभूमि में कन्वर्ज़न करने के लिए सेटिंग्स में सूचनाएँ चालू करें।';
 
   @override
   String get notificationPermissionOpenSettings => 'सेटिंग्स';
@@ -524,7 +526,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get encodingModeLabel => 'एन्कोडिंग मोड';
 
   @override
-  String get encodingModeCrf => 'गुणवत्ता (सीआरएफ)';
+  String get encodingModeCrf => 'गुणवत्ता (CRF)';
 
   @override
   String get encodingModeBitrate => 'बिटरेट';
@@ -563,7 +565,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rateAppTitle => 'ऐप को रेट करें';
 
   @override
-  String get proHintTitle => 'विज्ञापन-मुक्त संस्करण';
+  String get proHintTitle => 'बिना विज्ञापन के इस्तेमाल करें';
 
   @override
   String get proHintBody =>
@@ -574,7 +576,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get restoreError =>
-      'खरीदें पुनर्स्थापित नहीं की जा सकीं। Play Store वर्तमान में उपलब्ध नहीं है — कृपया फिर से प्रयास करें।';
+      'पिछली खरीदारी पुनर्स्थापित नहीं की जा सकी। Play Store वर्तमान में उपलब्ध नहीं है — कृपया फिर से प्रयास करें।';
 
   @override
   String get restoreNoPurchases => 'कोई पिछली खरीदारी नहीं मिली।';
@@ -615,15 +617,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hwEncoderHdrHint =>
-      'HDR वीडियो — HDR बनाए रखने के लिए इसे सॉफ़्टवेयर एन्कोडर से बदला जाएगा।';
+      'HDR वीडियो — HDR बनाए रखने के लिए इसे सॉफ़्टवेयर एन्कोडर से कन्वर्ट किया जाएगा।';
 
   @override
   String get hwEncoderFallback =>
-      'हार्डवेयर एन्कोडर विफल रहा — अब सॉफ़्टवेयर एन्कोडर से बदला जा रहा है।';
+      'हार्डवेयर एन्कोडर विफल रहा — अब सॉफ़्टवेयर एन्कोडर से कन्वर्ट किया जा रहा है।';
 
   @override
   String hwEncoderContainerHint(String format) {
-    return 'हार्डवेयर एन्कोडर $format को सपोर्ट नहीं करता — यह फ़ॉर्मैट सॉफ़्टवेयर एन्कोडर से बदला जाएगा।';
+    return 'हार्डवेयर एन्कोडर $format को सपोर्ट नहीं करता — इस फ़ॉर्मैट में कन्वर्ट करने के लिए सॉफ़्टवेयर एन्कोडर इस्तेमाल होगा।';
   }
 
   @override
@@ -662,7 +664,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fitModeInfoContent =>
-      'लक्ष्य का आस्पेक्ट रेशियो वीडियो से अलग है।\n\nपट्टियाँ → पूरी तस्वीर दिखती है, बाकी जगह काली पट्टियाँ भरती हैं\nक्रॉप → बीच का हिस्सा काटा जाता है, किनारे हट जाते हैं\nखींचें → फ़्रेम भरने के लिए तस्वीर खिंच जाती है';
+      'लक्ष्य का आस्पेक्ट रेशियो वीडियो से अलग है।\n\nपट्टियाँ → पूरी तस्वीर दिखती है, बाकी जगह काली पट्टियाँ भरती हैं\nक्रॉप → बीच का हिस्सा रखा जाता है, किनारे हट जाते हैं\nखींचें → फ़्रेम भरने के लिए तस्वीर खिंच जाती है';
 
   @override
   String get deleteOriginal => 'मूल वीडियो हटाएँ';
@@ -679,13 +681,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'स्थायी: सबटाइटल वीडियो की तस्वीर में जोड़ दिए जाते हैं। वे हर प्लेयर में दिखते हैं और बाद में बंद नहीं किए जा सकते। जो वीडियो HDR में ही रहते हैं, उनमें वे बहुत चमकीले दिख सकते हैं।\n\nवैकल्पिक: सबटाइटल एक अलग ट्रैक के रूप में जोड़े जाते हैं, जिसे प्लेयर में चालू या बंद किया जा सकता है। हर प्लेयर उन्हें नहीं दिखाता, और वीडियो शेयर करने पर वे अक्सर हट जाते हैं। AVI और MPEG-TS के लिए उपलब्ध नहीं।\n\nSRT और ASS फ़ाइलें समर्थित हैं। “स्थायी” में और MKV फ़ाइलों में ASS की फ़ॉर्मैटिंग और स्थिति पूरी तरह बनी रहती है। अन्य फ़ॉर्मैट में फ़ॉर्मैटिंग का केवल कुछ हिस्सा रहता है और स्थिति नहीं रहती।';
+      'स्थायी: सबटाइटल वीडियो की तस्वीर में जोड़ दिए जाते हैं। वे हर प्लेयर में दिखते हैं और बाद में बंद नहीं किए जा सकते। जो वीडियो HDR में ही रहते हैं, उनमें वे बहुत चमकीले दिख सकते हैं।\n\nचालू/बंद: सबटाइटल एक अलग ट्रैक के रूप में जोड़े जाते हैं, जिसे प्लेयर में चालू या बंद किया जा सकता है। कुछ प्लेयर उन्हें नहीं दिखाते, और वीडियो शेयर करने पर वे अक्सर हट जाते हैं। AVI और MPEG-TS के लिए उपलब्ध नहीं।\n\nSRT और ASS फ़ाइलें समर्थित हैं। “स्थायी” में और MKV फ़ाइलों में ASS की फ़ॉर्मैटिंग और स्थिति पूरी तरह बनी रहती है। अन्य फ़ॉर्मैट में फ़ॉर्मैटिंग का केवल कुछ हिस्सा रहता है और स्थिति नहीं रहती।';
 
   @override
   String get subtitleModeBurnIn => 'स्थायी';
 
   @override
-  String get subtitleModeTrack => 'वैकल्पिक';
+  String get subtitleModeTrack => 'चालू/बंद';
 
   @override
   String get subtitleTrackEmpty =>
@@ -902,7 +904,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'सबटाइटल स्थायी रूप से तस्वीर में जोड़ दिए जाते हैं। वे हर प्लेयर में दिखते हैं और बाद में बंद नहीं किए जा सकते।\n\nSRT और ASS फ़ाइलें समर्थित हैं। टेक्स्ट का आकार, स्थिति और चालू-बंद किए जा सकने वाले सबटाइटल विशेषज्ञ मोड में उपलब्ध हैं।';
+      'सबटाइटल स्थायी रूप से तस्वीर में जोड़ दिए जाते हैं। वे हर प्लेयर में दिखते हैं और बाद में बंद नहीं किए जा सकते।\n\nSRT और ASS फ़ाइलें समर्थित हैं। टेक्स्ट का आकार, स्थिति और “चालू/बंद” वाले सबटाइटल विशेषज्ञ मोड में उपलब्ध हैं।';
 
   @override
   String get streamCopyLabel => 'मूल (कॉपी)';

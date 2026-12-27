@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مبدل ویدیو</string>
+    <string name="notification_converting">در حال تبدیل…</string>
+    <string name="notification_done_title">تبدیل انجام شد</string>
+    <string name="notification_done_tap">برای ذخیره یا دور انداختن ضربه بزنید</string>
+    <string name="notification_channel_progress">پیشرفت تبدیل</string>
+    <string name="notification_channel_done">پایان تبدیل</string>
+</resources>

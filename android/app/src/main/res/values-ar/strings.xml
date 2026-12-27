@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">محول الفيديو</string>
+    <string name="notification_converting">جارٍ التحويل…</string>
+    <string name="notification_done_title">اكتمل التحويل</string>
+    <string name="notification_done_tap">اضغط للحفظ أو التجاهل</string>
+    <string name="notification_channel_progress">تقدّم التحويل</string>
+    <string name="notification_channel_done">اكتمال التحويل</string>
+</resources>

@@ -302,7 +302,7 @@
 
   "notificationPermissionTitle": "Hintergrundkonvertierung",
 
-  "notificationPermissionContent": "Erlaube Benachrichtigungen, damit die Konvertierung weiterlaufen kann während du andere Apps nutzt. Ohne diese Berechtigung muss die App geöffnet bleiben.",
+  "notificationPermissionContent": "Erlaube Benachrichtigungen, damit die Konvertierung weiterlaufen kann, während du andere Apps nutzt. Ohne diese Berechtigung muss die App geöffnet bleiben.",
 
   "notificationPermissionNotNow": "Nicht jetzt",
 
@@ -374,7 +374,7 @@
   "fitPad": "Balken",
   "fitCrop": "Zuschneiden",
   "fitStretch": "Strecken",
-  "fitModeInfoContent": "Das Ziel hat ein anderes Seitenverhältnis als das Video.\n\nBalken → das ganze Bild bleibt sichtbar, schwarze Balken füllen den Rest\nZuschneiden → die Bildmitte wird ausgeschnitten, die Ränder fallen weg\nStrecken → das Bild wird verzerrt, bis es den Rahmen füllt",
+  "fitModeInfoContent": "Das Ziel hat ein anderes Seitenverhältnis als das Video.\n\nBalken → das ganze Bild bleibt sichtbar, schwarze Balken füllen den Rest\nZuschneiden → die Bildmitte bleibt sichtbar, die Ränder fallen weg\nStrecken → das Bild wird verzerrt, bis es den Rahmen füllt",
 
   "deleteOriginal": "Original löschen",
   "originalTrashed": "Original in den Papierkorb verschoben — dort lässt es sich wiederherstellen.",
@@ -399,7 +399,7 @@
   "subtitlePositionTop": "Oben",
   "subtitleBackgroundTitle": "Grauer Hintergrund",
   "batchSummary": "{count} Videos · {duration}",
-  "batchOnlySingleHint": "Zuschneiden und Untertitel gibt es nur bei einem einzelnen Video.",
+  "batchOnlySingleHint": "Kürzen und Untertitel gibt es nur bei einem einzelnen Video.",
   "batchUnreadable": "Einige Videos ließen sich nicht lesen und fehlen ({count}).",
   "batchTruncated": "Nur die ersten {max} Videos wurden übernommen.",
   "batchRemoveVideo": "Entfernen",

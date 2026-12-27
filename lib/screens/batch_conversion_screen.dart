@@ -9,6 +9,7 @@ import 'package:gal/gal.dart';
 import '../l10n/app_localizations.dart';
 import '../services/ad_config.dart';
 import '../services/batch_conversion_controller.dart';
+import '../services/bidi_text.dart';
 import '../services/gallery_service.dart';
 import '../widgets/native_ad_widget.dart';
 
@@ -201,8 +202,11 @@ class _BatchConversionScreenState extends State<BatchConversionScreen> {
                       finished
                           ? l.batchResult(_c.savedCount, total)
                           : _c.speed > 0
-                          ? '${(_c.overallProgress * 100).toStringAsFixed(0)}% · '
-                                '${_c.speed.toStringAsFixed(1)}×'
+                          ? isolateLtr(
+                              context,
+                              '${(_c.overallProgress * 100).toStringAsFixed(0)}% · '
+                              '${_c.speed.toStringAsFixed(1)}×',
+                            )
                           : '${(_c.overallProgress * 100).toStringAsFixed(0)}%',
                       style: theme.textTheme.bodySmall,
                       textAlign: TextAlign.center,
@@ -218,7 +222,7 @@ class _BatchConversionScreenState extends State<BatchConversionScreen> {
                   itemBuilder: (context, index) => ListTile(
                     leading: _statusIcon(colors, index),
                     title: Text(
-                      _c.videos[index].label,
+                      isolateLtr(context, _c.videos[index].label),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

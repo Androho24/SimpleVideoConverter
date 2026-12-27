@@ -24,7 +24,7 @@
   "quality480pMedium": "480p Gemiddeld",
   "quality480pLow": "480p Laag",
   "quality480pVeryLow": "480p Zeer laag",
-  "quality360pHigh": " 360p Hoog",
+  "quality360pHigh": "360p Hoog",
   "quality360pMedium": "360p Gemiddeld",
   "quality360pLow": "360p Laag",
   "quality360pVeryLow": "360p Zeer laag",
@@ -68,7 +68,7 @@
   "conversionFailed": "Conversie mislukt: {error}",
   "settingsTitle": "Instellingen",
   "licensesTitle": "Licenties" ,
-  "licensesSubtitle": "Open-source-licenties van deze app",
+  "licensesSubtitle": "Opensourcelicenties van deze app",
   "gplLicenseTitle": "GPL-3.0-licentietekst",
   "sourceCodeTitle": "Broncode (GitHub)",
   "privacyPolicyTitle": "Privacyverklaring",
@@ -138,7 +138,7 @@
   "appName": "Video Converter",
   "audioOnly": "Alleen audio",
   "audioOnlyTooltip": "Alleen audio uitgelegd",
-  "audioOnlyInfoContent": "Haal alleen de audiotrack uit de video – geen beeld.\n\nNormale modus: MP3 met 192 kbps.\nExpertmodus: codec en bitsnelheid uit de audio-instellingen.\n\nHandig om bijvoorbeeld muziek of podcasts uit video's op te slaan.",
+  "audioOnlyInfoContent": "Haal alleen het audiospoor uit de video – geen beeld.\n\nNormale modus: MP3 met 192 kbps.\nExpertmodus: codec en bitsnelheid uit de audio-instellingen.\n\nHandig om bijvoorbeeld muziek of podcasts uit video's op te slaan.",
 
 
 "aspectLocked": "Beeldverhouding vergrendeld",
@@ -169,11 +169,11 @@
   "appSettingsSubtitle": "Instellingen voor automatisch opslaan en privacy",
   "openSourceTitle": "Open source",
   "openSourceSubtitle": "Licenties en broncode",
-  "openSourceLicensesTitle": "Open source-licenties",
+  "openSourceLicensesTitle": "Opensourcelicenties",
   "legalSectionTitle": "Juridisch",
   "proSectionTitle": "Pro",
 
-  "encodingModeLabel": "Coderingmodus",
+  "encodingModeLabel": "Coderingsmodus",
   "encodingModeCrf": "Kwaliteit (CRF)",
   "encodingModeBitrate": "Bitsnelheid",
 
@@ -212,11 +212,11 @@
   "targetBitrateRangeHint": "Toegestaan bereik: {range}",
 
   "hwEncoderTitle": "Hardware-encoder (snel)",
-  "hwEncoderSubtitle": "Veel sneller, maar heeft voor dezelfde kwaliteit ongeveer twee keer zoveel bitsnelheid nodig. Alleen in bitsnelheidmodus.",
+  "hwEncoderSubtitle": "Veel sneller, maar heeft voor dezelfde kwaliteit ongeveer twee keer zoveel bitsnelheid nodig. Alleen in bitsnelheidsmodus.",
   "hwEncoderHdrHint": "HDR-video — wordt geconverteerd met de software-encoder zodat HDR behouden blijft.",
   "hwEncoderFallback": "Hardware-encoder mislukt — er wordt geconverteerd met de software-encoder.",
   "hwEncoderContainerHint": "De hardware-encoder ondersteunt {format} niet — dit formaat wordt geconverteerd met de software-encoder.",
-  "hwEncoderDisabledForCrf": "Hardware-encoder uitgeschakeld — deze ondersteunt alleen de bitsnelheidmodus.",
+  "hwEncoderDisabledForCrf": "Hardware-encoder uitgeschakeld — deze ondersteunt alleen de bitsnelheidsmodus.",
 
   "resolutionPresetLabel": "Voorinstelling",
   "resolutionOriginal": "Origineel",
@@ -235,7 +235,7 @@
   "originalTrashed": "Origineel naar de prullenbak verplaatst — daar kun je het herstellen.",
   "originalTrashFailed": "Het origineel kon niet worden verwijderd.",
   "burnInSubtitlesLabel": "Ondertitels toevoegen",
-  "burnInSubtitlesInfoContent": "Vast: de ondertitels worden in het videobeeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgeschakeld. Bij video's die in HDR blijven, kunnen ze erg fel lijken.\n\nInschakelbaar: de ondertitels worden als aparte track toegevoegd die je in de speler kunt in- of uitschakelen. Niet elke speler toont ze en ze gaan vaak verloren als de video wordt gedeeld. Niet beschikbaar voor AVI en MPEG-TS.\n\nOndersteunt SRT- en ASS-bestanden. ASS-opmaak en -posities blijven bij “Vast” en in MKV-bestanden volledig behouden. Andere formaten behouden slechts een deel van de opmaak en geen posities.",
+  "burnInSubtitlesInfoContent": "Vast: de ondertitels worden in het videobeeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgeschakeld. Bij video's die in HDR blijven, kunnen ze erg fel lijken.\n\nInschakelbaar: de ondertitels worden als apart spoor toegevoegd dat je in de speler kunt in- of uitschakelen. Niet elke speler toont ze en ze gaan vaak verloren als de video wordt gedeeld. Niet beschikbaar voor AVI en MPEG-TS.\n\nOndersteunt SRT- en ASS-bestanden. ASS-opmaak en -posities blijven bij “Vast” en in MKV-bestanden volledig behouden. Andere formaten behouden slechts een deel van de opmaak en geen posities.",
   "burnInSubtitlesSelect": "SRT- of ASS-bestand selecteren",
   "burnInSubtitlesRemove": "Ondertitelbestand verwijderen",
   "burnInSubtitlesUnsupported": "Selecteer een .srt- of .ass-bestand.",

@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -48,10 +50,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quality1080pVeryLow => '1080p Très faible';
 
   @override
-  String get quality720pHigh => '720p Élevé';
+  String get quality720pHigh => '720p Haute';
 
   @override
-  String get quality720pMedium => '720p Moyen';
+  String get quality720pMedium => '720p Moyenne';
 
   @override
   String get quality720pLow => '720p Faible';
@@ -60,10 +62,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quality720pVeryLow => '720p Très faible';
 
   @override
-  String get quality480pHigh => '480p Élevé';
+  String get quality480pHigh => '480p Haute';
 
   @override
-  String get quality480pMedium => '480p Moyen';
+  String get quality480pMedium => '480p Moyenne';
 
   @override
   String get quality480pLow => '480p Faible';
@@ -72,7 +74,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quality480pVeryLow => '480p Très faible';
 
   @override
-  String get quality360pHigh => ' 360p Élevée';
+  String get quality360pHigh => '360p Haute';
 
   @override
   String get quality360pMedium => '360p Moyenne';
@@ -147,7 +149,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get keep => 'Conserver';
 
   @override
-  String get discard => 'Ignorer';
+  String get discard => 'Supprimer';
 
   @override
   String get save => 'Enregistrer';
@@ -191,7 +193,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get saveError =>
-      'Erreur lors de l\'enregistrement. Espace de stockage insuffisant.';
+      'Erreur lors de l\'enregistrement. L\'espace de stockage est peut-être insuffisant.';
 
   @override
   String get saveErrorOutOfMemory =>
@@ -220,7 +222,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licensesSubtitle => 'Licences open source de cette application';
 
   @override
-  String get gplLicenseTitle => 'Texte de la licence GPL 3.0';
+  String get gplLicenseTitle => 'Texte de la licence GPL-3.0';
 
   @override
   String get sourceCodeTitle => 'Code source (GitHub)';
@@ -238,7 +240,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkOpenError => 'Impossible d\'ouvrir le lien.';
 
   @override
-  String get muteTooltip => 'Explication de la fonction Muet';
+  String get muteTooltip => 'Explication de l\'option « Couper le son »';
 
   @override
   String get muteInfoContent =>
@@ -264,7 +266,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → pratiquement sans perte visuelle\n30 → standard (bon équilibre)\n38 → perte de qualité visible\n63 → qualité la plus basse\n\nRecommandation : 25–38\n\nVP9 et AV1 utilisent une échelle de 0 à 63 : le même chiffre correspond à une qualité différente qu’avec H.264/H.265.';
+      '25 → pratiquement sans perte visuelle\n30 → standard (bon équilibre)\n38 → perte de qualité visible\n63 → qualité la plus basse\n\nRecommandation : 25–38\n\nVP9 et AV1 utilisent une échelle de 0 à 63 : à valeur égale, la qualité obtenue diffère de celle obtenue avec H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Résolution';
@@ -293,7 +295,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fpsInfoContent =>
-      'Orig → Conserver le FPS de la vidéo source\n24 → Norme cinéma\n25 → Norme PAL/TV (Europe)\n30 → NTSC/TV, réseaux sociaux\n60 → Fluide, jeux vidéo, sport';
+      'Orig → Conserver le nombre d\'images par seconde de la vidéo source\n24 → Norme cinéma\n25 → Norme PAL/TV (Europe)\n30 → NTSC/TV, réseaux sociaux\n60 → Fluide, jeux vidéo, sport';
 
   @override
   String get audioBitrateLabel => 'Débit audio';
@@ -356,7 +358,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p (640×360) → fichier très petit,\n par exemple pour WhatsApp\n\n480p (854×480) → définition standard (SD)\n\n720p (1280×720) → HD, adapté aux appareils mobiles\n\n1080p (1920×1080) → Full HD, standard pour\n YouTube et la télévision\n\nHaut/Moyen/Bas décrit la qualité pour une même résolution — plus haut = fichier plus volumineux.';
+      '360p (640×360) → fichier très petit,\n par exemple pour WhatsApp\n\n480p (854×480) → définition standard (SD)\n\n720p (1280×720) → HD, adapté aux appareils mobiles\n\n1080p (1920×1080) → Full HD, standard pour\n YouTube et la télévision\n\n« Haute », « Moyenne » et « Faible » indiquent la qualité pour une même résolution — plus la qualité est élevée, plus le fichier est volumineux.';
 
   @override
   String get resolutionTooltip => 'Explication des résolutions';
@@ -387,7 +389,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trimNudgeLater => '0,1 s plus tard';
 
   @override
-  String get adLoading => 'Chargement des publicités…';
+  String get adLoading => 'Chargement de la publicité…';
 
   @override
   String get convertedPrefix => 'converti_';
@@ -404,7 +406,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get removeAdsActiveTitle => 'Sans publicité ✓';
 
   @override
-  String get removeAdsActiveSubtitle => 'Merci pour ton soutien !';
+  String get removeAdsActiveSubtitle => 'Merci pour votre soutien !';
 
   @override
   String get restorePurchasesTitle => 'Restaurer l\'achat';
@@ -442,7 +444,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Cette vidéo dépasse 5 minutes. Sur les appareils plus anciens, la conversion peut entraîner une utilisation élevée du processeur – c\'est normal.\n\nTu peux simplement poser ton téléphone à côté, l\'application continue de fonctionner en arrière-plan.';
+      'Cette vidéo dépasse 5 minutes. Sur les appareils plus anciens, la conversion peut entraîner une utilisation élevée du processeur – c\'est normal.\n\nVous pouvez simplement poser votre téléphone. L\'application continue de fonctionner en arrière-plan.';
 
   @override
   String get cpuWarningCheckbox => 'Ne plus afficher';
@@ -495,7 +497,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Activez les notifications dans les paramètres de conversion en arrière-plan.';
+      'Pour convertir en arrière-plan, activez les notifications dans « Paramètres ».';
 
   @override
   String get notificationPermissionOpenSettings => 'Paramètres';
@@ -572,7 +574,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get proHintBody =>
-      'Un achat unique te permet de supprimer définitivement les publicités de l\'application.';
+      'Un achat unique vous permet de supprimer définitivement les publicités de l\'application.';
 
   @override
   String get proHintLater => 'Plus tard';

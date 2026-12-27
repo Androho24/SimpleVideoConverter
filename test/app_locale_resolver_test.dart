@@ -50,6 +50,12 @@ void main() {
       }
     });
 
+    test('finds Hebrew under its old and new code', () {
+      for (final code in ['iw', 'he']) {
+        expect(resolve([Locale(code, 'IL')]), const Locale('he'), reason: code);
+      }
+    });
+
     test('keeps Brazilian and European Portuguese apart', () {
       expect(resolve([const Locale('pt', 'BR')]), const Locale('pt', 'BR'));
       expect(resolve([const Locale('pt', 'PT')]), const Locale('pt'));
@@ -68,10 +74,10 @@ void main() {
 
     test('skips unsupported languages and falls back to English', () {
       expect(
-        resolve([const Locale('sw', 'KE'), const Locale('fr', 'CA')]),
+        resolve([const Locale('eo'), const Locale('fr', 'CA')]),
         const Locale('fr'),
       );
-      expect(resolve([const Locale('sw', 'KE')]), const Locale('en'));
+      expect(resolve([const Locale('eo')]), const Locale('en'));
       expect(
         AppLocaleResolver.resolve(null, AppLocalizations.supportedLocales),
         const Locale('en'),
@@ -80,8 +86,8 @@ void main() {
   });
 
   group('every app language', () {
-    test('has all 34 locales', () {
-      expect(AppLocalizations.supportedLocales, hasLength(34));
+    test('has all 55 locales', () {
+      expect(AppLocalizations.supportedLocales, hasLength(55));
     });
 
     for (final locale in AppLocalizations.supportedLocales) {
@@ -99,9 +105,12 @@ void main() {
         expect(l.subtitleModeBurnIn, isNotEmpty);
         // Die Ladeanzeige formatiert damit die Prozentzahl, eine von intl
         // nicht gekannte Sprache würde dort eine Ausnahme werfen.
+        // Persisch, Bengalisch, Marathi und Nepalesisch haben eigene Ziffern.
+        final format = NumberFormat.percentPattern(locale.toString());
+        final zero = format.symbols.ZERO_DIGIT.codeUnitAt(0);
         expect(
-          NumberFormat.percentPattern(locale.toString()).format(0.5),
-          contains('50'),
+          format.format(0.5),
+          contains(String.fromCharCodes([zero + 5, zero])),
         );
       });
     }

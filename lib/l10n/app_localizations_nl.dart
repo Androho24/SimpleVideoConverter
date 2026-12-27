@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get quality480pVeryLow => '480p Zeer laag';
 
   @override
-  String get quality360pHigh => ' 360p Hoog';
+  String get quality360pHigh => '360p Hoog';
 
   @override
   String get quality360pMedium => '360p Gemiddeld';
@@ -215,7 +217,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get licensesTitle => 'Licenties';
 
   @override
-  String get licensesSubtitle => 'Open-source-licenties van deze app';
+  String get licensesSubtitle => 'Opensourcelicenties van deze app';
 
   @override
   String get gplLicenseTitle => 'GPL-3.0-licentietekst';
@@ -426,7 +428,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get audioOnlyInfoContent =>
-      'Haal alleen de audiotrack uit de video – geen beeld.\n\nNormale modus: MP3 met 192 kbps.\nExpertmodus: codec en bitsnelheid uit de audio-instellingen.\n\nHandig om bijvoorbeeld muziek of podcasts uit video\'s op te slaan.';
+      'Haal alleen het audiospoor uit de video – geen beeld.\n\nNormale modus: MP3 met 192 kbps.\nExpertmodus: codec en bitsnelheid uit de audio-instellingen.\n\nHandig om bijvoorbeeld muziek of podcasts uit video\'s op te slaan.';
 
   @override
   String get aspectLocked => 'Beeldverhouding vergrendeld';
@@ -513,7 +515,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openSourceSubtitle => 'Licenties en broncode';
 
   @override
-  String get openSourceLicensesTitle => 'Open source-licenties';
+  String get openSourceLicensesTitle => 'Opensourcelicenties';
 
   @override
   String get legalSectionTitle => 'Juridisch';
@@ -522,7 +524,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get proSectionTitle => 'Pro';
 
   @override
-  String get encodingModeLabel => 'Coderingmodus';
+  String get encodingModeLabel => 'Coderingsmodus';
 
   @override
   String get encodingModeCrf => 'Kwaliteit (CRF)';
@@ -612,7 +614,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Veel sneller, maar heeft voor dezelfde kwaliteit ongeveer twee keer zoveel bitsnelheid nodig. Alleen in bitsnelheidmodus.';
+      'Veel sneller, maar heeft voor dezelfde kwaliteit ongeveer twee keer zoveel bitsnelheid nodig. Alleen in bitsnelheidsmodus.';
 
   @override
   String get hwEncoderHdrHint =>
@@ -629,7 +631,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hwEncoderDisabledForCrf =>
-      'Hardware-encoder uitgeschakeld — deze ondersteunt alleen de bitsnelheidmodus.';
+      'Hardware-encoder uitgeschakeld — deze ondersteunt alleen de bitsnelheidsmodus.';
 
   @override
   String get resolutionPresetLabel => 'Voorinstelling';
@@ -680,7 +682,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Vast: de ondertitels worden in het videobeeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgeschakeld. Bij video\'s die in HDR blijven, kunnen ze erg fel lijken.\n\nInschakelbaar: de ondertitels worden als aparte track toegevoegd die je in de speler kunt in- of uitschakelen. Niet elke speler toont ze en ze gaan vaak verloren als de video wordt gedeeld. Niet beschikbaar voor AVI en MPEG-TS.\n\nOndersteunt SRT- en ASS-bestanden. ASS-opmaak en -posities blijven bij “Vast” en in MKV-bestanden volledig behouden. Andere formaten behouden slechts een deel van de opmaak en geen posities.';
+      'Vast: de ondertitels worden in het videobeeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgeschakeld. Bij video\'s die in HDR blijven, kunnen ze erg fel lijken.\n\nInschakelbaar: de ondertitels worden als apart spoor toegevoegd dat je in de speler kunt in- of uitschakelen. Niet elke speler toont ze en ze gaan vaak verloren als de video wordt gedeeld. Niet beschikbaar voor AVI en MPEG-TS.\n\nOndersteunt SRT- en ASS-bestanden. ASS-opmaak en -posities blijven bij “Vast” en in MKV-bestanden volledig behouden. Andere formaten behouden slechts een deel van de opmaak en geen posities.';
 
   @override
   String get subtitleModeBurnIn => 'Vast';

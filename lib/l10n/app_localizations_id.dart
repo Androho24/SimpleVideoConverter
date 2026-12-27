@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get quality480pVeryLow => '480p Sangat Rendah';
 
   @override
-  String get quality360pHigh => ' 360p Tinggi';
+  String get quality360pHigh => '360p Tinggi';
 
   @override
   String get quality360pMedium => '360p Sedang';
@@ -136,14 +138,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
-  String get discardVideoTitle => 'Hapus video?';
+  String get discardVideoTitle => 'Buang video?';
 
   @override
   String get discardVideoContent =>
       'Video yang telah dikonversi akan dihapus dan tidak disimpan.';
 
   @override
-  String get keep => 'Simpan';
+  String get keep => 'Pertahankan';
 
   @override
   String get discard => 'Buang';
@@ -185,7 +187,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get videoCodecInfoContent =>
-      'H.264 menawarkan kompatibilitas terbaik dan biasanya dikonversi lebih cepat.\n\nH.265/HEVC dapat menghasilkan file yang lebih kecil dengan kualitas gambar yang sebanding, tetapi konversinya lebih lama. Perangkat atau aplikasi lama mungkin tidak dapat memutar hasilnya.\n\nAV1 adalah codec modern yang dirancang untuk file berukuran kecil. Perangkat dan aplikasi lama sering kali tidak dapat memutar hasilnya.\n\nSemua encoder sudah disertakan dalam aplikasi dan tidak bergantung pada codec yang terpasang di perangkat.';
+      'H.264 menawarkan kompatibilitas terbaik dan biasanya mengonversi video lebih cepat.\n\nH.265/HEVC dapat menghasilkan file yang lebih kecil dengan kualitas gambar yang sebanding, tetapi konversinya lebih lama. Perangkat atau aplikasi lama mungkin tidak dapat memutar hasilnya.\n\nAV1 adalah codec modern yang dirancang untuk file berukuran kecil. Perangkat dan aplikasi lama sering kali tidak dapat memutar hasilnya.\n\nSemua encoder sudah disertakan dalam aplikasi dan tidak bergantung pada codec yang terpasang di perangkat.';
 
   @override
   String get saveError =>
@@ -230,7 +232,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get adConsentTitle => 'Pengaturan Privasi';
 
   @override
-  String get imprintTitle => 'Imprint';
+  String get imprintTitle => 'Informasi penerbit';
 
   @override
   String get linkOpenError => 'Tautan tidak dapat dibuka.';
@@ -297,18 +299,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get audioBitrateLabel => 'Bitrate Audio';
 
   @override
-  String get silent => 'Diam';
+  String get silent => 'Tanpa audio';
 
   @override
   String get audioBitrateInfoContent =>
-      'Diam → tanpa audio\n64 kbps → Suara, Podcast\n96 kbps → kualitas suara yang baik\n128 kbps → Musik standar\n192 kbps → kualitas audio tinggi\n320 kbps → kualitas MP3 maksimal';
+      'Tanpa audio → tanpa suara\n64 kbps → Suara, Podcast\n96 kbps → kualitas suara yang baik\n128 kbps → Musik standar\n192 kbps → kualitas audio tinggi\n320 kbps → kualitas MP3 maksimal';
 
   @override
   String get audioCodecLabel => 'Codec Audio';
 
   @override
   String get expertVideoCodecInfoContent =>
-      'H.264 → kompatibilitas terbaik dan biasanya lebih cepat\nH.265 → file lebih kecil dengan kualitas setara, lebih lambat\nVP9 → codec terbuka yang efisien untuk WebM dan MKV, encoding perangkat lunak lebih lambat\nAV1 → codec modern untuk file kecil, hanya encoding perangkat lunak\nXvid → codec MPEG-4 lama untuk AVI dan pemutar lama\n\nFormat keluaran yang tersedia mengikuti codec video dan audio yang dipilih.';
+      'H.264 → kompatibilitas terbaik dan pengodean biasanya lebih cepat\nH.265 → file lebih kecil dengan kualitas setara, pengodean lebih lambat\nVP9 → codec terbuka yang efisien untuk WebM dan MKV, pengodean perangkat lunak lebih lambat\nAV1 → codec modern untuk file kecil, hanya pengodean perangkat lunak\nXvid → codec MPEG-4 lama untuk AVI dan pemutar lama\n\nFormat keluaran yang tersedia mengikuti codec video dan audio yang dipilih.';
 
   @override
   String get xvidLegacyLabel => 'Xvid (lama)';
@@ -323,7 +325,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get audioCodecInfoContent =>
-      'AAC → standar untuk MP4, kompatibilitas terbaik\nMP3 → codec lama yang banyak digunakan\nOpus → modern dan efisien, ideal untuk WebM dan MKV\nAC3 → Dolby Digital, hanya untuk sumber surround (≥ 3 kanal)\nVorbis → codec terbuka untuk WebM dan MKV\n\nFormat keluaran yang tidak kompatibel dinonaktifkan secara otomatis.';
+      'AAC → standar untuk MP4, kompatibilitas terbaik\nMP3 → codec lama yang banyak digunakan\nOpus → modern dan efisien, ideal untuk WebM dan MKV\nAC3 → Dolby Digital, hanya untuk sumber surround (≥ 3 saluran)\nVorbis → codec terbuka untuk WebM dan MKV\n\nFormat keluaran yang tidak kompatibel dinonaktifkan secara otomatis.';
 
   @override
   String get outputFormatLabel => 'Format Keluaran';
@@ -382,20 +384,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get trimNudgeEarlier => '0,1 dtk lebih awal';
 
   @override
-  String get trimNudgeLater => '0,1 dtk lebih lambat';
+  String get trimNudgeLater => '0,1 dtk lebih akhir';
 
   @override
   String get adLoading => 'Iklan sedang dimuat…';
 
   @override
-  String get convertedPrefix => 'telah dikonversi_';
+  String get convertedPrefix => 'dikonversi_';
 
   @override
   String get removeAdsTitle => 'Hapus Iklan';
 
   @override
   String removeAdsSubtitle(String price) {
-    return 'Pembelian Sekali – $price';
+    return 'Pembelian Satu Kali – $price';
   }
 
   @override
@@ -440,7 +442,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Video ini berdurasi lebih dari 5 menit. Pada perangkat lama, proses konversi dapat menyebabkan penggunaan prosesor yang tinggi – hal ini normal.\n\nAnda dapat meletakkan ponsel di samping, aplikasi akan tetap berjalan di latar belakang.';
+      'Video ini berdurasi lebih dari 5 menit. Pada perangkat lama, proses konversi dapat menyebabkan penggunaan prosesor yang tinggi – hal ini normal.\n\nAnda dapat meletakkan ponsel di samping. Aplikasi akan tetap berjalan di latar belakang.';
 
   @override
   String get cpuWarningCheckbox => 'Jangan tampilkan lagi';
@@ -466,7 +468,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedbackCategoryBug => 'Laporkan bug';
 
   @override
-  String get feedbackCategoryFeature => 'Saran perbaikan';
+  String get feedbackCategoryFeature => 'Usulan fitur';
 
   @override
   String get feedbackCategoryFeedback => 'Umpan balik umum';
@@ -492,7 +494,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Aktifkan pemberitahuan di pengaturan untuk konversi latar belakang.';
+      'Aktifkan pemberitahuan di Pengaturan untuk konversi latar belakang.';
 
   @override
   String get notificationPermissionOpenSettings => 'Pengaturan';
@@ -522,13 +524,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get proSectionTitle => 'Pro';
 
   @override
-  String get encodingModeLabel => 'Mode Pengkodean';
+  String get encodingModeLabel => 'Mode Pengodean';
 
   @override
   String get encodingModeCrf => 'Kualitas (CRF)';
 
   @override
-  String get encodingModeBitrate => 'Laju bit';
+  String get encodingModeBitrate => 'Bitrate';
 
   @override
   String get audioChannelsLabel => 'Saluran audio';
@@ -554,7 +556,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get targetBitrateInfoContent =>
-      '500 kbps–2 Mbps → kompresi tinggi, untuk aplikasi pesan\n4–8 Mbps → kualitas normal/baik pada 1080p\n12 Mbps → kualitas tinggi pada 1080p / rendah pada 4K\n20 Mbps → kualitas streaming 4K\n\nNilai kustom: lewat ikon pensil (500–100000 kbps)\n\nTidak seperti CRF, kualitas dapat bervariasi antar adegan. Gunakan CRF untuk hasil yang lebih baik pada ukuran file yang sama.';
+      '500 kbps–2 Mbps → kompresi tinggi, untuk aplikasi pesan\n4–8 Mbps → kualitas normal/baik pada 1080p\n12 Mbps → kualitas tinggi pada 1080p / rendah pada 4K\n20 Mbps → kualitas streaming 4K\n\nNilai kustom: lewat ikon pensil (500–100000 kbps)\n\nTidak seperti CRF, kualitas dapat bervariasi antaradegan. Gunakan CRF untuk hasil yang lebih baik pada ukuran file yang sama.';
 
   @override
   String get targetBitrateWideScaleHint =>
@@ -612,7 +614,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Jauh lebih cepat, tetapi butuh sekitar dua kali laju bit untuk kualitas yang sama. Hanya mode laju bit.';
+      'Jauh lebih cepat, tetapi butuh sekitar dua kali bitrate untuk kualitas yang sama. Hanya mode Bitrate.';
 
   @override
   String get hwEncoderHdrHint =>
@@ -620,7 +622,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hwEncoderFallback =>
-      'Encoder perangkat keras gagal — mengonversi dengan encoder perangkat lunak.';
+      'Encoder perangkat keras gagal — video dikonversi dengan encoder perangkat lunak.';
 
   @override
   String hwEncoderContainerHint(String format) {
@@ -629,7 +631,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hwEncoderDisabledForCrf =>
-      'Encoder perangkat keras dimatikan — hanya mendukung mode laju bit.';
+      'Encoder perangkat keras dimatikan — hanya mendukung mode Bitrate.';
 
   @override
   String get resolutionPresetLabel => 'Preset';
@@ -663,7 +665,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fitModeInfoContent =>
-      'Target memiliki rasio aspek yang berbeda dari video.\n\nBilah → seluruh gambar tetap terlihat, bilah hitam mengisi sisanya\nPangkas → bagian tengah dipotong, tepinya hilang\nRegangkan → gambar direntangkan hingga memenuhi bingkai';
+      'Target memiliki rasio aspek yang berbeda dari video.\n\nBilah → seluruh gambar tetap terlihat, bilah hitam mengisi sisanya\nPangkas → bagian tengah tetap terlihat, tepinya dipotong\nRegangkan → gambar direntangkan hingga memenuhi bingkai sehingga proporsinya berubah';
 
   @override
   String get deleteOriginal => 'Hapus video asli';
@@ -680,13 +682,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Permanen: Subtitle digambar pada gambar video. Subtitle terlihat di semua pemutar dan tidak dapat dimatikan nanti. Pada video yang tetap HDR, subtitle dapat terlihat sangat terang.\n\nOpsional: Subtitle ditambahkan sebagai trek terpisah yang dapat diaktifkan atau dinonaktifkan di pemutar. Tidak semua pemutar menampilkannya, dan subtitle sering hilang saat video dibagikan. Tidak tersedia untuk AVI dan MPEG-TS.\n\nMendukung file SRT dan ASS. Format dan posisi ASS dipertahankan sepenuhnya pada “Permanen” dan di file MKV. Format lain hanya mempertahankan sebagian format dan tidak mempertahankan posisi.';
+      'Permanen: Subtitle digambar pada gambar video. Subtitle terlihat di semua pemutar dan tidak dapat dimatikan nanti. Pada video yang tetap HDR, subtitle dapat terlihat sangat terang.\n\nBisa dimatikan: Subtitle ditambahkan sebagai trek terpisah yang dapat diaktifkan atau dinonaktifkan di pemutar. Tidak semua pemutar menampilkannya, dan subtitle sering hilang saat video dibagikan. Tidak tersedia untuk AVI dan MPEG-TS.\n\nMendukung file SRT dan ASS. Pemformatan dan posisi ASS dipertahankan sepenuhnya pada “Permanen” dan di file MKV. Format lain hanya mempertahankan sebagian pemformatan dan tidak mempertahankan posisi.';
 
   @override
   String get subtitleModeBurnIn => 'Permanen';
 
   @override
-  String get subtitleModeTrack => 'Opsional';
+  String get subtitleModeTrack => 'Bisa dimatikan';
 
   @override
   String get subtitleTrackEmpty =>
@@ -744,7 +746,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Pemangkasan dan subtitel hanya tersedia untuk satu video.';
+      'Pemotongan durasi dan subtitle hanya tersedia untuk satu video.';
 
   @override
   String batchUnreadable(int count) {
@@ -819,7 +821,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Ketuk “$selectButton”, pilih kualitas, lalu ketuk “$convertButton”. Semuanya berlangsung langsung di ponsel Anda, video Anda tidak diunggah ke mana pun.';
+    return 'Ketuk “$selectButton”, pilih kualitas, lalu ketuk “$convertButton”. Semuanya berlangsung langsung di ponsel Anda. Video Anda tidak diunggah ke mana pun.';
   }
 
   @override
@@ -856,7 +858,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get presetLabel => 'Preset';
 
   @override
-  String get presetDefault => 'Default';
+  String get presetDefault => 'Bawaan';
 
   @override
   String get presetModified => 'Preset (diubah)';
@@ -903,14 +905,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Subtitle digambar secara permanen ke dalam gambar. Subtitle terlihat di setiap pemutar dan tidak dapat dimatikan nanti.\n\nMendukung file SRT dan ASS. Ukuran teks, posisi, dan subtitle yang dapat diaktifkan atau dinonaktifkan tersedia di Mode Ahli.';
+      'Subtitle digambar secara permanen ke dalam gambar. Subtitle terlihat di setiap pemutar dan tidak dapat dimatikan nanti.\n\nMendukung file SRT dan ASS. “Ukuran teks”, “Posisi”, dan mode subtitle “Bisa dimatikan” tersedia di Mode Ahli.';
 
   @override
   String get streamCopyLabel => 'Asli (salin)';
 
   @override
   String get streamCopyInfoContent =>
-      'Asli (salin) mempertahankan trek apa adanya tanpa encoding ulang. Prosesnya sangat cepat dan tanpa penurunan kualitas, tetapi ukuran file juga tidak mengecil. Format yang tidak mendukung codec dinonaktifkan.';
+      'Asli (salin) mempertahankan trek apa adanya tanpa pengodean ulang. Prosesnya sangat cepat dan tanpa penurunan kualitas, tetapi ukuran file juga tidak mengecil. Format yang tidak mendukung codec dinonaktifkan.';
 
   @override
   String get streamCopyVideoUse =>
@@ -936,6 +938,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String streamCopyBatchHint(int count) {
-    return 'Video yang tidak bisa disalin dan akan di-encode ulang: $count';
+    return 'Video yang tidak bisa disalin dan akan dikodekan ulang: $count';
   }
 }

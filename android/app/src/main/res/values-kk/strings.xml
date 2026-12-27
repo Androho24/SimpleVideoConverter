@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Бейне конвертер</string>
+    <string name="notification_converting">Түрлендірілуде…</string>
+    <string name="notification_done_title">Түрлендіру аяқталды</string>
+    <string name="notification_done_tap">Сақтау не жою үшін түртіңіз</string>
+    <string name="notification_channel_progress">Түрлендіру барысы</string>
+    <string name="notification_channel_done">Түрлендіру аяқталды</string>
+</resources>

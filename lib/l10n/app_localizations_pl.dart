@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get quality480pVeryLow => '480p Bardzo niska';
 
   @override
-  String get quality360pHigh => ' 360p Wysoka';
+  String get quality360pHigh => '360p Wysoka';
 
   @override
   String get quality360pMedium => '360p Średnia';
@@ -294,7 +296,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Orig → Zachowaj FPS źródłowego wideo\n24 → Standard kinowy\n25 → Standard PAL/TV (Europa)\n30 → NTSC/TV, media społecznościowe\n60 → Płynność, gry, sport';
 
   @override
-  String get audioBitrateLabel => 'Szybkość transmisji audio';
+  String get audioBitrateLabel => 'Przepływność audio';
 
   @override
   String get silent => 'Cisza';
@@ -338,7 +340,7 @@ class AppLocalizationsPl extends AppLocalizations {
     String audioCodec,
     String formats,
   ) {
-    return '$videoCodec + $audioCodec obsługują: $formats';
+    return 'Formaty obsługujące $videoCodec + $audioCodec: $formats';
   }
 
   @override
@@ -492,7 +494,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Włącz powiadomienia w ustawieniach konwersji w tle.';
+      'Włącz powiadomienia w Ustawieniach, aby konwertować w tle.';
 
   @override
   String get notificationPermissionOpenSettings => 'Ustawienia';
@@ -529,7 +531,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get encodingModeCrf => 'Jakość (CRF)';
 
   @override
-  String get encodingModeBitrate => 'Szybkość transmisji';
+  String get encodingModeBitrate => 'Przepływność';
 
   @override
   String get audioChannelsLabel => 'Kanały audio';
@@ -613,7 +615,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Znacznie szybszy, ale przy tej samej jakości potrzebuje mniej więcej dwukrotnie wyższej szybkości transmisji. Tylko w trybie szybkości transmisji.';
+      'Znacznie szybszy, ale przy tej samej jakości potrzebuje mniej więcej dwukrotnie wyższej przepływności. Tylko w trybie przepływności.';
 
   @override
   String get hwEncoderHdrHint =>
@@ -630,7 +632,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hwEncoderDisabledForCrf =>
-      'Koder sprzętowy wyłączony — obsługuje tylko tryb szybkości transmisji.';
+      'Koder sprzętowy wyłączony — obsługuje tylko tryb przepływności.';
 
   @override
   String get resolutionPresetLabel => 'Ustawienie wstępne';
@@ -681,7 +683,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Stałe: napisy są rysowane na obrazie wideo. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć. W filmach pozostających w HDR mogą wydawać się bardzo jasne.\n\nOpcjonalne: napisy są dodawane jako osobna ścieżka, którą można włączyć lub wyłączyć w odtwarzaczu. Nie każdy odtwarzacz je pokazuje, a podczas udostępniania filmu często znikają. Niedostępne dla AVI i MPEG-TS.\n\nObsługuje pliki SRT i ASS. Formatowanie i pozycje ASS są w pełni zachowane w trybie „Stałe” i w plikach MKV. Inne formaty zachowują tylko część formatowania i żadnych pozycji.';
+      'Stałe: napisy są rysowane na obrazie wideo. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć. W filmach pozostających w HDR mogą wydawać się bardzo jasne.\n\nOpcjonalne: napisy są dodawane jako osobna ścieżka, którą można włączyć lub wyłączyć w odtwarzaczu. Nie każdy odtwarzacz je pokazuje, a podczas udostępniania filmu często znikają. Niedostępne dla AVI i MPEG-TS.\n\nObsługuje pliki SRT i ASS. Formatowanie i pozycje ASS są w pełni zachowane w trybie „Stałe” i w plikach MKV. Inne formaty zachowują tylko część formatowania i nie zachowują pozycji.';
 
   @override
   String get subtitleModeBurnIn => 'Stałe';

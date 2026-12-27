@@ -221,7 +221,7 @@
   "subtitlePositionTop": "上方",
   "subtitleBackgroundTitle": "灰色背景",
   "batchSummary": "{count} 部影片 · {duration}",
-  "batchOnlySingleHint": "剪輯和字幕僅適用於單一影片。",
+  "batchOnlySingleHint": "修剪和字幕僅適用於單一影片。",
   "batchUnreadable": "部分影片無法讀取，已略過（{count} 部）。",
   "batchTruncated": "僅加入了前 {max} 部影片。",
   "batchRemoveVideo": "移除",

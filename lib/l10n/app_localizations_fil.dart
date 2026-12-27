@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -291,7 +293,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get fpsInfoContent =>
-      'Orih  → Panatilihin ang FPS ng orihinal na video\n24    → Pamantayan sa sine\n25    → Pamantayan ng PAL/TV (Europa)\n30    → NTSC/TV, social media\n60    → Makinis na galaw, gaming, sports';
+      'Orig  → Panatilihin ang FPS ng orihinal na video\n24    → Pamantayan sa sine\n25    → Pamantayan ng PAL/TV (Europa)\n30    → NTSC/TV, social media\n60    → Makinis na galaw, gaming, sports';
 
   @override
   String get audioBitrateLabel => 'Bitrate ng audio';
@@ -315,7 +317,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get av1SlowHint =>
-      'Software encoding lang ang ginagamit ng AV1 at mas mabagal ito kaysa sa H.264/H.265.';
+      'Software encoding lang ang ginagamit ng AV1 at di-hamak na mas mabagal ito kaysa sa H.264/H.265.';
 
   @override
   String get av1HighResHint =>
@@ -458,7 +460,8 @@ class AppLocalizationsFil extends AppLocalizations {
   String get feedbackTitle => 'Feedback at Suporta';
 
   @override
-  String get feedbackSubtitle => 'Magpadala ng mga bug, mungkahi o feedback';
+  String get feedbackSubtitle =>
+      'Mag-ulat ng mga bug o magpadala ng mungkahi o feedback';
 
   @override
   String get feedbackCategoryLabel => 'Kategorya';
@@ -615,7 +618,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Mas mabilis, pero kailangan ng humigit-kumulang doble ng bitrate para sa parehong kalidad. Para lang sa bitrate mode.';
+      'Di-hamak na mas mabilis, pero kailangan ng humigit-kumulang dobleng bitrate para sa parehong kalidad. Para lang sa bitrate mode.';
 
   @override
   String get hwEncoderHdrHint =>
@@ -683,13 +686,13 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Permanente: Isinasama ang mga subtitle sa mismong larawan ng video. Makikita ang mga ito sa lahat ng player at hindi na puwedeng i-off. Sa mga video na nananatiling HDR, maaaring magmukhang napakaliwanag ang mga ito.\n\nOpsyonal: Idinadagdag ang mga subtitle bilang hiwalay na track na puwedeng i-on o i-off sa player. Hindi lahat ng player ay nagpapakita ng mga ito, at madalas na nawawala ang mga ito kapag ibinahagi ang video. Hindi available para sa AVI at MPEG-TS.\n\nSinusuportahan ang mga SRT at ASS file. Ganap na napapanatili ang estilo at mga posisyon ng ASS kapag Permanente ang mode at sa mga MKV file. Sa ibang format, bahagi lang ng estilo ang napapanatili at hindi ang mga posisyon.';
+      'Permanente: Isinasama ang mga subtitle sa mismong larawan ng video. Makikita ang mga ito sa lahat ng player at hindi na puwedeng i-off. Sa mga video na nananatiling HDR, maaaring magmukhang napakaliwanag ang mga ito.\n\nOn/Off: Idinadagdag ang mga subtitle bilang hiwalay na track na puwedeng i-on o i-off sa player. Hindi lahat ng player ay nagpapakita ng mga ito, at madalas na nawawala ang mga ito kapag ibinahagi ang video. Hindi available para sa AVI at MPEG-TS.\n\nSinusuportahan ang mga SRT at ASS file. Ganap na napapanatili ang estilo at mga posisyon ng ASS kapag Permanente ang mode at sa mga MKV file. Sa ibang format, bahagi lang ng estilo ang napapanatili at hindi ang mga posisyon.';
 
   @override
   String get subtitleModeBurnIn => 'Permanente';
 
   @override
-  String get subtitleModeTrack => 'Opsyonal';
+  String get subtitleModeTrack => 'On/Off';
 
   @override
   String get subtitleTrackEmpty =>
@@ -907,7 +910,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Permanenteng isinasama ang mga subtitle sa larawan. Makikita ang mga ito sa bawat player at hindi na maaaring i-off pagkatapos.\n\nSinusuportahan ang mga SRT at ASS file. Nasa Expert Mode ang laki ng teksto, posisyon, at mga subtitle na maaaring i-on o i-off.';
+      'Permanenteng isinasama ang mga subtitle sa larawan. Makikita ang mga ito sa bawat player at hindi na maaaring i-off pagkatapos.\n\nSinusuportahan ang mga SRT at ASS file. Nasa Expert Mode ang “Laki ng teksto”, “Posisyon”, at ang opsyong “On/Off” para sa mga subtitle.';
 
   @override
   String get streamCopyLabel => 'Orihinal (kopya)';

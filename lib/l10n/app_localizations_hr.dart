@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -192,7 +194,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get saveErrorOutOfMemory =>
-      'Nema dovoljno memorije za spremanje ove datoteke. Pokušajte s kraćim isječkom ili nižom kvalitetom.';
+      'Nema dovoljno radne memorije za spremanje ove datoteke. Pokušajte s kraćim isječkom ili nižom kvalitetom.';
 
   @override
   String get conversionDone => 'Gotovo!';
@@ -308,7 +310,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get expertVideoCodecInfoContent =>
-      'H.264 → najbolja kompatibilnost i obično brže kodiranje\nH.265 → manje datoteke uz usporedivu kvalitetu, sporije kodiranje\nVP9 → učinkovit otvoreni kodek za WebM i MKV, sporije softversko kodiranje\nAV1 → moderan kodek za male datoteke, isključivo softversko kodiranje\nXvid → stariji MPEG-4 kodek za AVI i starije reproduktore\n\nIzlazni formati u nastavku omogućuju se prema odabranim videokodecima i audiokodecima.';
+      'H.264 → najbolja kompatibilnost i obično brže kodiranje\nH.265 → manje datoteke uz usporedivu kvalitetu, sporije kodiranje\nVP9 → učinkovit otvoreni kodek za WebM i MKV, sporije softversko kodiranje\nAV1 → moderan kodek za male datoteke, isključivo softversko kodiranje\nXvid → stariji MPEG-4 kodek za AVI i starije reproduktore\n\nIzlazni formati u nastavku omogućuju se prema odabranom videokodeku i audiokodeku.';
 
   @override
   String get xvidLegacyLabel => 'Xvid (stariji)';
@@ -427,7 +429,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get audioOnlyInfoContent =>
-      'Izdvaja samo zvučni zapis iz videozapisa — bez slike.\n\nUobičajeni način rada: MP3 pri 192 kbps.\nStručni način rada: Kodek i brzina prijenosa iz postavki zvuka.\n\nKorisno, primjerice, za spremanje glazbe ili podcasta iz videozapisa.';
+      'Izdvaja samo zvučnu stazu iz videozapisa — bez slike.\n\nUobičajeni način rada: MP3 pri 192 kbps.\nStručni način rada: Kodek i brzina prijenosa iz postavki zvuka.\n\nKorisno, primjerice, za spremanje glazbe ili podcasta iz videozapisa.';
 
   @override
   String get aspectLocked => 'Omjer slike zaključan';
@@ -493,7 +495,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Omogućite obavijesti u postavkama za pretvorbu u pozadini.';
+      'Omogućite obavijesti u izborniku „Postavke” za pretvorbu u pozadini.';
 
   @override
   String get notificationPermissionOpenSettings => 'Postavke';
@@ -530,7 +532,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get encodingModeCrf => 'Kvaliteta (CRF)';
 
   @override
-  String get encodingModeBitrate => 'Bitrate';
+  String get encodingModeBitrate => 'Brzina prijenosa';
 
   @override
   String get audioChannelsLabel => 'Zvučni kanali';
@@ -615,7 +617,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Znatno brži, ali za istu kvalitetu treba otprilike dvostruku brzinu prijenosa. Samo u načinu rada s brzinom prijenosa.';
+      'Znatno brži, ali za istu kvalitetu treba otprilike dvostruku brzinu prijenosa. Samo u načinu rada „Brzina prijenosa”.';
 
   @override
   String get hwEncoderHdrHint =>
@@ -623,7 +625,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get hwEncoderFallback =>
-      'Hardverski koder nije uspio — pretvorba se nastavlja softverskim koderom.';
+      'Hardverski koder nije uspio — pretvorba se ponavlja softverskim koderom.';
 
   @override
   String hwEncoderContainerHint(String format) {
@@ -632,7 +634,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get hwEncoderDisabledForCrf =>
-      'Hardverski koder je isključen — podržava samo način rada s brzinom prijenosa.';
+      'Hardverski koder je isključen — podržava samo način rada „Brzina prijenosa”.';
 
   @override
   String get resolutionPresetLabel => 'Predložak';
@@ -683,13 +685,13 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Trajni: Titlovi postaju dio slike videozapisa. Vidljivi su u svakom reproduktoru i kasnije se ne mogu isključiti. U videozapisima koji ostaju u HDR-u mogu izgledati vrlo svijetlo.\n\nPo izboru: Titlovi se dodaju kao zaseban zapis koji se može uključiti ili isključiti u reproduktoru. Ne prikazuju ih svi reproduktori i često se gube pri dijeljenju videozapisa. Nije dostupno za AVI i MPEG-TS.\n\nPodržane su SRT i ASS datoteke. Oblikovanje i položaji iz ASS datoteka u potpunosti se čuvaju u načinu Trajni i u MKV datotekama. Ostali formati zadržavaju samo dio oblikovanja, bez položaja.';
+      'Trajni: Titlovi postaju dio slike videozapisa. Vidljivi su u svakom reproduktoru i kasnije se ne mogu isključiti. U videozapisima koji ostaju u HDR-u mogu izgledati vrlo svijetlo.\n\nUklj./isklj.: Titlovi se dodaju kao zasebna staza koja se može uključiti ili isključiti u reproduktoru. Ne prikazuju ih svi reproduktori i često se gube pri dijeljenju videozapisa. Nije dostupno za AVI i MPEG-TS.\n\nPodržane su SRT i ASS datoteke. Oblikovanje i položaji iz ASS datoteka u potpunosti se čuvaju u načinu „Trajni” i u MKV datotekama. Ostali formati zadržavaju samo dio oblikovanja, bez položaja.';
 
   @override
   String get subtitleModeBurnIn => 'Trajni';
 
   @override
-  String get subtitleModeTrack => 'Po izboru';
+  String get subtitleModeTrack => 'Uklj./isklj.';
 
   @override
   String get subtitleTrackEmpty =>
@@ -747,7 +749,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Rezanje i titlovi dostupni su samo za jedan videozapis.';
+      'Obrezivanje i titlovi dostupni su samo za jedan videozapis.';
 
   @override
   String batchUnreadable(int count) {
@@ -812,18 +814,18 @@ class AppLocalizationsHr extends AppLocalizations {
   String get batchStatusNoAudio => 'Bez zvuka';
 
   @override
-  String get noAudioTrack => 'Ovaj videozapis nema zvučni zapis.';
+  String get noAudioTrack => 'Ovaj videozapis nema zvučnu stazu.';
 
   @override
   String get batchNoAudioTracks =>
-      'Nijedan od ovih videozapisa nema zvučni zapis.';
+      'Nijedan od ovih videozapisa nema zvučnu stazu.';
 
   @override
   String get welcomeTitle => 'Dobro došli u Pretvarač videa';
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Dodirnite „$selectButton“, odaberite kvalitetu, a zatim „$convertButton“. Sve se odvija izravno na vašem telefonu, a vaši se videozapisi nigdje ne prenose.';
+    return 'Dodirnite „$selectButton“, odaberite kvalitetu, a zatim „$convertButton“. Sve se odvija izravno na vašem telefonu, a vaši se videozapisi nikad ne šalju na poslužitelj.';
   }
 
   @override
@@ -876,7 +878,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Datoteka s titlovima i raspon obrezivanja ne spremaju se.';
+      'Datoteka titlova i raspon obrezivanja ne spremaju se.';
 
   @override
   String get presetNameTaken => 'Taj se naziv već koristi.';
@@ -907,14 +909,14 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Titlovi se trajno ugrađuju u sliku. Vidljivi su u svakom reproduktoru i kasnije se ne mogu isključiti.\n\nPodržane su SRT i ASS datoteke. Veličina teksta, položaj i titlovi koji se mogu uključiti ili isključiti dostupni su u stručnom načinu rada.';
+      'Titlovi se trajno ugrađuju u sliku. Vidljivi su u svakom reproduktoru i kasnije se ne mogu isključiti.\n\nPodržane su SRT i ASS datoteke. Opcije „Veličina teksta”, „Položaj” i „Uklj./isklj.” dostupne su u stručnom načinu rada.';
 
   @override
   String get streamCopyLabel => 'Izvornik (kopiraj)';
 
   @override
   String get streamCopyInfoContent =>
-      'Izvornik (kopiraj) zadržava zapis kakav jest, bez ponovnog kodiranja. Vrlo je brzo i bez gubitka kvalitete, ali datoteka neće biti manja. Formati koji ne podržavaju kodek onemogućeni su.';
+      'Izvornik (kopiraj) zadržava stazu kakva jest, bez ponovnog kodiranja. Vrlo je brzo i bez gubitka kvalitete, ali datoteka neće biti manja. Formati koji ne podržavaju kodek onemogućeni su.';
 
   @override
   String get streamCopyVideoUse =>
@@ -922,24 +924,24 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get streamCopyAudioUse =>
-      'Preporučuje se ako želite pretvoriti samo video, a zvuk ostaviti nepromijenjen.';
+      'Preporučuje se ako želite pretvoriti samo videozapis, a zvuk ostaviti nepromijenjen.';
 
   @override
   String get streamCopyVideoHint =>
-      'Video se kopira bez promjena. Kvaliteta, razlučivost i broj sličica u sekundi ostaju kao u izvorniku.';
+      'Videozapis se kopira bez promjena. Kvaliteta, razlučivost i broj sličica u sekundi ostaju kao u izvorniku.';
 
   @override
   String streamCopyStartHint(String time) {
-    return 'Kopirani video može početi samo na ključnoj sličici. Počet će na $time.';
+    return 'Kopirani videozapis može početi samo na ključnoj sličici. Počet će na $time.';
   }
 
   @override
   String streamCopySubtitlesHint(String format) {
-    return '$format ne može sadržavati titlove kada se video kopira. Odaberite drugi format ili uklonite titlove.';
+    return '$format ne može sadržavati titlove kada se videozapis kopira. Odaberite drugi format ili uklonite titlove.';
   }
 
   @override
   String streamCopyBatchHint(int count) {
-    return 'Videozapisi koji se ne mogu kopirati i bit će ponovno kodirani: $count';
+    return 'Videozapisi koji se ne mogu kopirati i koji će se ponovno kodirati: $count';
   }
 }

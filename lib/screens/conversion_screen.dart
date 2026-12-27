@@ -16,6 +16,7 @@ import 'package:gal/gal.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import '../l10n/app_localizations.dart';
+import '../services/bidi_text.dart';
 import '../services/conversion_job_builder.dart';
 import '../services/conversion_service_manager.dart';
 import '../services/ffmpeg_log.dart';
@@ -582,7 +583,7 @@ class _ConversionScreenState extends State<ConversionScreen>
                     if (!_isDone && _speed > 0) ...[
                       const SizedBox(height: 8),
                       Text(
-                        _buildStatsLine(),
+                        isolateLtr(context, _buildStatsLine()),
                         style: Theme.of(context).textTheme.bodySmall,
                         textAlign: TextAlign.center,
                       ),

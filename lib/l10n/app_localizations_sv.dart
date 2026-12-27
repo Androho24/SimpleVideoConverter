@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -745,7 +747,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Beskärning och undertexter finns bara för en enskild video.';
+      'Trimning och undertexter finns bara för en enskild video.';
 
   @override
   String batchUnreadable(int count) {

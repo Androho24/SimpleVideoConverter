@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../models/batch_video.dart';
 import '../services/batch_planner.dart';
+import '../services/bidi_text.dart';
 
 /// Liste der gewählten Videos einer Batch-Konvertierung, an Stelle von
 /// Vorschau und Trim-Regler.
@@ -73,11 +74,11 @@ class BatchVideoList extends StatelessWidget {
                   dense: true,
                   leading: const Icon(Icons.movie_outlined),
                   title: Text(
-                    video.label,
+                    isolateLtr(context, video.label),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  subtitle: Text(details),
+                  subtitle: Text(isolateLtr(context, details)),
                   trailing: IconButton(
                     key: ValueKey('batch_remove_$index'),
                     icon: const Icon(Icons.close, size: 20),

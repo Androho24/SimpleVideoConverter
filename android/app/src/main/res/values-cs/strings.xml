@@ -3,7 +3,7 @@
     <string name="app_name">Převodník videa</string>
     <string name="notification_converting">Probíhá převod…</string>
     <string name="notification_done_title">Převod dokončen</string>
-    <string name="notification_done_tap">Klepněte sem pro uložení nebo zrušen</string>
+    <string name="notification_done_tap">Klepněte sem, chcete-li video uložit nebo zahodit</string>
     <string name="notification_channel_progress">Průběh převodu</string>
     <string name="notification_channel_done">Převod dokončen</string>
 </resources>

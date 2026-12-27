@@ -76,6 +76,28 @@ void main() {
       expect(SubtitleService.legacyCharsetFor('zh_TW'), 'Big5');
     });
 
+    test('covers the Baltic, Cyrillic and right-to-left languages', () {
+      const expected = {
+        'bs': 'windows-1250',
+        'sq': 'windows-1250',
+        'bg': 'windows-1251',
+        'kk': 'windows-1251',
+        'mk': 'windows-1251',
+        'sr': 'windows-1251',
+        'az': 'windows-1254',
+        'he': 'windows-1255',
+        'ar': 'windows-1256',
+        'fa': 'windows-1256',
+        'ur': 'windows-1256',
+        'et': 'windows-1257',
+        'lt': 'windows-1257',
+        'lv': 'windows-1257',
+      };
+      expected.forEach((code, charset) {
+        expect(SubtitleService.legacyCharsetFor(code), charset, reason: code);
+      });
+    });
+
     test('leaves regional western variants on Windows-1252', () {
       for (final code in [
         'da',

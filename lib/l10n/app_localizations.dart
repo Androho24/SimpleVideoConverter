@@ -1,3 +1,4 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -5,24 +6,41 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_af.dart';
+import 'app_localizations_ar.dart';
+import 'app_localizations_az.dart';
+import 'app_localizations_bg.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_bs.dart';
 import 'app_localizations_cs.dart';
 import 'app_localizations_da.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_et.dart';
+import 'app_localizations_fa.dart';
 import 'app_localizations_fi.dart';
 import 'app_localizations_fil.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_he.dart';
 import 'app_localizations_hi.dart';
 import 'app_localizations_hr.dart';
 import 'app_localizations_hu.dart';
+import 'app_localizations_hy.dart';
 import 'app_localizations_id.dart';
+import 'app_localizations_is.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ja.dart';
+import 'app_localizations_kk.dart';
 import 'app_localizations_ko.dart';
+import 'app_localizations_lt.dart';
+import 'app_localizations_lv.dart';
+import 'app_localizations_mk.dart';
+import 'app_localizations_mr.dart';
 import 'app_localizations_ms.dart';
 import 'app_localizations_nb.dart';
+import 'app_localizations_ne.dart';
 import 'app_localizations_nl.dart';
 import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
@@ -30,10 +48,14 @@ import 'app_localizations_ro.dart';
 import 'app_localizations_ru.dart';
 import 'app_localizations_sk.dart';
 import 'app_localizations_sl.dart';
+import 'app_localizations_sq.dart';
+import 'app_localizations_sr.dart';
 import 'app_localizations_sv.dart';
+import 'app_localizations_sw.dart';
 import 'app_localizations_th.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
 import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
@@ -123,6 +145,12 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('af'),
+    Locale('ar'),
+    Locale('az'),
+    Locale('bg'),
+    Locale('bn'),
+    Locale('bs'),
     Locale('cs'),
     Locale('da'),
     Locale('de'),
@@ -130,18 +158,29 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('es', '419'),
+    Locale('et'),
+    Locale('fa'),
     Locale('fi'),
     Locale('fil'),
     Locale('fr'),
+    Locale('he'),
     Locale('hi'),
     Locale('hr'),
     Locale('hu'),
+    Locale('hy'),
     Locale('id'),
+    Locale('is'),
     Locale('it'),
     Locale('ja'),
+    Locale('kk'),
     Locale('ko'),
+    Locale('lt'),
+    Locale('lv'),
+    Locale('mk'),
+    Locale('mr'),
     Locale('ms'),
     Locale('nb'),
+    Locale('ne'),
     Locale('nl'),
     Locale('pl'),
     Locale('pt'),
@@ -150,10 +189,14 @@ abstract class AppLocalizations {
     Locale('ru'),
     Locale('sk'),
     Locale('sl'),
+    Locale('sq'),
+    Locale('sr'),
     Locale('sv'),
+    Locale('sw'),
     Locale('th'),
     Locale('tr'),
     Locale('uk'),
+    Locale('ur'),
     Locale('vi'),
     Locale('zh'),
     Locale('zh', 'TW'),
@@ -1489,7 +1532,7 @@ abstract class AppLocalizations {
   /// **'{count} videos · {duration}'**
   String batchSummary(int count, String duration);
 
-  /// Batch: Hinweis unter der Videoliste, dass Zuschneiden und Untertitel nur bei einem einzelnen Video gehen
+  /// Batch: Hinweis unter der Videoliste, dass Kürzen (trim) und Untertitel nur bei einem einzelnen Video gehen
   ///
   /// In en, this message translates to:
   /// **'Trimming and subtitles are only available for a single video.'**
@@ -1825,24 +1868,41 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
+    'af',
+    'ar',
+    'az',
+    'bg',
+    'bn',
+    'bs',
     'cs',
     'da',
     'de',
     'el',
     'en',
     'es',
+    'et',
+    'fa',
     'fi',
     'fil',
     'fr',
+    'he',
     'hi',
     'hr',
     'hu',
+    'hy',
     'id',
+    'is',
     'it',
     'ja',
+    'kk',
     'ko',
+    'lt',
+    'lv',
+    'mk',
+    'mr',
     'ms',
     'nb',
+    'ne',
     'nl',
     'pl',
     'pt',
@@ -1850,10 +1910,14 @@ class _AppLocalizationsDelegate
     'ru',
     'sk',
     'sl',
+    'sq',
+    'sr',
     'sv',
+    'sw',
     'th',
     'tr',
     'uk',
+    'ur',
     'vi',
     'zh',
   ].contains(locale.languageCode);
@@ -1893,6 +1957,18 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
 
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'af':
+      return AppLocalizationsAf();
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'az':
+      return AppLocalizationsAz();
+    case 'bg':
+      return AppLocalizationsBg();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'bs':
+      return AppLocalizationsBs();
     case 'cs':
       return AppLocalizationsCs();
     case 'da':
@@ -1905,30 +1981,52 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
+    case 'et':
+      return AppLocalizationsEt();
+    case 'fa':
+      return AppLocalizationsFa();
     case 'fi':
       return AppLocalizationsFi();
     case 'fil':
       return AppLocalizationsFil();
     case 'fr':
       return AppLocalizationsFr();
+    case 'he':
+      return AppLocalizationsHe();
     case 'hi':
       return AppLocalizationsHi();
     case 'hr':
       return AppLocalizationsHr();
     case 'hu':
       return AppLocalizationsHu();
+    case 'hy':
+      return AppLocalizationsHy();
     case 'id':
       return AppLocalizationsId();
+    case 'is':
+      return AppLocalizationsIs();
     case 'it':
       return AppLocalizationsIt();
     case 'ja':
       return AppLocalizationsJa();
+    case 'kk':
+      return AppLocalizationsKk();
     case 'ko':
       return AppLocalizationsKo();
+    case 'lt':
+      return AppLocalizationsLt();
+    case 'lv':
+      return AppLocalizationsLv();
+    case 'mk':
+      return AppLocalizationsMk();
+    case 'mr':
+      return AppLocalizationsMr();
     case 'ms':
       return AppLocalizationsMs();
     case 'nb':
       return AppLocalizationsNb();
+    case 'ne':
+      return AppLocalizationsNe();
     case 'nl':
       return AppLocalizationsNl();
     case 'pl':
@@ -1943,14 +2041,22 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsSk();
     case 'sl':
       return AppLocalizationsSl();
+    case 'sq':
+      return AppLocalizationsSq();
+    case 'sr':
+      return AppLocalizationsSr();
     case 'sv':
       return AppLocalizationsSv();
+    case 'sw':
+      return AppLocalizationsSw();
     case 'th':
       return AppLocalizationsTh();
     case 'tr':
       return AppLocalizationsTr();
     case 'uk':
       return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
     case 'vi':
       return AppLocalizationsVi();
     case 'zh':

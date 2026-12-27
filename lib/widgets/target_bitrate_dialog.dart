@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
+import '../services/bidi_text.dart';
 
 /// Erlaubter Bereich der Ziel-Bitrate in kbps.
 ///
@@ -114,7 +115,7 @@ class _TargetBitrateDialogState extends State<_TargetBitrateDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final hint = l.targetBitrateRangeHint(_rangeLabel);
+    final hint = l.targetBitrateRangeHint(isolateLtr(context, _rangeLabel));
 
     return AlertDialog(
       title: Text(l.targetBitrateLabel),

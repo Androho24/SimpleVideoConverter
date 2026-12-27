@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video-omsetter</string>
+    <string name="notification_converting">Skakel tans om…</string>
+    <string name="notification_done_title">Omskakeling voltooi</string>
+    <string name="notification_done_tap">Tik om te stoor of te verwerp</string>
+    <string name="notification_channel_progress">Omskakelingsvordering</string>
+    <string name="notification_channel_done">Omskakeling voltooi</string>
+</resources>

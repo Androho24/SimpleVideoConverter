@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get quality480pVeryLow => '480p Molto bassa';
 
   @override
-  String get quality360pHigh => ' 360p Alta';
+  String get quality360pHigh => '360p Alta';
 
   @override
   String get quality360pMedium => '360p Media';
@@ -236,7 +238,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkOpenError => 'Impossibile aprire il link.';
 
   @override
-  String get muteTooltip => 'Spiegazione della funzione Muto';
+  String get muteTooltip => 'Spiegazione di «Disattiva audio»';
 
   @override
   String get muteInfoContent =>
@@ -258,11 +260,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '18 → visivamente quasi senza perdita di dati\n23 → Standard (buon equilibrio)\n28 → perdita di qualità visibile\n51 → qualità più bassa\n\nRaccomandazione: 18–28\n\nH.265: 28 produce file molto più piccoli con una qualità leggermente inferiore a quella di H.264 a 23.';
+      '18 → perdita di qualità quasi impercettibile\n23 → Standard (buon equilibrio)\n28 → perdita di qualità visibile\n51 → qualità più bassa\n\nRaccomandazione: 18–28\n\nH.265: 28 produce file molto più piccoli con una qualità leggermente inferiore a quella di H.264 a 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → visivamente quasi senza perdita di dati\n30 → Standard (buon equilibrio)\n38 → perdita di qualità visibile\n63 → qualità più bassa\n\nRaccomandazione: 25–38\n\nVP9 e AV1 usano una scala 0–63: lo stesso numero indica una qualità diversa rispetto a H.264/H.265.';
+      '25 → perdita di qualità quasi impercettibile\n30 → Standard (buon equilibrio)\n38 → perdita di qualità visibile\n63 → qualità più bassa\n\nRaccomandazione: 25–38\n\nVP9 e AV1 usano una scala 0–63: lo stesso numero indica una qualità diversa rispetto a H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Risoluzione';
@@ -360,7 +362,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get resolutionTooltip => 'Spiegazione delle risoluzioni';
 
   @override
-  String get trimArea => 'Area di ritaglio';
+  String get trimArea => 'Intervallo di taglio';
 
   @override
   String trimStartLabel(String time) {
@@ -430,17 +432,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Estrae solo la traccia audio dal video – nessuna immagine.\n\nModalità Normale: MP3 a 192 kbps.\nModalità Esperto: codec e bitrate dalle impostazioni audio.\n\nUtile, ad esempio, per salvare musica o podcast dai video.';
 
   @override
-  String get aspectLocked => 'Formato bloccato';
+  String get aspectLocked => 'Proporzioni bloccate';
 
   @override
-  String get aspectUnlocked => 'Formato libero';
+  String get aspectUnlocked => 'Proporzioni sbloccate';
 
   @override
   String get cpuWarningTitle => 'File di grandi dimensioni';
 
   @override
   String get cpuWarningContent =>
-      'Questo video supera i 5 minuti. Su dispositivi meno recenti, la conversione potrebbe causare un carico eccessivo del processore – è normale.\n\nPuoi semplicemente mettere il cellulare da parte, l\'app continuerà a funzionare in background.';
+      'Questo video supera i 5 minuti. Su dispositivi meno recenti, la conversione potrebbe causare un carico elevato del processore – è normale.\n\nPuoi semplicemente mettere il cellulare da parte, l\'app continuerà a funzionare in background.';
 
   @override
   String get cpuWarningCheckbox => 'Non mostrare più';
@@ -457,7 +459,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get feedbackTitle => 'Feedback e assistenza';
 
   @override
-  String get feedbackSubtitle => 'Segnala bug, miglioramenti o invia feedback';
+  String get feedbackSubtitle =>
+      'Segnala bug, proponi miglioramenti o invia feedback';
 
   @override
   String get feedbackCategoryLabel => 'Categoria';
@@ -492,7 +495,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Attiva le notifiche nelle impostazioni per la conversione in background.';
+      'Attiva le notifiche in «Impostazioni» per la conversione in background.';
 
   @override
   String get notificationPermissionOpenSettings => 'Impostazioni';
@@ -536,7 +539,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'Originale → mantiene la configurazione dei canali della sorgente\nStereo → 2.0 (downmix se necessario)\nMono → 1 canale (file più piccolo)\n5.1 → surround a 6 canali (solo per sorgenti surround)\n\nIl downmixing (ad es. da 5.1 a stereo) è supportato. L\'upmixing non è disponibile.';
+      'Originale → mantiene la configurazione dei canali della sorgente\nStereo → 2.0 (downmix se necessario)\nMono → 1 canale (file più piccolo)\n5.1 → surround a 6 canali (solo per sorgenti surround)\n\nIl downmixing (ad es. 5.1 → Stereo) è supportato. L\'upmixing non è disponibile.';
 
   @override
   String get audioChannelOriginal => 'Originale';
@@ -622,7 +625,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hwEncoderFallback =>
-      'Encoder hardware non riuscito: conversione con l\'encoder software.';
+      'Errore dell\'encoder hardware: conversione con l\'encoder software.';
 
   @override
   String hwEncoderContainerHint(String format) {
@@ -750,7 +753,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String batchUnreadable(int count) {
-    return 'Alcuni video non sono stati letti e sono stati esclusi ($count).';
+    return 'Non è stato possibile leggere alcuni video, che sono stati esclusi ($count).';
   }
 
   @override
@@ -874,7 +877,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Il file dei sottotitoli e l\'area di ritaglio non vengono salvati.';
+      'Il file dei sottotitoli e l\'intervallo di taglio non vengono salvati.';
 
   @override
   String get presetNameTaken => 'Questo nome è già in uso.';

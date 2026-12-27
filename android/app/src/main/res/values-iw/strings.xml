@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ממיר וידאו</string>
+    <string name="notification_converting">מתבצעת המרה…</string>
+    <string name="notification_done_title">ההמרה הושלמה</string>
+    <string name="notification_done_tap">הקישו כדי לשמור או לוותר</string>
+    <string name="notification_channel_progress">התקדמות ההמרה</string>
+    <string name="notification_channel_done">המרה הושלמה</string>
+</resources>

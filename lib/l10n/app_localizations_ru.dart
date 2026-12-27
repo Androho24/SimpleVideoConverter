@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quality480pVeryLow => '480p Очень низкое';
 
   @override
-  String get quality360pHigh => ' 360p Высокое';
+  String get quality360pHigh => '360p Высокое';
 
   @override
   String get quality360pMedium => '360p Среднее';
@@ -142,10 +144,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Конвертированное видео будет удалено и не сохранится.';
 
   @override
-  String get keep => 'Сохранить';
+  String get keep => 'Оставить';
 
   @override
-  String get discard => 'Отклонить';
+  String get discard => 'Отбросить';
 
   @override
   String get save => 'Сохранить';
@@ -291,7 +293,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fpsInfoContent =>
-      'Orig → Сохранить FPS исходного видео\n24 → Киностандарт\n25 → Стандарт PAL/ТВ (Европа)\n30 → NTSC/ТВ, социальные сети\n60 → Плавная прокрутка, игры, спорт';
+      'Orig → Сохранить FPS исходного видео\n24 → Киностандарт\n25 → Стандарт PAL/ТВ (Европа)\n30 → NTSC/ТВ, социальные сети\n60 → Плавное видео, игры, спорт';
 
   @override
   String get audioBitrateLabel => 'Битрейт аудио';
@@ -427,7 +429,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get audioOnlyInfoContent =>
-      'Извлекает из видео только аудиодорожку — без изображения.\n\nОбычный режим: MP3 с битрейтом 192 кбит/с.\nРежим Эксперт: кодек и битрейт из настроек аудио.\n\nПолезно, например, для сохранения музыки или подкастов из видео.';
+      'Извлекает из видео только аудиодорожку — без изображения.\n\nОбычный режим: MP3 с битрейтом 192 кбит/с.\nЭкспертный режим: кодек и битрейт из настроек аудио.\n\nПолезно, например, для сохранения музыки или подкастов из видео.';
 
   @override
   String get aspectLocked => 'Соотношение сторон заблокировано';
@@ -473,7 +475,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get feedbackCategoryFeedback => 'Общие отзывы';
 
   @override
-  String get feedbackMessageHint => 'Опиши свою проблему…';
+  String get feedbackMessageHint => 'Опишите свою проблему…';
 
   @override
   String get feedbackSendButton => 'Отправить';
@@ -493,7 +495,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Включите уведомления в настройках конвертации в фоновом режиме.';
+      'Включите уведомления в настройках, чтобы конвертировать в фоновом режиме.';
 
   @override
   String get notificationPermissionOpenSettings => 'Настройки';
@@ -537,7 +539,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'Оригинал → сохранить расположение каналов источника\nСтерео → 2.0 (даунмикс при необходимости)\nМоно → 1 канал (наименьший размер файла)\n5.1 → 6-канальный объемный звук (только для объемных источников)\n\nДаунмиксинг (например, 5.1 → Стерео) поддерживается. Апмиксинг не предлагается.';
+      'Исходный → сохранить расположение каналов источника\nСтерео → 2.0 (даунмикс при необходимости)\nМоно → 1 канал (наименьший размер файла)\n5.1 → 6-канальный объёмный звук (только для источников с объёмным звуком)\n\nДаунмиксинг (например, 5.1 → Стерео) поддерживается. Апмиксинг не предлагается.';
 
   @override
   String get audioChannelOriginal => 'Исходный';
@@ -659,14 +661,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fitPad => 'Полосы';
 
   @override
-  String get fitCrop => 'Обрезать';
+  String get fitCrop => 'Кадрировать';
 
   @override
   String get fitStretch => 'Растянуть';
 
   @override
   String get fitModeInfoContent =>
-      'У результата другое соотношение сторон, чем у видео.\n\nПолосы → видно всё изображение, остаток заполняют чёрные полосы\nОбрезать → вырезается центр, края теряются\nРастянуть → изображение искажается, чтобы заполнить кадр';
+      'У результата другое соотношение сторон, чем у видео.\n\nПолосы → видно всё изображение, остаток заполняют чёрные полосы\nКадрировать → вырезается центр, края теряются\nРастянуть → изображение искажается, чтобы заполнить кадр';
 
   @override
   String get deleteOriginal => 'Удалить оригинал';
@@ -843,7 +845,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'В галерее нажмите «Поделиться» у видео и выберите «Видео конвертер».';
 
   @override
-  String get welcomeExpertTitle => 'Режим Эксперт';
+  String get welcomeExpertTitle => 'Экспертный режим';
 
   @override
   String get welcomeExpertDescription =>
@@ -906,7 +908,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Субтитры навсегда накладываются на изображение. Они видны в любом плеере, и отключить их потом нельзя.\n\nПоддерживаются файлы SRT и ASS. Размер текста, положение и отключаемые субтитры доступны в режиме «Эксперт».';
+      'Субтитры навсегда накладываются на изображение. Они видны в любом плеере, и отключить их потом нельзя.\n\nПоддерживаются файлы SRT и ASS. Размер текста, положение и отключаемые субтитры доступны в экспертном режиме.';
 
   @override
   String get streamCopyLabel => 'Оригинал (копия)';

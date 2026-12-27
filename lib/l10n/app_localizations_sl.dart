@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -658,14 +660,14 @@ class AppLocalizationsSl extends AppLocalizations {
   String get fitPad => 'Črni robovi';
 
   @override
-  String get fitCrop => 'Obrezovanje';
+  String get fitCrop => 'Izrez';
 
   @override
   String get fitStretch => 'Raztezanje';
 
   @override
   String get fitModeInfoContent =>
-      'Ciljno razmerje stranic se razlikuje od razmerja videoposnetka.\n\nČrni robovi → celotna slika ostane vidna, preostanek zapolnijo črni robovi\nObrezovanje → ohrani se sredinski izrez, robovi se izgubijo\nRaztezanje → slika se popači, da zapolni okvir';
+      'Ciljno razmerje stranic se razlikuje od razmerja videoposnetka.\n\nČrni robovi → celotna slika ostane vidna, preostanek zapolnijo črni robovi\nIzrez → ohrani se sredinski del, robovi se izgubijo\nRaztezanje → slika se popači, da zapolni okvir';
 
   @override
   String get deleteOriginal => 'Izbriši izvirnik';
@@ -811,11 +813,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get batchStatusNoAudio => 'Brez zvoka';
 
   @override
-  String get noAudioTrack => 'Ta videoposnetek nima zvočnega posnetka.';
+  String get noAudioTrack => 'Ta videoposnetek nima zvočne steze.';
 
   @override
   String get batchNoAudioTracks =>
-      'Noben od teh videoposnetkov nima zvočnega posnetka.';
+      'Noben od teh videoposnetkov nima zvočne steze.';
 
   @override
   String get welcomeTitle => 'Dobrodošli v aplikaciji Pretvorba videa';
@@ -847,7 +849,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get welcomeExpertDescription =>
-      'Sami določite kodek, obliko, ločljivost in bitno hitrost ter dodajte podnapise.';
+      'Sami določite kodek, format, ločljivost in bitno hitrost ter dodajte podnapise.';
 
   @override
   String get welcomeOutro => 'Prijetno pretvarjanje!';

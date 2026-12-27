@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ویڈیو کنورٹر</string>
+    <string name="notification_converting">تبدیلی جاری ہے…</string>
+    <string name="notification_done_title">تبدیلی مکمل</string>
+    <string name="notification_done_tap">محفوظ یا ضائع کرنے کے لیے ٹیپ کریں</string>
+    <string name="notification_channel_progress">تبدیلی کی پیش رفت</string>
+    <string name="notification_channel_done">تبدیلی مکمل</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Myndbandabreytir</string>
+    <string name="notification_converting">Umbreyting í gangi…</string>
+    <string name="notification_done_title">Umbreytingu lokið</string>
+    <string name="notification_done_tap">Ýttu til að vista eða farga</string>
+    <string name="notification_channel_progress">Framvinda umbreytingar</string>
+    <string name="notification_channel_done">Umbreytingu lokið</string>
+</resources>

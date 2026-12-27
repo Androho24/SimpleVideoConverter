@@ -76,3 +76,7 @@ session_report_*.md
 /*.webm
 /*.vmaf.json
 /log*.txt
+
+# Übersetzungs-Skripte
+__pycache__/
+/session-reports/translation/

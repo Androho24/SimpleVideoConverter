@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Видео конвертор</string>
+    <string name="notification_converting">Конверзија је у току…</string>
+    <string name="notification_done_title">Конверзија је завршена</string>
+    <string name="notification_done_tap">Додирните да бисте сачували или одбацили датотеку</string>
+    <string name="notification_channel_progress">Напредак конверзије</string>
+    <string name="notification_channel_done">Конверзија је завршена</string>
+</resources>

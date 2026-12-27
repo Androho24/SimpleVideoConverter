@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -257,11 +259,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '18 → σχεδόν χωρίς ορατές απώλειες\n23 → τυπική ποιότητα (καλή ισορροπία)\n28 → ορατή απώλεια ποιότητας\n51 → χαμηλότερη ποιότητα\n\nΠροτεινόμενες τιμές: 18–28\n\nH.265: Το 28 δίνει πολύ μικρότερα αρχεία με λίγο χαμηλότερη ποιότητα από το H.264 στο 23.';
+      '18 → σχεδόν χωρίς ορατές απώλειες\n23 → τυπική ποιότητα (καλή ισορροπία)\n28 → ορατή απώλεια ποιότητας\n51 → η χαμηλότερη ποιότητα\n\nΠροτεινόμενες τιμές: 18–28\n\nH.265: Το 28 δίνει πολύ μικρότερα αρχεία με λίγο χαμηλότερη ποιότητα από το H.264 στο 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → σχεδόν χωρίς ορατές απώλειες\n30 → τυπική ποιότητα (καλή ισορροπία)\n38 → ορατή απώλεια ποιότητας\n63 → χαμηλότερη ποιότητα\n\nΠροτεινόμενες τιμές: 25–38\n\nΤα VP9 και AV1 χρησιμοποιούν κλίμακα 0–63: η ίδια τιμή αντιστοιχεί σε διαφορετική ποιότητα από ό,τι στα H.264/H.265.';
+      '25 → σχεδόν χωρίς ορατές απώλειες\n30 → τυπική ποιότητα (καλή ισορροπία)\n38 → ορατή απώλεια ποιότητας\n63 → η χαμηλότερη ποιότητα\n\nΠροτεινόμενες τιμές: 25–38\n\nΤα VP9 και AV1 χρησιμοποιούν κλίμακα 0–63: η ίδια τιμή αντιστοιχεί σε διαφορετική ποιότητα από ό,τι στα H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Ανάλυση';
@@ -300,7 +302,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get audioBitrateInfoContent =>
-      'Χωρίς ήχο → χωρίς ηχητικό κομμάτι\n64 kbps  → ομιλία, podcast\n96 kbps  → καλή ποιότητα ομιλίας\n128 kbps → τυπική ποιότητα μουσικής\n192 kbps → υψηλή ποιότητα ήχου\n320 kbps → μέγιστη ποιότητα MP3';
+      'Χωρίς ήχο → χωρίς κομμάτι ήχου\n64 kbps  → ομιλία, podcast\n96 kbps  → καλή ποιότητα ομιλίας\n128 kbps → τυπική ποιότητα μουσικής\n192 kbps → υψηλή ποιότητα ήχου\n320 kbps → μέγιστη ποιότητα MP3';
 
   @override
   String get audioCodecLabel => 'Κωδικοποιητής ήχου';
@@ -359,7 +361,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get resolutionTooltip => 'Πληροφορίες για τις αναλύσεις';
 
   @override
-  String get trimArea => 'Εύρος περικοπής';
+  String get trimArea => 'Εύρος κοπής';
 
   @override
   String trimStartLabel(String time) {
@@ -427,7 +429,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get audioOnlyInfoContent =>
-      'Εξάγει μόνο το ηχητικό κομμάτι από το βίντεο — χωρίς εικόνα.\n\nΚανονική λειτουργία: MP3 στα 192 kbps.\nΛειτουργία για προχωρημένους: Κωδικοποιητής και ρυθμός μετάδοσης bit από τις ρυθμίσεις ήχου.\n\nΧρήσιμο, για παράδειγμα, για αποθήκευση μουσικής ή podcast από βίντεο.';
+      'Εξάγει μόνο το κομμάτι ήχου από το βίντεο — χωρίς εικόνα.\n\nΚανονική λειτουργία: MP3 στα 192 kbps.\nΛειτουργία για προχωρημένους: Κωδικοποιητής και ρυθμός μετάδοσης bit από τις ρυθμίσεις ήχου.\n\nΧρήσιμο, για παράδειγμα, για αποθήκευση μουσικής ή podcast από βίντεο.';
 
   @override
   String get aspectLocked => 'Κλειδωμένη αναλογία διαστάσεων';
@@ -537,7 +539,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'Αρχικά → διατήρηση της διάταξης καναλιών της πηγής\nΣτερεοφωνικά → 2.0 (μείωση καναλιών αν χρειάζεται)\nΜονοφωνικά → 1 κανάλι (μικρότερο αρχείο)\n5.1 → πολυκάναλος ήχος 6 καναλιών (μόνο για πηγές με πολυκάναλο ήχο)\n\nΥποστηρίζεται η μείωση καναλιών (π.χ. 5.1 → Στερεοφωνικά). Δεν παρέχεται αύξηση καναλιών.';
+      'Αρχικά → διατήρηση της διάταξης καναλιών της πηγής\nΣτερεοφ. → 2.0 (μείωση καναλιών αν χρειάζεται)\nΜονοφ. → 1 κανάλι (μικρότερο αρχείο)\n5.1 → πολυκάναλος ήχος 6 καναλιών (μόνο για πηγές με πολυκάναλο ήχο)\n\nΥποστηρίζεται η μείωση καναλιών (π.χ. 5.1 → Στερεοφ.). Δεν παρέχεται αύξηση καναλιών.';
 
   @override
   String get audioChannelOriginal => 'Αρχικά';
@@ -615,7 +617,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hwEncoderSubtitle =>
-      'Πολύ ταχύτερος, αλλά χρειάζεται περίπου διπλάσιο ρυθμό μετάδοσης bit για την ίδια ποιότητα. Μόνο με ρύθμιση ρυθμού μετάδοσης bit.';
+      'Πολύ ταχύτερος, αλλά χρειάζεται περίπου διπλάσιο ρυθμό μετάδοσης bit για την ίδια ποιότητα. Μόνο στη λειτουργία «Ρυθμός bit».';
 
   @override
   String get hwEncoderHdrHint =>
@@ -632,10 +634,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hwEncoderDisabledForCrf =>
-      'Ο κωδικοποιητής υλικού απενεργοποιήθηκε — υποστηρίζει μόνο τη ρύθμιση ρυθμού μετάδοσης bit.';
+      'Ο κωδικοποιητής υλικού απενεργοποιήθηκε — υποστηρίζει μόνο τη λειτουργία «Ρυθμός bit».';
 
   @override
-  String get resolutionPresetLabel => 'Προεπιλογή';
+  String get resolutionPresetLabel => 'Προφίλ ανάλυσης';
 
   @override
   String get resolutionOriginal => 'Αρχική';
@@ -748,7 +750,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Η περικοπή και οι υπότιτλοι είναι διαθέσιμοι μόνο για ένα βίντεο.';
+      'Η κοπή και η προσθήκη υποτίτλων είναι διαθέσιμες μόνο για ένα βίντεο.';
 
   @override
   String batchUnreadable(int count) {
@@ -877,7 +879,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Το αρχείο υποτίτλων και το εύρος περικοπής δεν αποθηκεύονται.';
+      'Το αρχείο υποτίτλων και το εύρος κοπής δεν αποθηκεύονται.';
 
   @override
   String get presetNameTaken => 'Αυτό το όνομα χρησιμοποιείται ήδη.';

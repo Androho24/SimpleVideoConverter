@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video çevirici</string>
+    <string name="notification_converting">Çevrilir…</string>
+    <string name="notification_done_title">Çevirmə tamamlandı</string>
+    <string name="notification_done_tap">Yadda saxlamaq və ya silmək üçün toxunun</string>
+    <string name="notification_channel_progress">Çevirmə gedişatı</string>
+    <string name="notification_channel_done">Çevirmə tamamlandı</string>
+</resources>

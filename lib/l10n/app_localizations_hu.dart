@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -127,7 +129,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get cancelConversionContent =>
-      'Az átalakítás eddigi eredménye elvész.';
+      'Az átalakítás eddigi előrehaladása elvész.';
 
   @override
   String get continueConversion => 'Folytatás';
@@ -458,7 +460,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get feedbackSubtitle =>
-      'Hibák, javaslatok vagy visszajelzések küldése';
+      'Hibabejelentések, javaslatok vagy visszajelzések küldése';
 
   @override
   String get feedbackCategoryLabel => 'Kategória';
@@ -556,7 +558,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get targetBitrateInfoContent =>
-      '500 kbps–2 Mbps → erős tömörítés, üzenetküldő alkalmazásokhoz\n4–8 Mbps → szokásos/jó minőség 1080p felbontásnál\n12 Mbps → magas minőség 1080p / alacsony minőség 4K felbontásnál\n20 Mbps → 4K streamingminőség\n\nEgyéni érték: használd a ceruza ikont (500–100000 kbps)\n\nA CRF-től eltérően a minőség jelenetenként változhat. Azonos fájlméret mellett jobb eredményhez használd a CRF-et.';
+      '500 kbps–2 Mbps → erős tömörítés, üzenetküldő alkalmazásokhoz\n4–8 Mbps → szokásos/jó minőség 1080p felbontásnál\n12 Mbps → magas minőség 1080p / alacsony minőség 4K felbontásnál\n20 Mbps → 4K streamingminőség\n\nEgyéni érték: használd a ceruzaikont (500–100000 kbps)\n\nA CRF-től eltérően a minőség jelenetenként változhat. Azonos fájlméret mellett jobb eredményhez használd a CRF-et.';
 
   @override
   String get targetBitrateWideScaleHint =>
@@ -623,7 +625,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get hwEncoderFallback =>
-      'A hardveres kódolás sikertelen — az átalakítás szoftveres kódolóval folytatódik.';
+      'A hardveres kódolás sikertelen — az átalakítás szoftveres kódolóval indul újra.';
 
   @override
   String hwEncoderContainerHint(String format) {
@@ -683,7 +685,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Beégetett: A feliratok végleg a videókép részévé válnak. Minden lejátszóban láthatók, és később nem kapcsolhatók ki. A HDR-ben maradó videókon nagyon fényesnek tűnhetnek.\n\nKapcsolható: A feliratok külön sávként kerülnek a videóba, amelyet a lejátszóban be- és kikapcsolhatsz. Nem minden lejátszó jeleníti meg őket, és a videó megosztásakor gyakran elvesznek. AVI és MPEG-TS esetén nem érhető el.\n\nSRT és ASS fájlokat támogat. Az ASS formázása és pozíciói a Beégetett módban és MKV fájlokban teljesen megmaradnak. Más formátumokban a formázás csak részben marad meg, a pozíciók pedig elvesznek.';
+      'Beégetett: A feliratok végleg a videókép részévé válnak. Minden lejátszóban láthatók, és később nem kapcsolhatók ki. A HDR-ben maradó videókon nagyon fényesnek tűnhetnek.\n\nKapcsolható: A feliratok külön sávként kerülnek a videóba, amelyet a lejátszóban be- és kikapcsolhatsz. Nem minden lejátszó jeleníti meg őket, és a videó megosztásakor gyakran elvesznek. AVI és MPEG-TS esetén nem érhető el.\n\nSRT- és ASS-fájlokat támogat. Az ASS formázása és pozíciói a Beégetett módban és MKV-fájlokban teljesen megmaradnak. Más formátumokban a formázás csak részben marad meg, a pozíciók pedig elvesznek.';
 
   @override
   String get subtitleModeBurnIn => 'Beégetett';
@@ -700,13 +702,13 @@ class AppLocalizationsHu extends AppLocalizations {
       'Előbb fejezd be az aktuális átalakítást, majd oszd meg újra a videót.';
 
   @override
-  String get burnInSubtitlesSelect => 'SRT vagy ASS fájl kiválasztása';
+  String get burnInSubtitlesSelect => 'SRT- vagy ASS-fájl kiválasztása';
 
   @override
   String get burnInSubtitlesRemove => 'Feliratfájl eltávolítása';
 
   @override
-  String get burnInSubtitlesUnsupported => 'Válassz .srt vagy .ass fájlt.';
+  String get burnInSubtitlesUnsupported => 'Válassz .srt- vagy .ass-fájlt.';
 
   @override
   String get burnInSubtitlesInvalid =>
@@ -912,7 +914,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get streamCopyInfoContent =>
-      'Az Eredeti (másolás) változatlanul, újrakódolás nélkül veszi át a sávot. Nagyon gyors és nincs minőségromlás, de a fájl sem lesz kisebb. A kodeket nem támogató formátumok le vannak tiltva.';
+      'Az Eredeti (másolás) változatlanul, újrakódolás nélkül veszi át a sávot. Nagyon gyors, és nincs minőségromlás, de a fájl sem lesz kisebb. A kodeket nem támogató formátumok le vannak tiltva.';
 
   @override
   String get streamCopyVideoUse =>
@@ -938,6 +940,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String streamCopyBatchHint(int count) {
-    return 'Nem másolható, ezért újrakódolt videók: $count';
+    return 'Nem másolható, ezért újrakódolandó videók: $count';
   }
 }

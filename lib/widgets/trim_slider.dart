@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import '../l10n/app_localizations.dart';
 import '../models/video_metadata.dart';
 import '../services/trim_range.dart';
@@ -72,6 +72,7 @@ class TrimSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final textDirection = Directionality.of(context);
     final duration = metadata.durationMs;
     final separator = _decimalSeparator(context);
     String format(int ms) =>
@@ -88,48 +89,63 @@ class TrimSlider extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l.trimArea, style: Theme.of(context).textTheme.titleSmall),
-        RangeSlider(
-          values: RangeValues(trimStart, trimEnd),
-          min: 0.0,
-          max: 1.0,
-          onChanged: isConverting ? null : onChanged,
-        ),
-        Row(
-          children: [
-            Expanded(
-              child: _HandleControls(
-                label: l.trimStartLabel(format(_range.startMs(duration))),
-                hereLabel: l.trimStartHere,
-                earlierTooltip: l.trimNudgeEarlier,
-                laterTooltip: l.trimNudgeLater,
-                enabled: enabled,
-                showHere: canReadPosition,
-                onEarlier: () =>
-                    _apply(_range.nudgeStart(-TrimRange.nudgeStepMs, duration)),
-                onLater: () =>
-                    _apply(_range.nudgeStart(TrimRange.nudgeStepMs, duration)),
-                onHere: () => _setAtPosition(start: true),
-                alignment: CrossAxisAlignment.start,
+        // Eine Zeitachse läuft auch auf Arabisch oder Hebräisch von links
+        // nach rechts, wie im Player. Nur die Texte behalten ihre Richtung.
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Column(
+            children: [
+              RangeSlider(
+                values: RangeValues(trimStart, trimEnd),
+                min: 0.0,
+                max: 1.0,
+                onChanged: isConverting ? null : onChanged,
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _HandleControls(
-                label: l.trimEndLabel(format(_range.endMs(duration))),
-                hereLabel: l.trimEndHere,
-                earlierTooltip: l.trimNudgeEarlier,
-                laterTooltip: l.trimNudgeLater,
-                enabled: enabled,
-                showHere: canReadPosition,
-                onEarlier: () =>
-                    _apply(_range.nudgeEnd(-TrimRange.nudgeStepMs, duration)),
-                onLater: () =>
-                    _apply(_range.nudgeEnd(TrimRange.nudgeStepMs, duration)),
-                onHere: () => _setAtPosition(start: false),
-                alignment: CrossAxisAlignment.end,
+              Row(
+                children: [
+                  Expanded(
+                    child: _HandleControls(
+                      labelDirection: textDirection,
+                      label: l.trimStartLabel(format(_range.startMs(duration))),
+                      hereLabel: l.trimStartHere,
+                      earlierTooltip: l.trimNudgeEarlier,
+                      laterTooltip: l.trimNudgeLater,
+                      enabled: enabled,
+                      showHere: canReadPosition,
+                      onEarlier: () => _apply(
+                        _range.nudgeStart(-TrimRange.nudgeStepMs, duration),
+                      ),
+                      onLater: () => _apply(
+                        _range.nudgeStart(TrimRange.nudgeStepMs, duration),
+                      ),
+                      onHere: () => _setAtPosition(start: true),
+                      alignment: CrossAxisAlignment.start,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _HandleControls(
+                      labelDirection: textDirection,
+                      label: l.trimEndLabel(format(_range.endMs(duration))),
+                      hereLabel: l.trimEndHere,
+                      earlierTooltip: l.trimNudgeEarlier,
+                      laterTooltip: l.trimNudgeLater,
+                      enabled: enabled,
+                      showHere: canReadPosition,
+                      onEarlier: () => _apply(
+                        _range.nudgeEnd(-TrimRange.nudgeStepMs, duration),
+                      ),
+                      onLater: () => _apply(
+                        _range.nudgeEnd(TrimRange.nudgeStepMs, duration),
+                      ),
+                      onHere: () => _setAtPosition(start: false),
+                      alignment: CrossAxisAlignment.end,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         if (showsCopyStart)
           Padding(
@@ -151,6 +167,7 @@ class TrimSlider extends StatelessWidget {
 class _HandleControls extends StatelessWidget {
   const _HandleControls({
     required this.label,
+    required this.labelDirection,
     required this.hereLabel,
     required this.earlierTooltip,
     required this.laterTooltip,
@@ -163,6 +180,7 @@ class _HandleControls extends StatelessWidget {
   });
 
   final String label;
+  final TextDirection labelDirection;
   final String hereLabel;
   final String earlierTooltip;
   final String laterTooltip;
@@ -178,7 +196,12 @@ class _HandleControls extends StatelessWidget {
     return Column(
       crossAxisAlignment: alignment,
       children: [
-        Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(
+          label,
+          textDirection: labelDirection,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         Row(
           mainAxisAlignment: alignment == CrossAxisAlignment.start
               ? MainAxisAlignment.start

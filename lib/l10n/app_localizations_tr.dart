@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get quality480pVeryLow => '480p Çok Düşük';
 
   @override
-  String get quality360pHigh => ' 360p Yüksek';
+  String get quality360pHigh => '360p Yüksek';
 
   @override
   String get quality360pMedium => '360p Orta';
@@ -175,7 +177,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Videolar dönüştürüldükten sonra otomatik olarak kaydedilir.';
 
   @override
-  String get videoCodecTitle => 'Video codec bileşeni';
+  String get videoCodecTitle => 'Video kodeği';
 
   @override
   String get videoCodecSubtitle =>
@@ -186,7 +188,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get videoCodecInfoContent =>
-      'H.264 en iyi uyumluluğu sunar ve genellikle daha hızlı dönüştürülür.\n\nH.265/HEVC, benzer görüntü kalitesinde daha küçük dosyalar oluşturabilir ancak dönüştürme daha uzun sürer. Eski cihazlar veya uygulamalar sonucu oynatamayabilir.\n\nAV1, küçük dosyalar için tasarlanmış modern bir kodektir. Eski cihazlar ve uygulamalar sonucu çoğu zaman oynatamaz.\n\nTüm kodlayıcılar uygulamaya dahildir ve cihazda yüklü codec bileşenlerine bağlı değildir.';
+      'H.264 en iyi uyumluluğu sunar ve genellikle daha hızlı dönüştürülür.\n\nH.265/HEVC, benzer görüntü kalitesinde daha küçük dosyalar oluşturabilir ancak dönüştürme daha uzun sürer. Eski cihazlar veya uygulamalar sonucu oynatamayabilir.\n\nAV1, küçük dosyalar için tasarlanmış modern bir kodektir. Eski cihazlar ve uygulamalar sonucu çoğu zaman oynatamaz.\n\nTüm kodlayıcılar uygulamaya dahildir ve cihazda yüklü kodeklere bağlı değildir.';
 
   @override
   String get saveError =>
@@ -201,7 +203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String conversionProgress(String percent) {
-    return 'Dönüştürme: $percent%';
+    return 'Dönüştürme: %$percent';
   }
 
   @override
@@ -305,7 +307,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sessiz → ses yok\n64 kbps → konuşma, podcast\'ler\n96 kbps → iyi konuşma kalitesi\n128 kbps → standart müzik\n192 kbps → yüksek ses kalitesi\n320 kbps → maksimum MP3 kalitesi';
 
   @override
-  String get audioCodecLabel => 'Ses Kodek';
+  String get audioCodecLabel => 'Ses kodeği';
 
   @override
   String get expertVideoCodecInfoContent =>
@@ -355,13 +357,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p (640×360) → çok küçük dosya,\n örneğin WhatsApp için\n\n480p (854×480) → Standart Çözünürlük (SD)\n\n720p (1280×720) → HD, mobil cihazlar için uygun\n\n1080p (1920×1080) → Full HD, YouTube ve TV için standart\n\nYüksek/Orta/Düşük, aynı çözünürlükte kaliteyi tanımlar — daha yüksek = daha büyük dosya.';
+      '360p (640×360) → çok küçük dosya,\nörneğin WhatsApp için\n\n480p (854×480) → Standart Çözünürlük (SD)\n\n720p (1280×720) → HD, mobil cihazlar için uygun\n\n1080p (1920×1080) → Full HD,\nYouTube ve TV için standart\n\nYüksek/Orta/Düşük, aynı çözünürlükte kaliteyi tanımlar — daha yüksek = daha büyük dosya.';
 
   @override
   String get resolutionTooltip => 'Çözünürlükler hakkında açıklama';
 
   @override
-  String get trimArea => 'Kırpma alanı';
+  String get trimArea => 'Kesme aralığı';
 
   @override
   String trimStartLabel(String time) {
@@ -403,7 +405,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get removeAdsActiveTitle => 'Reklamsız ✓';
 
   @override
-  String get removeAdsActiveSubtitle => 'Desteğin için teşekkürler!';
+  String get removeAdsActiveSubtitle => 'Desteğiniz için teşekkürler!';
 
   @override
   String get restorePurchasesTitle => 'Satın almayı geri yükle';
@@ -442,7 +444,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Bu video 5 dakikadan uzun. Eski cihazlarda dönüştürme işlemi işlemci yükünü artırabilir – bu normaldir.\n\nTelefonu bir kenara bırakabilirsin, uygulama arka planda çalışmaya devam eder.';
+      'Bu video 5 dakikadan uzun. Eski cihazlarda dönüştürme işlemi işlemci yükünü artırabilir – bu normaldir.\n\nTelefonu bir kenara bırakabilirsiniz, uygulama arka planda çalışmaya devam eder.';
 
   @override
   String get cpuWarningCheckbox => 'Bir daha gösterme';
@@ -452,7 +454,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String storageWarningContent(String available, String required) {
-    return 'Cihazında sadece $available MB boş alan kaldı. Dönüştürme işlemi için yaklaşık $required MB gereklidir. Lütfen önce depolama alanını boşalt.';
+    return 'Cihazınızda sadece $available MB boş alan kaldı. Dönüştürme işlemi için yaklaşık $required MB gereklidir. Lütfen önce depolama alanını boşaltın.';
   }
 
   @override
@@ -495,7 +497,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Arka planda dönüştürme ayarlarından bildirimleri etkinleştirin.';
+      'Arka planda dönüştürme için Ayarlar\'dan bildirimleri etkinleştirin.';
 
   @override
   String get notificationPermissionOpenSettings => 'Ayarlar';
@@ -571,7 +573,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get proHintBody =>
-      'Tek seferlik bir satın alma ile uygulamadaki reklamları kalıcı olarak kaldırabilirsin.';
+      'Tek seferlik bir satın alma ile uygulamadaki reklamları kalıcı olarak kaldırabilirsiniz.';
 
   @override
   String get proHintLater => 'Daha sonra';
@@ -627,7 +629,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String hwEncoderContainerHint(String format) {
-    return 'Donanım kodlayıcı $format biçimini desteklemiyor — bu biçim yazılım kodlayıcıyla dönüştürülecek.';
+    return 'Donanım kodlayıcı $format formatını desteklemiyor — bu format yazılım kodlayıcıyla dönüştürülecek.';
   }
 
   @override
@@ -644,7 +646,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resolutionCustom => 'Özel';
 
   @override
-  String get aspectRatioLabel => 'En-boy oranı';
+  String get aspectRatioLabel => 'En boy oranı';
 
   @override
   String get aspectOriginal => 'Orijinal';
@@ -666,7 +668,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fitModeInfoContent =>
-      'Hedefin en-boy oranı videodan farklı.\n\nŞeritler → görüntünün tamamı görünür, kalan alanı siyah şeritler doldurur\nKırp → ortası kesilir, kenarlar kaybolur\nUzat → görüntü çerçeveyi dolduracak şekilde bozulur';
+      'Hedefin en boy oranı videodan farklı.\n\nŞeritler → görüntünün tamamı görünür, kalan alanı siyah şeritler doldurur\nKırp → ortası kesilir, kenarlar kaybolur\nUzat → görüntü çerçeveyi dolduracak şekilde bozulur';
 
   @override
   String get deleteOriginal => 'Orijinali sil';
@@ -683,7 +685,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Kalıcı: Altyazılar video görüntüsüne işlenir. Her oynatıcıda görünür ve daha sonra kapatılamaz. HDR olarak kalan videolarda çok parlak görünebilir.\n\nAçılabilir: Altyazılar, oynatıcıda açılıp kapatılabilen ayrı bir parça olarak eklenir. Her oynatıcı bunları göstermez ve video paylaşılırken çoğu zaman kaybolur. AVI ve MPEG-TS için kullanılamaz.\n\nSRT ve ASS dosyalarını destekler. ASS biçimlendirmesi ve konumları “Kalıcı” seçeneğinde ve MKV dosyalarında tamamen korunur. Diğer biçimler biçimlendirmenin yalnızca bir kısmını korur, konumları korumaz.';
+      'Kalıcı: Altyazılar video görüntüsüne işlenir. Her oynatıcıda görünür ve daha sonra kapatılamaz. HDR olarak kalan videolarda çok parlak görünebilir.\n\nAçılabilir: Altyazılar, oynatıcıda açılıp kapatılabilen ayrı bir parça olarak eklenir. Her oynatıcı bunları göstermez ve video paylaşılırken çoğu zaman kaybolur. AVI ve MPEG-TS için kullanılamaz.\n\nSRT ve ASS dosyalarını destekler. ASS biçimlendirmesi ve konumları “Kalıcı” seçeneğinde ve MKV dosyalarında tamamen korunur. Diğer formatlar biçimlendirmenin yalnızca bir kısmını korur, konumları korumaz.';
 
   @override
   String get subtitleModeBurnIn => 'Kalıcı';
@@ -747,7 +749,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Kırpma ve altyazılar yalnızca tek bir video için kullanılabilir.';
+      'Kesme ve altyazılar yalnızca tek bir video için kullanılabilir.';
 
   @override
   String batchUnreadable(int count) {
@@ -817,36 +819,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get batchNoAudioTracks => 'Bu videoların hiçbirinde ses parçası yok.';
 
   @override
-  String get welcomeTitle => 'Video Dönüştürücü\'ye hoş geldin';
+  String get welcomeTitle => 'Video Dönüştürücü\'ye hoş geldiniz';
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return '“$selectButton” düğmesine dokun, kaliteyi seç, sonra “$convertButton” düğmesine dokun. Her şey doğrudan telefonunda gerçekleşir, videoların hiçbir yere yüklenmez.';
+    return '“$selectButton” düğmesine dokunun, kaliteyi seçin, sonra “$convertButton” düğmesine dokunun. Her şey doğrudan telefonunuzda gerçekleşir, videolarınız hiçbir yere yüklenmez.';
   }
 
   @override
-  String get welcomeDiscover => 'Daha fazla olanağı keşfet';
+  String get welcomeDiscover => 'Daha fazla olanağı keşfedin';
 
   @override
   String get welcomeBatchTitle => 'Aynı anda birden fazla video';
 
   @override
   String get welcomeBatchDescription =>
-      'Seçim ekranında birden fazla video işaretle. Hepsi aynı ayarlarla sırayla dönüştürülür.';
+      'Seçim ekranında birden fazla video işaretleyin. Hepsi aynı ayarlarla sırayla dönüştürülür.';
 
   @override
   String get welcomeShareTitle => 'Doğrudan galeriden';
 
   @override
   String get welcomeShareDescription =>
-      'Galeride bir videoda “Paylaş” seçeneğine dokun ve “Video Dönüştürücü”yü seç.';
+      'Galeride bir videoda “Paylaş” seçeneğine dokunun ve “Video Dönüştürücü”yü seçin.';
 
   @override
   String get welcomeExpertTitle => 'Uzman Mod';
 
   @override
   String get welcomeExpertDescription =>
-      'Kodeği, biçimi, çözünürlüğü ve bit hızını kendin belirle, altyazı ekle.';
+      'Kodeği, formatı, çözünürlüğü ve bit hızını kendiniz belirleyin, altyazı ekleyin.';
 
   @override
   String get welcomeOutro => 'Keyifli dönüştürmeler!';
@@ -873,7 +875,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get presetName => 'Ad';
 
   @override
-  String get presetSaveHint => 'Altyazı dosyası ve kırpma alanı kaydedilmez.';
+  String get presetSaveHint => 'Altyazı dosyası ve kesme aralığı kaydedilmez.';
 
   @override
   String get presetNameTaken => 'Bu ad zaten kullanılıyor.';
@@ -911,7 +913,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get streamCopyInfoContent =>
-      'Orijinal (kopyala), parçayı yeniden kodlamadan olduğu gibi korur. Çok hızlıdır ve kalite kaybı olmaz, ancak dosya da küçülmez. Kodeği desteklemeyen biçimler devre dışıdır.';
+      'Orijinal (kopyala), parçayı yeniden kodlamadan olduğu gibi korur. Çok hızlıdır ve kalite kaybı olmaz, ancak dosya da küçülmez. Kodeği desteklemeyen formatlar devre dışıdır.';
 
   @override
   String get streamCopyVideoUse =>
@@ -932,7 +934,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String streamCopySubtitlesHint(String format) {
-    return 'Video kopyalanırken $format altyazı içeremez. Başka bir biçim seçin veya altyazıları kaldırın.';
+    return 'Video kopyalanırken $format altyazı içeremez. Başka bir format seçin veya altyazıları kaldırın.';
   }
 
   @override

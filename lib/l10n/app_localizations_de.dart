@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -482,7 +484,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notificationPermissionContent =>
-      'Erlaube Benachrichtigungen, damit die Konvertierung weiterlaufen kann während du andere Apps nutzt. Ohne diese Berechtigung muss die App geöffnet bleiben.';
+      'Erlaube Benachrichtigungen, damit die Konvertierung weiterlaufen kann, während du andere Apps nutzt. Ohne diese Berechtigung muss die App geöffnet bleiben.';
 
   @override
   String get notificationPermissionNotNow => 'Nicht jetzt';
@@ -663,7 +665,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fitModeInfoContent =>
-      'Das Ziel hat ein anderes Seitenverhältnis als das Video.\n\nBalken → das ganze Bild bleibt sichtbar, schwarze Balken füllen den Rest\nZuschneiden → die Bildmitte wird ausgeschnitten, die Ränder fallen weg\nStrecken → das Bild wird verzerrt, bis es den Rahmen füllt';
+      'Das Ziel hat ein anderes Seitenverhältnis als das Video.\n\nBalken → das ganze Bild bleibt sichtbar, schwarze Balken füllen den Rest\nZuschneiden → die Bildmitte bleibt sichtbar, die Ränder fallen weg\nStrecken → das Bild wird verzerrt, bis es den Rahmen füllt';
 
   @override
   String get deleteOriginal => 'Original löschen';
@@ -746,7 +748,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Zuschneiden und Untertitel gibt es nur bei einem einzelnen Video.';
+      'Kürzen und Untertitel gibt es nur bei einem einzelnen Video.';
 
   @override
   String batchUnreadable(int count) {

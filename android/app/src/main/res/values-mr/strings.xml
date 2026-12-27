@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">व्हिडिओ कन्व्हर्टर</string>
+    <string name="notification_converting">रूपांतरण सुरू आहे…</string>
+    <string name="notification_done_title">रूपांतरण पूर्ण झाले</string>
+    <string name="notification_done_tap">जतन करण्यासाठी किंवा काढून टाकण्यासाठी टॅप करा</string>
+    <string name="notification_channel_progress">रूपांतरण प्रगती</string>
+    <string name="notification_channel_done">रूपांतरण पूर्ण</string>
+</resources>

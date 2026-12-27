@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -359,7 +361,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get resolutionTooltip => 'Penerangan resolusi';
 
   @override
-  String get trimArea => 'Julat pangkasan';
+  String get trimArea => 'Julat pemotongan';
 
   @override
   String trimStartLabel(String time) {
@@ -744,7 +746,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Pemangkasan dan sari kata hanya tersedia untuk satu video.';
+      'Pemotongan dan sari kata hanya tersedia untuk satu video.';
 
   @override
   String batchUnreadable(int count) {
@@ -872,7 +874,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Fail sari kata dan julat pangkasan tidak disimpan.';
+      'Fail sari kata dan julat pemotongan tidak disimpan.';
 
   @override
   String get presetNameTaken => 'Nama ini sudah digunakan.';

@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -9,7 +11,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get qualityLabel => '品質';
+  String get qualityLabel => '画質';
 
   @override
   String get quality2160pHigh => '2160p 高画質';
@@ -168,7 +170,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get autoSaveSubtitle => '動画は変換後に自動的に保存されます。';
 
   @override
-  String get videoCodecTitle => '動画コーデック';
+  String get videoCodecTitle => '映像コーデック';
 
   @override
   String get videoCodecSubtitle => '通常モードの動画変換に使用するコーデック';
@@ -185,7 +187,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get saveErrorOutOfMemory =>
-      '保存するのに十分なメモリがありません。より短いクリップか、画質を下げてみてください。';
+      '保存するのに十分なメモリがありません。より短いクリップを使うか、品質を下げてみてください。';
 
   @override
   String get conversionDone => '完了！';
@@ -243,18 +245,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get convertButton => '変換';
 
   @override
-  String get crfLabel => '動画画質（CRF）';
+  String get crfLabel => '動画の画質（CRF）';
 
   @override
-  String get crfInfoTitle => 'CRF — 映像品質';
+  String get crfInfoTitle => 'CRF — 動画の画質';
 
   @override
   String get crfInfoContent =>
-      '18 → 視覚的にはほぼロスレス\n23 → 標準（バランスが良い）\n28 → 画質の低下が目立つ\n51 → 最低品質\n\n推奨：18～28\n\nH.265：28にすると、H.264の23より画質はやや下がりますが、ファイルは大幅に小さくなります。';
+      '18 → 視覚的にはほぼロスレス\n23 → 標準（バランスが良い）\n28 → 画質の低下が目立つ\n51 → 最低画質\n\n推奨：18～28\n\nH.265：28にすると、H.264の23より画質はやや下がりますが、ファイルは大幅に小さくなります。';
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → 視覚的にはほぼロスレス\n30 → 標準（バランスが良い）\n38 → 画質の低下が目立つ\n63 → 最低品質\n\n推奨：25～38\n\nVP9とAV1は0～63のスケールを使用します。同じ数値でもH.264/H.265とは品質が異なります。';
+      '25 → 視覚的にはほぼロスレス\n30 → 標準（バランスが良い）\n38 → 画質の低下が目立つ\n63 → 最低画質\n\n推奨：25～38\n\nVP9とAV1は0～63のスケールを使用します。同じ数値でもH.264/H.265とは画質が異なります。';
 
   @override
   String get resolutionLabel => '解像度';
@@ -264,7 +266,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get resolutionInfoContent =>
-      '3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — フルHD\n1280 ×  720 — HD\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\nヒント：一方の欄を空白にすると、もう一方の値が比例して計算されます。';
+      '3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — Full HD\n1280 ×  720 — HD\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\nヒント：一方の欄を空白にすると、もう一方の値が比例して計算されます。';
 
   @override
   String get widthLabel => '幅';
@@ -293,14 +295,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get audioBitrateInfoContent =>
-      '無音    → 音声なし\n64 kbps  → 音声、ポッドキャスト\n96 kbps  → 良好な音声品質\n128 kbps → 標準的な音楽\n192 kbps → 高音質\n320 kbps → MP3の最高音質';
+      '無音    → 音声なし\n64 kbps  → 話し声、ポッドキャスト\n96 kbps  → 話し声向けの良好な音質\n128 kbps → 標準的な音楽\n192 kbps → 高音質\n320 kbps → MP3の最高音質';
 
   @override
-  String get audioCodecLabel => 'オーディオコーデック';
+  String get audioCodecLabel => '音声コーデック';
 
   @override
   String get expertVideoCodecInfoContent =>
-      'H.264 → 互換性が最も高く、通常は高速\nH.265 → 同等品質でファイルが小さいが低速\nVP9 → WebMとMKV向けの高効率なオープンコーデック。ソフトウェアエンコードは低速\nAV1 → 小さなファイル向けの新しいコーデック、ソフトウェアエンコードのみ\nXvid → AVIや古いプレーヤー向けの旧式MPEG-4コーデック\n\n利用できる出力形式は、選択した映像・音声コーデックに応じて変わります。';
+      'H.264 → 互換性が最も高く、通常は高速\nH.265 → 同等の画質でファイルが小さいが低速\nVP9 → WebMとMKV向けの高効率なオープンコーデック。ソフトウェアエンコードは低速\nAV1 → 小さなファイル向けの新しいコーデック、ソフトウェアエンコードのみ\nXvid → AVIや古いプレーヤー向けの旧式MPEG-4コーデック\n\n利用できる出力形式は、選択した映像・音声コーデックに応じて変わります。';
 
   @override
   String get xvidLegacyLabel => 'Xvid（レガシー）';
@@ -313,14 +315,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get audioCodecInfoContent =>
-      'AAC → MP4の標準、最高の互換性\nMP3 → 広く使われる旧式コーデック\nOpus → 最新で高効率、WebMとMKVに最適\nAC3 → Dolby Digital、サラウンド音源（3チャンネル以上）のみ\nVorbis → WebMとMKV向けのオープンコーデック\n\n互換性のない出力形式は自動的に無効になります。';
+      'AAC → MP4の標準、最高の互換性\nMP3 → 広く使われる旧式コーデック\nOpus → 新しく高効率、WebMとMKVに最適\nAC3 → Dolby Digital、サラウンド音源（3チャンネル以上）のみ\nVorbis → WebMとMKV向けのオープンコーデック\n\n互換性のない出力形式は自動的に無効になります。';
 
   @override
   String get outputFormatLabel => '出力形式';
 
   @override
   String get outputFormatInfoContent =>
-      'MP4 → 汎用、最高の互換性\nMKV → 提供する全コーデックに対応する柔軟なコンテナ\nMOV → Apple/QuickTimeワークフロー\nAVI → Xvidを使うレガシー形式\nMPEG-TS → テレビ・配信用トランスポートストリーム\nWebM → VP9とOpusまたはVorbisを使う最新Web形式\n\n互換性のない形式は薄く表示されます。選択すると、既定の映像コーデックと、必要に応じて対応する音声コーデックが自動的に設定されます。';
+      'MP4 → 汎用、最高の互換性\nMKV → 提供する全コーデックに対応する柔軟なコンテナ\nMOV → Apple/QuickTimeワークフロー\nAVI → Xvidを使うレガシー形式\nMPEG-TS → テレビ・配信用トランスポートストリーム\nWebM → VP9にOpusまたはVorbisを組み合わせる新しいWeb形式\n\n互換性のない形式は薄く表示されます。選択すると、既定の映像コーデックと、必要に応じて対応する音声コーデックが自動的に設定されます。';
 
   @override
   String compatibleFormatsHint(
@@ -344,13 +346,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p  (640×360)   → ファイルサイズが非常に小さい、\n（例：WhatsApp用） \n \n 480p  (854×480)   → 標準画質（SD）\n \n 720p  (1280×720)  → HD、モバイル端末に適しています \n \n 1080p (1920×1080) → フルHD、\n                          YouTubeやテレビの標準画質 \n \n 「高」「中」「低」は、同じ解像度における画質レベルを表します。数値が高いほどファイルサイズが大きくなります。';
+      '360p  (640×360)   → ファイルサイズが非常に小さい、\n（例：WhatsApp用） \n \n 480p  (854×480)   → 標準画質（SD）\n \n 720p  (1280×720)  → HD、モバイル端末に適しています \n \n 1080p (1920×1080) → Full HD、\n                          YouTubeやテレビの標準画質 \n \n 「高画質」「中画質」「低画質」は、同じ解像度における画質レベルを表します。画質が高いほどファイルサイズが大きくなります。';
 
   @override
   String get resolutionTooltip => '解像度の解説';
 
   @override
-  String get trimArea => 'トリム範囲';
+  String get trimArea => 'トリミング範囲';
 
   @override
   String trimStartLabel(String time) {
@@ -423,14 +425,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aspectLocked => 'アスペクト比がロックされています';
 
   @override
-  String get aspectUnlocked => 'アスペクト比のロック解除';
+  String get aspectUnlocked => 'アスペクト比はロックされていません';
 
   @override
   String get cpuWarningTitle => '大規模なファイル';
 
   @override
   String get cpuWarningContent =>
-      'この動画は5分以上あります。古い端末では、変換中にプロセッサの使用率が上昇することがありますが、これは正常な現象です。\n \n スマートフォンを横に置いておけば、アプリはバックグラウンドで動作し続けます。';
+      'この動画は5分を超えています。古い端末では、変換中にプロセッサの使用率が上昇することがありますが、これは正常な現象です。\n \n スマートフォンを横に置いておけば、アプリはバックグラウンドで動作し続けます。';
 
   @override
   String get cpuWarningCheckbox => '表示しない';
@@ -514,7 +516,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get encodingModeLabel => 'エンコーディングモード';
 
   @override
-  String get encodingModeCrf => '品質（CRF）';
+  String get encodingModeCrf => '画質（CRF）';
 
   @override
   String get encodingModeBitrate => 'ビットレート';
@@ -563,10 +565,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get restoreError =>
-      '購入履歴を復元できませんでした。現在、Playストアに接続できません。しばらくしてからもう一度お試しください。';
+      '購入を復元できませんでした。現在、Play Storeに接続できません。しばらくしてからもう一度お試しください。';
 
   @override
-  String get restoreNoPurchases => '過去の購入履歴は見つかりませんでした。';
+  String get restoreNoPurchases => '過去の購入は見つかりませんでした。';
 
   @override
   String get hdrCodecSwitched => 'HDR動画を検出しました。色を維持するため、この動画ではH.265を使用します。';
@@ -672,7 +674,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get subtitleModeTrack => '切替可能';
 
   @override
-  String get subtitleTrackEmpty => '動画の選択した範囲に字幕はありません。';
+  String get subtitleTrackEmpty => '動画の選択範囲に字幕はありません。';
 
   @override
   String get sharedVideoBusy => '現在の変換が終わってから、もう一度動画を共有してください。';
@@ -735,14 +737,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get batchRemoveVideo => '削除';
+  String get batchRemoveVideo => '一覧から外す';
 
   @override
   String get batchAudioFolderTitle => '音声ファイルを保存';
 
   @override
   String get batchAudioFolderContent =>
-      '音声ファイルの保存先フォルダを選んでください。このまとめ変換のファイルはすべてそこに保存されます。';
+      '音声ファイルの保存先フォルダを選んでください。この一括変換のファイルはすべてそこに保存されます。';
 
   @override
   String get batchChooseFolder => 'フォルダを選択';
@@ -845,7 +847,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get presetName => '名前';
 
   @override
-  String get presetSaveHint => '字幕ファイルとトリム範囲は保存されません。';
+  String get presetSaveHint => '字幕ファイルとトリミング範囲は保存されません。';
 
   @override
   String get presetNameTaken => 'この名前はすでに使われています。';

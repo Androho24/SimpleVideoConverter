@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -801,14 +803,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đã chuyển các bản gốc vào thùng rác — bạn có thể khôi phục từ đó.';
 
   @override
-  String get batchStatusNoAudio => 'Không có âm thanh';
+  String get batchStatusNoAudio => 'Không âm thanh';
 
   @override
-  String get noAudioTrack => 'Video này không có bản âm thanh.';
+  String get noAudioTrack => 'Video này không có luồng âm thanh.';
 
   @override
   String get batchNoAudioTracks =>
-      'Không video nào trong số này có bản âm thanh.';
+      'Không video nào trong số này có luồng âm thanh.';
 
   @override
   String get welcomeTitle => 'Chào mừng bạn đến với Chuyển đổi video';

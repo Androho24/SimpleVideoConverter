@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -351,7 +353,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get resolutionTooltip => '해상도 안내';
 
   @override
-  String get trimArea => '자르기 범위';
+  String get trimArea => '트리밍 범위';
 
   @override
   String trimStartLabel(String time) {
@@ -525,7 +527,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      '원본 → 원본 채널 구성 유지\n스테레오 → 2.0 (필요시 다운믹스)\n모노 → 1채널 (가장 작은 파일)\n5.1 → 6채널 서라운드 (서라운드 원본만 해당)\n\n다운믹스 (예: 5.1 → 스테레오)를 지원합니다. 업믹스는 제공하지 않습니다.';
+      '원본 → 원본 채널 구성 유지\n스테레오 → 2.0 (필요 시 다운믹스)\n모노 → 1채널 (가장 작은 파일)\n5.1 → 6채널 서라운드 (서라운드 원본만 해당)\n\n다운믹스 (예: 5.1 → 스테레오)를 지원합니다. 업믹스는 제공하지 않습니다.';
 
   @override
   String get audioChannelOriginal => '원본';
@@ -724,7 +726,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get batchOnlySingleHint => '자르기와 자막은 동영상 하나일 때만 사용할 수 있습니다.';
+  String get batchOnlySingleHint => '트리밍과 자막은 동영상 하나일 때만 사용할 수 있습니다.';
 
   @override
   String batchUnreadable(int count) {
@@ -849,7 +851,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get presetName => '이름';
 
   @override
-  String get presetSaveHint => '자막 파일과 자르기 범위는 저장되지 않습니다.';
+  String get presetSaveHint => '자막 파일과 트리밍 범위는 저장되지 않습니다.';
 
   @override
   String get presetNameTaken => '이미 사용 중인 이름입니다.';
@@ -880,7 +882,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      '자막이 영상에 영구적으로 새겨집니다. 모든 플레이어에서 표시되며 나중에 끌 수 없습니다.\n\nSRT 및 ASS 파일을 지원합니다. 글자 크기, 위치, 켜고 끌 수 있는 자막은 전문가 모드에서 사용할 수 있습니다.';
+      '자막이 영상에 영구적으로 새겨집니다. 모든 플레이어에서 표시되며 나중에 끌 수 없습니다.\n\nSRT 및 ASS 파일을 지원합니다. 글자 크기, 위치, 전환 가능한 자막은 전문가 모드에서 사용할 수 있습니다.';
 
   @override
   String get streamCopyLabel => '원본 (복사)';

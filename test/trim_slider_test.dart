@@ -108,6 +108,30 @@ void main() {
     expect(changes.single.end * 60000, closeTo(5000, 0.5));
   });
 
+  testWidgets('keeps the time axis left to right in Arabic', (tester) async {
+    final changes = await pumpSlider(
+      tester,
+      locale: const Locale('ar'),
+      readPositionMs: () async => 20000,
+    );
+    // Links auf der Achse liegt der Anfang, der Tipp dort bewegt ihn.
+    final slider = tester.getRect(find.byType(RangeSlider));
+    await tester.tapAt(slider.centerLeft + const Offset(40, 0));
+    await tester.pump();
+    expect(changes.single.start, lessThan(0.25));
+    expect(changes.single.end, 0.75);
+    // Der linke Scheren-Knopf setzt den Anfang.
+    final scissors = find.byIcon(Icons.content_cut);
+    expect(
+      tester.getCenter(scissors.first).dx,
+      lessThan(tester.getCenter(scissors.last).dx),
+    );
+    expect(
+      Directionality.of(tester.element(find.byType(TrimSlider))),
+      TextDirection.rtl,
+    );
+  });
+
   testWidgets('fits 320 dp in every app language', (tester) async {
     for (final locale in AppLocalizations.supportedLocales) {
       await pumpSlider(

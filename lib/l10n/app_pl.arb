@@ -24,7 +24,7 @@
   "quality480pMedium": "480p Średnia",
   "quality480pLow": "480p Niska",
   "quality480pVeryLow": "480p Bardzo niska",
-  "quality360pHigh": " 360p Wysoka",
+  "quality360pHigh": "360p Wysoka",
   "quality360pMedium": "360p Średnia",
   "quality360pLow": "360p Niska",
   "quality360pVeryLow": "360p Bardzo niska",
@@ -73,9 +73,7 @@
   "sourceCodeTitle": "Kod źródłowy (GitHub)",
   "privacyPolicyTitle": "Polityka prywatności",
   "adConsentTitle": "Ustawienia prywatności",
-  "imprintTitle":
-
-"Stopka redakcyjna",
+  "imprintTitle": "Stopka redakcyjna",
   "linkOpenError": "Nie udało się otworzyć linku.",
   "muteTooltip": "Wyjaśnienie funkcji wyciszenia",
   "muteInfoContent": "Całkowicie usuwa dźwięk z przekonwertowanego wideo.\n\nPrzydatne np. do usuwania szumów tła lub zmniejszenia rozmiaru pliku.",
@@ -99,7 +97,7 @@
   "fpsInfoTitle": "Klatki na sekundę",
 
 "fpsInfoContent": "Orig → Zachowaj FPS źródłowego wideo\n24 → Standard kinowy\n25 → Standard PAL/TV (Europa)\n30 → NTSC/TV, media społecznościowe\n60 → Płynność, gry, sport",
-  "audioBitrateLabel": "Szybkość transmisji audio",
+  "audioBitrateLabel": "Przepływność audio",
   "silent": "Cisza",
   "audioBitrateInfoContent": "Cisza → brak dźwięku\n64 kbps → mowa, podcasty\n96 kbps → dobra jakość mowy\n128 kbps → standardowa muzyka\n192 kbps → wysoka jakość dźwięku\n320 kbps → maksymalna jakość MP3",
 
@@ -111,7 +109,7 @@
   "audioCodecInfoContent": "AAC → standard dla MP4, najlepsza kompatybilność\nMP3 → powszechnie używany starszy kodek\nOpus → nowoczesny i wydajny, idealny dla WebM i MKV\nAC3 → Dolby Digital, tylko dla źródeł surround (≥ 3 kanały)\nVorbis → otwarty kodek dla WebM i MKV\n\nNiezgodne formaty wyjściowe są automatycznie wyłączane.",
   "outputFormatLabel": "Format wyjściowy",
   "outputFormatInfoContent": "MP4 → uniwersalny, najlepsza kompatybilność\nMKV → elastyczny kontener dla wszystkich oferowanych kodeków\nMOV → zastosowania Apple/QuickTime\nAVI → starszy format z Xvid\nMPEG-TS → strumień transportowy dla TV i streamingu\nWebM → nowoczesny format internetowy z VP9 i Opus lub Vorbis\n\nNiekompatybilne formaty są przyciemnione. Po wybraniu automatycznie ustawiany jest domyślny kodek wideo oraz, w razie potrzeby, zgodny kodek audio.",
-  "compatibleFormatsHint": "{videoCodec} + {audioCodec} obsługują: {formats}",
+  "compatibleFormatsHint": "Formaty obsługujące {videoCodec} + {audioCodec}: {formats}",
   "outputFormatAdjusted": "Format wyjściowy zmieniono na {format}.",
   "orig": "Orig",
   "resolutionExplainTitle": "Co oznaczają rozdzielczości?",
@@ -161,7 +159,7 @@
   "notificationPermissionContent": "Zezwól na powiadomienia, aby konwersja mogła trwać podczas korzystania z innych aplikacji. Bez tego uprawnienia aplikacja musi pozostać otwarta.",
   "notificationPermissionNotNow": "Nie teraz",
   "notificationPermissionAllow": "Zezwól",
-  "notificationPermissionDenied": "Włącz powiadomienia w ustawieniach konwersji w tle.",
+  "notificationPermissionDenied": "Włącz powiadomienia w Ustawieniach, aby konwertować w tle.",
   "notificationPermissionOpenSettings": "Ustawienia",
 
   "backButton": "Wstecz",
@@ -175,7 +173,7 @@
 
   "encodingModeLabel": "Tryb kodowania",
   "encodingModeCrf": "Jakość (CRF)",
-  "encodingModeBitrate": "Szybkość transmisji",
+  "encodingModeBitrate": "Przepływność",
 
   "audioChannelsLabel": "Kanały audio",
   "audioChannelsInfoContent": "Oryginalne → zachowaj układ kanałów źródłowych\nStereo → 2.0 (w razie potrzeby zredukuj miks)\nMono → 1 kanał (najmniejszy plik)\n5.1 → 6-kanałowy dźwięk przestrzenny (tylko dla źródeł przestrzennych)\n\nDownmixing (np. 5.1 → Stereo) jest obsługiwany. Upmixing nie jest dostępny.",
@@ -212,11 +210,11 @@
   "targetBitrateRangeHint": "Dozwolony zakres: {range}",
 
   "hwEncoderTitle": "Koder sprzętowy (szybki)",
-  "hwEncoderSubtitle": "Znacznie szybszy, ale przy tej samej jakości potrzebuje mniej więcej dwukrotnie wyższej szybkości transmisji. Tylko w trybie szybkości transmisji.",
+  "hwEncoderSubtitle": "Znacznie szybszy, ale przy tej samej jakości potrzebuje mniej więcej dwukrotnie wyższej przepływności. Tylko w trybie przepływności.",
   "hwEncoderHdrHint": "Wideo HDR — zostanie przekonwertowane koderem programowym, aby zachować HDR.",
   "hwEncoderFallback": "Koder sprzętowy zawiódł — konwersja koderem programowym.",
   "hwEncoderContainerHint": "Koder sprzętowy nie obsługuje formatu {format} — ten format zostanie przekonwertowany koderem programowym.",
-  "hwEncoderDisabledForCrf": "Koder sprzętowy wyłączony — obsługuje tylko tryb szybkości transmisji.",
+  "hwEncoderDisabledForCrf": "Koder sprzętowy wyłączony — obsługuje tylko tryb przepływności.",
 
   "resolutionPresetLabel": "Ustawienie wstępne",
   "resolutionOriginal": "Oryginalna",
@@ -235,7 +233,7 @@
   "originalTrashed": "Oryginał przeniesiono do kosza — można go stamtąd przywrócić.",
   "originalTrashFailed": "Nie udało się usunąć oryginału.",
   "burnInSubtitlesLabel": "Dodaj napisy",
-  "burnInSubtitlesInfoContent": "Stałe: napisy są rysowane na obrazie wideo. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć. W filmach pozostających w HDR mogą wydawać się bardzo jasne.\n\nOpcjonalne: napisy są dodawane jako osobna ścieżka, którą można włączyć lub wyłączyć w odtwarzaczu. Nie każdy odtwarzacz je pokazuje, a podczas udostępniania filmu często znikają. Niedostępne dla AVI i MPEG-TS.\n\nObsługuje pliki SRT i ASS. Formatowanie i pozycje ASS są w pełni zachowane w trybie „Stałe” i w plikach MKV. Inne formaty zachowują tylko część formatowania i żadnych pozycji.",
+  "burnInSubtitlesInfoContent": "Stałe: napisy są rysowane na obrazie wideo. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć. W filmach pozostających w HDR mogą wydawać się bardzo jasne.\n\nOpcjonalne: napisy są dodawane jako osobna ścieżka, którą można włączyć lub wyłączyć w odtwarzaczu. Nie każdy odtwarzacz je pokazuje, a podczas udostępniania filmu często znikają. Niedostępne dla AVI i MPEG-TS.\n\nObsługuje pliki SRT i ASS. Formatowanie i pozycje ASS są w pełni zachowane w trybie „Stałe” i w plikach MKV. Inne formaty zachowują tylko część formatowania i nie zachowują pozycji.",
   "burnInSubtitlesSelect": "Wybierz plik SRT lub ASS",
   "burnInSubtitlesRemove": "Usuń plik napisów",
   "burnInSubtitlesUnsupported": "Wybierz plik .srt lub .ass.",

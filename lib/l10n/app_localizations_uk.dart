@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -21,7 +23,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quality2160pLow => '2160p, низька якість';
 
   @override
-  String get quality2160pVeryLow => '2160p — дуже низька якість';
+  String get quality2160pVeryLow => '2160p, дуже низька якість';
 
   @override
   String get quality1440pHigh => '1440p, висока якість';
@@ -33,7 +35,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quality1440pLow => '1440p, низька якість';
 
   @override
-  String get quality1440pVeryLow => '1440p — дуже низька якість';
+  String get quality1440pVeryLow => '1440p, дуже низька якість';
 
   @override
   String get quality1080pHigh => '1080p, висока якість';
@@ -57,7 +59,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quality720pLow => '720p, низька якість';
 
   @override
-  String get quality720pVeryLow => '720p — дуже низька якість';
+  String get quality720pVeryLow => '720p, дуже низька якість';
 
   @override
   String get quality480pHigh => '480p, висока якість';
@@ -69,7 +71,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quality480pLow => '480p, низька якість';
 
   @override
-  String get quality480pVeryLow => '480p — дуже низька якість';
+  String get quality480pVeryLow => '480p, дуже низька якість';
 
   @override
   String get quality360pHigh => '360p, висока якість';
@@ -81,7 +83,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quality360pLow => '360p, низька якість';
 
   @override
-  String get quality360pVeryLow => '360p — дуже низька якість';
+  String get quality360pVeryLow => '360p, дуже низька якість';
 
   @override
   String get mute => 'Вимкнути звук';
@@ -140,7 +142,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get discardVideoContent =>
-      'Конвертоване відео видаляється і не зберігається.';
+      'Конвертоване відео буде видалено без збереження.';
 
   @override
   String get keep => 'Залишити';
@@ -185,7 +187,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get videoCodecInfoContent =>
-      'H.264 забезпечує найкращу сумісність і зазвичай швидше конвертування.\n\nH.265/HEVC може створювати менші файли за порівнянної якості зображення, але конвертування триває довше. Старіші пристрої або застосунки можуть не відтворити результат.\n\nAV1 — сучасний кодек, створений для невеликих файлів. Старіші пристрої та застосунки часто не можуть відтворити результат.\n\nУсі кодери включені в застосунок і не залежать від кодеків, установлених на пристрої.';
+      'H.264 забезпечує найкращу сумісність і зазвичай швидше конвертування.\n\nH.265/HEVC може створювати менші файли за порівнянної якості зображення, але конвертування триває довше. Старіші пристрої або застосунки можуть не відтворити результат.\n\nAV1 — сучасний кодек, створений для невеликих файлів. Старіші пристрої та застосунки часто не можуть відтворити результат.\n\nУсі кодувальники включені в застосунок і не залежать від кодеків, установлених на пристрої.';
 
   @override
   String get saveError =>
@@ -193,7 +195,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get saveErrorOutOfMemory =>
-      'Недостатньо оперативної пам\'яті для збереження. Спробуй коротший кліп або нижчу якість.';
+      'Недостатньо оперативної пам\'яті для збереження. Спробуйте коротший кліп або нижчу якість.';
 
   @override
   String get conversionDone => 'Готово!';
@@ -236,7 +238,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get linkOpenError => 'Посилання не вдалося відкрити.';
 
   @override
-  String get muteTooltip => 'Як вимкнути звук';
+  String get muteTooltip => 'Пояснення до «Вимкнути звук»';
 
   @override
   String get muteInfoContent =>
@@ -291,7 +293,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get fpsInfoContent =>
-      'Orig  → Зберегти FPS вихідного відео\n24    → Кіностандарт\n25    → Стандарт PAL/ТВ (Європа)\n30    → NTSC/ТВ, соцмережі\n60    → Плавне відтворення, ігри, спорт';
+      'Оригінал → Зберегти FPS вихідного відео\n24    → Кіностандарт\n25    → Стандарт PAL/ТВ (Європа)\n30    → NTSC/ТВ, соцмережі\n60    → Плавне відтворення, ігри, спорт';
 
   @override
   String get audioBitrateLabel => 'Бітрейт аудіо';
@@ -330,7 +332,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get outputFormatInfoContent =>
-      'MP4 → універсальний, найкраща сумісність\nMKV → гнучкий контейнер для всіх запропонованих кодеків\nMOV → робочі процеси Apple/QuickTime\nAVI → застарілий формат із Xvid\nMPEG-TS → транспортний потік для ТБ і стрімінгу\nWebM → сучасний вебформат із VP9 та Opus або Vorbis\n\nНесумісні формати відображаються притлушеними. Після вибору автоматично встановлюється відеокодек за замовчуванням і, за потреби, сумісний аудіокодек.';
+      'MP4 → універсальний, найкраща сумісність\nMKV → гнучкий контейнер для всіх запропонованих кодеків\nMOV → робочі процеси Apple/QuickTime\nAVI → застарілий формат із Xvid\nMPEG-TS → транспортний потік для ТБ і стримінгу\nWebM → сучасний вебформат із VP9 та Opus або Vorbis\n\nНесумісні формати відображаються приглушеними. Після вибору автоматично встановлюється відеокодек за замовчуванням і, за потреби, сумісний аудіокодек.';
 
   @override
   String compatibleFormatsHint(
@@ -402,7 +404,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get removeAdsActiveTitle => 'Без реклами ✓';
 
   @override
-  String get removeAdsActiveSubtitle => 'Дякую за твою підтримку!';
+  String get removeAdsActiveSubtitle => 'Дякуємо за вашу підтримку!';
 
   @override
   String get restorePurchasesTitle => 'Відновити покупку';
@@ -423,7 +425,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get audioOnly => 'Тільки аудіо';
 
   @override
-  String get audioOnlyTooltip => 'Пояснення режиму лише аудіо';
+  String get audioOnlyTooltip => 'Пояснення режиму «Тільки аудіо»';
 
   @override
   String get audioOnlyInfoContent =>
@@ -440,7 +442,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Тривалість цього відео перевищує 5 хвилин. На старих пристроях конвертація може спричинити значне навантаження на процесор — це нормально. \n \n Ти можеш просто покласти телефон поруч — додаток продовжить працювати у фоновому режимі.';
+      'Тривалість цього відео перевищує 5 хвилин. На старих пристроях конвертація може спричинити значне навантаження на процесор — це нормально.\n\nВи можете просто покласти телефон поруч — додаток продовжить працювати у фоновому режимі.';
 
   @override
   String get cpuWarningCheckbox => 'Більше не показувати';
@@ -450,7 +452,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String storageWarningContent(String available, String required) {
-    return 'На твоєму пристрої залишилося лише $available МБ вільного місця. Для конвертації знадобиться приблизно $required МБ. Спочатку, будь ласка, звільни місце на диску.';
+    return 'На вашому пристрої залишилося лише $available МБ вільного місця. Для конвертації знадобиться приблизно $required МБ. Спочатку, будь ласка, звільніть місце на диску.';
   }
 
   @override
@@ -643,7 +645,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resolutionCustom => 'Власна';
 
   @override
-  String get aspectRatioLabel => 'Співвідношення сторін';
+  String get aspectRatioLabel => 'Пропорції';
 
   @override
   String get aspectOriginal => 'Оригінальне';
@@ -658,14 +660,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get fitPad => 'Смуги';
 
   @override
-  String get fitCrop => 'Обрізати';
+  String get fitCrop => 'Кадрувати';
 
   @override
   String get fitStretch => 'Розтягнути';
 
   @override
   String get fitModeInfoContent =>
-      'Ціль має інше співвідношення сторін, ніж відео.\n\nСмуги → видно все зображення, решту заповнюють чорні смуги\nОбрізати → вирізається центр, краї втрачаються\nРозтягнути → зображення спотворюється, щоб заповнити кадр';
+      'Ціль має інше співвідношення сторін, ніж відео.\n\nСмуги → видно все зображення, решту заповнюють чорні смуги\nКадрувати → вирізається центр, краї втрачаються\nРозтягнути → зображення спотворюється, щоб заповнити кадр';
 
   @override
   String get deleteOriginal => 'Видалити оригінал';
@@ -821,32 +823,32 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Торкнись «$selectButton», вибери якість, а потім «$convertButton». Усе відбувається прямо на твоєму телефоні, твої відео нікуди не завантажуються.';
+    return 'Торкніться «$selectButton», виберіть якість, а потім «$convertButton». Усе відбувається прямо на вашому телефоні, ваші відео нікуди не завантажуються.';
   }
 
   @override
-  String get welcomeDiscover => 'Відкрий для себе більше можливостей';
+  String get welcomeDiscover => 'Відкрийте для себе більше можливостей';
 
   @override
   String get welcomeBatchTitle => 'Кілька відео одночасно';
 
   @override
   String get welcomeBatchDescription =>
-      'Познач кілька відео під час вибору. Вони конвертуються одне за одним з однаковими налаштуваннями.';
+      'Позначте кілька відео під час вибору. Вони конвертуються одне за одним з однаковими налаштуваннями.';
 
   @override
   String get welcomeShareTitle => 'Прямо з галереї';
 
   @override
   String get welcomeShareDescription =>
-      'У галереї торкнись «Поділитися» біля відео та вибери «Відеоконвертер».';
+      'У галереї торкніться «Поділитися» біля відео та виберіть «Відеоконвертер».';
 
   @override
   String get welcomeExpertTitle => 'Експертний режим';
 
   @override
   String get welcomeExpertDescription =>
-      'Задавай кодек, формат, роздільну здатність і бітрейт на свій розсуд та додавай субтитри.';
+      'Задавайте кодек, формат, роздільну здатність і бітрейт на свій розсуд та додавайте субтитри.';
 
   @override
   String get welcomeOutro => 'Приємної конвертації!';

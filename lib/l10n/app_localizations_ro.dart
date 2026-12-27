@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -359,7 +361,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get resolutionTooltip => 'Despre rezoluții';
 
   @override
-  String get trimArea => 'Interval de decupare';
+  String get trimArea => 'Interval de tăiere';
 
   @override
   String trimStartLabel(String time) {
@@ -746,7 +748,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Decuparea și subtitrările sunt disponibile doar pentru un singur videoclip.';
+      'Tăierea și subtitrările sunt disponibile doar pentru un singur videoclip.';
 
   @override
   String batchUnreadable(int count) {
@@ -755,7 +757,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String batchTruncated(int max) {
-    return 'Au fost adăugate doar primele $max videoclipuri.';
+    return 'Au fost adăugate doar primele $max de videoclipuri.';
   }
 
   @override
@@ -875,7 +877,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Fișierul de subtitrări și intervalul de decupare nu se salvează.';
+      'Fișierul de subtitrări și intervalul de tăiere nu se salvează.';
 
   @override
   String get presetNameTaken => 'Acest nume este deja folosit.';

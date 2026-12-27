@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Videomuundur</string>
+    <string name="notification_converting">Teisendamine…</string>
+    <string name="notification_done_title">Teisendamine on valmis</string>
+    <string name="notification_done_tap">Puuduta salvestamiseks või loobumiseks</string>
+    <string name="notification_channel_progress">Teisendamise edenemine</string>
+    <string name="notification_channel_done">Teisendamine valmis</string>
+</resources>

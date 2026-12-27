@@ -3,7 +3,7 @@
     <string name="app_name">Видео конвертер</string>
     <string name="notification_converting">Выполняется преобразование…</string>
     <string name="notification_done_title">Преобразование завершено</string>
-    <string name="notification_done_tap">Нажмите здесь, чтобы сохранить или отменить</string>
+    <string name="notification_done_tap">Нажмите здесь, чтобы сохранить или отбросить</string>
     <string name="notification_channel_progress">Ход преобразования</string>
     <string name="notification_channel_done">Преобразование завершено</string>
 </resources>

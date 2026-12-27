@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -199,7 +201,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String conversionProgress(String percent) {
-    return 'Muunnetaan: $percent%';
+    return 'Muunnetaan: $percent %';
   }
 
   @override
@@ -229,7 +231,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get adConsentTitle => 'Tietosuoja-asetukset';
 
   @override
-  String get imprintTitle => 'Julkaisutiedot';
+  String get imprintTitle => 'Julkaisijan tiedot';
 
   @override
   String get linkOpenError => 'Linkkiä ei voitu avata.';
@@ -322,7 +324,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get audioCodecInfoContent =>
-      'AAC → MP4-muodon vakiokoodekki, paras yhteensopivuus\nMP3 → laajasti käytetty vanha koodekki\nOpus → nykyaikainen ja tehokas, ihanteellinen WebM- ja MKV-muodoille\nAC3 → Dolby Digital, näkyy vain monikanavaisille lähteille (≥ 3 kanavaa)\nVorbis → avoin koodekki WebM- ja MKV-muodoille\n\nYhteensopimattomat tulostusmuodot poistetaan käytöstä automaattisesti.';
+      'AAC → MP4-muodon vakiokoodekki, paras yhteensopivuus\nMP3 → laajasti käytetty vanha koodekki\nOpus → nykyaikainen ja tehokas, ihanteellinen WebM- ja MKV-muodoille\nAC3 → Dolby Digital, näkyy vain tilaäänilähteille (≥ 3 kanavaa)\nVorbis → avoin koodekki WebM- ja MKV-muodoille\n\nYhteensopimattomat tulostusmuodot poistetaan käytöstä automaattisesti.';
 
   @override
   String get outputFormatLabel => 'Tulostusmuoto';
@@ -353,7 +355,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p  (640×360)   → erittäin pieni tiedosto,\nesim. WhatsAppiin\n\n480p  (854×480)   → vakiotarkkuus (SD)\n\n720p  (1280×720)  → HD, sopii mobiililaitteille\n\n1080p (1920×1080) → Full HD, vakiotarkkuus\n                          YouTubeen ja TV:hen\n\nHyvä/Keskitaso/Heikko kuvaa laatua samalla tarkkuudella — parempi laatu = suurempi tiedosto.';
+      '360p  (640×360)   → erittäin pieni tiedosto,\nesim. WhatsAppiin\n\n480p  (854×480)   → vakiotarkkuus (SD)\n\n720p  (1280×720)  → HD, sopii mobiililaitteille\n\n1080p (1920×1080) → Full HD, yleinen tarkkuus\n                          YouTubessa ja TV:ssä\n\nHyvä/Keskitaso/Heikko kuvaa laatua samalla tarkkuudella — parempi laatu = suurempi tiedosto.';
 
   @override
   String get resolutionTooltip => 'Tietoa tarkkuuksista';
@@ -535,7 +537,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'Alkuperäinen → säilytä alkuperäinen kanavajako\nStereo → 2.0 (kanavien vähennys tarvittaessa)\nMono → 1 kanava (pienin tiedosto)\n5.1 → 6-kanavainen tilaääni (vain tilaäänilähteille)\n\nKanavien vähentämistä (esim. 5.1 → Stereo) tuetaan. Kanavien lisäämistä ei ole tarjolla.';
+      'Alkup. → säilytä alkuperäinen kanavajako\nStereo → 2.0 (kanavien vähennys tarvittaessa)\nMono → 1 kanava (pienin tiedosto)\n5.1 → 6-kanavainen tilaääni (vain tilaäänilähteille)\n\nKanavien vähentämistä (esim. 5.1 → Stereo) tuetaan. Kanavien lisäämistä ei ole tarjolla.';
 
   @override
   String get audioChannelOriginal => 'Alkup.';
@@ -681,13 +683,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get burnInSubtitlesInfoContent =>
-      'Pysyvä: Tekstitykset lisätään osaksi videokuvaa. Ne näkyvät kaikissa soittimissa, eikä niitä voi poistaa käytöstä myöhemmin. HDR-muodossa säilyvissä videoissa ne voivat näyttää hyvin kirkkailta.\n\nValittava: Tekstitykset lisätään erillisenä raitana, jonka voi ottaa käyttöön tai poistaa käytöstä soittimessa. Kaikki soittimet eivät näytä niitä, ja ne katoavat usein videota jaettaessa. Ei käytettävissä AVI- ja MPEG-TS-muodoissa.\n\nTukee SRT- ja ASS-tiedostoja. ASS-tyylit ja tekstitysten sijainnit säilyvät täysin Pysyvä-tilassa sekä MKV-tiedostoissa. Muissa muodoissa säilyy vain osa tyyleistä, eivätkä sijainnit säily.';
+      'Pysyvä: Tekstitykset lisätään osaksi videokuvaa. Ne näkyvät kaikissa soittimissa, eikä niitä voi poistaa käytöstä myöhemmin. HDR-muodossa säilyvissä videoissa ne voivat näyttää hyvin kirkkailta.\n\nPäälle/pois: Tekstitykset lisätään erillisenä raitana, jonka voi ottaa käyttöön tai poistaa käytöstä soittimessa. Kaikki soittimet eivät näytä niitä, ja ne katoavat usein videota jaettaessa. Ei käytettävissä AVI- ja MPEG-TS-muodoissa.\n\nTukee SRT- ja ASS-tiedostoja. ASS-tyylit ja tekstitysten sijainnit säilyvät täysin Pysyvä-tilassa sekä MKV-tiedostoissa. Muissa muodoissa säilyy vain osa tyyleistä, eivätkä sijainnit säily.';
 
   @override
   String get subtitleModeBurnIn => 'Pysyvä';
 
   @override
-  String get subtitleModeTrack => 'Valittava';
+  String get subtitleModeTrack => 'Päälle/pois';
 
   @override
   String get subtitleTrackEmpty =>
@@ -721,7 +723,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get subtitleTextSizeSmall => 'Pieni';
 
   @override
-  String get subtitleTextSizeMedium => 'Keski';
+  String get subtitleTextSizeMedium => 'Keskikokoinen';
 
   @override
   String get subtitleTextSizeLarge => 'Suuri';
@@ -745,7 +747,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Rajaus ja tekstitykset ovat käytettävissä vain yksittäiselle videolle.';
+      'Leikkaus ja tekstitykset ovat käytettävissä vain yksittäiselle videolle.';
 
   @override
   String batchUnreadable(int count) {
@@ -845,7 +847,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get welcomeExpertDescription =>
-      'Valitse itse koodekki, muoto, resoluutio ja bittinopeus sekä lisää tekstitykset.';
+      'Valitse itse koodekki, muoto, tarkkuus ja bittinopeus sekä lisää tekstitykset.';
 
   @override
   String get welcomeOutro => 'Mukavia muunnoshetkiä!';
@@ -904,7 +906,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Tekstitykset piirretään pysyvästi kuvaan. Ne näkyvät kaikissa soittimissa, eikä niitä voi myöhemmin poistaa käytöstä.\n\nTukee SRT- ja ASS-tiedostoja. Tekstin koko, sijainti ja valittavat tekstitykset ovat asiantuntijatilassa.';
+      'Tekstitykset piirretään pysyvästi kuvaan. Ne näkyvät kaikissa soittimissa, eikä niitä voi myöhemmin poistaa käytöstä.\n\nTukee SRT- ja ASS-tiedostoja. Tekstin koko ja sijainti sekä tekstitystila ”Päälle/pois” ovat käytettävissä asiantuntijatilassa.';
 
   @override
   String get streamCopyLabel => 'Alkuperäinen (kopioi)';
@@ -923,7 +925,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get streamCopyVideoHint =>
-      'Video kopioidaan muuttamattomana. Laatu, tarkkuus ja kuvanopeus säilyvät alkuperäisinä.';
+      'Video kopioidaan muuttamattomana. Laatu, tarkkuus ja kuvataajuus säilyvät alkuperäisinä.';
 
   @override
   String streamCopyStartHint(String time) {

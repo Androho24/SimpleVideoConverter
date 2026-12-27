@@ -611,7 +611,7 @@
   "batchSummary": "{count} videos · {duration}",
   "@batchSummary": {"description": "Batch: Kopfzeile der Videoliste, Anzahl der gewählten Videos und ihre Gesamtdauer (z. B. 1:02:03). count ist immer mindestens 2", "placeholders": {"count": {"type": "int"}, "duration": {"type": "String"}}},
   "batchOnlySingleHint": "Trimming and subtitles are only available for a single video.",
-  "@batchOnlySingleHint": {"description": "Batch: Hinweis unter der Videoliste, dass Zuschneiden und Untertitel nur bei einem einzelnen Video gehen"},
+  "@batchOnlySingleHint": {"description": "Batch: Hinweis unter der Videoliste, dass Kürzen (trim) und Untertitel nur bei einem einzelnen Video gehen"},
   "batchUnreadable": "Some videos could not be read and were left out ({count}).",
   "@batchUnreadable": {"description": "Batch: SnackBar, einige der gewählten Videos ließen sich nicht lesen und fehlen in der Liste", "placeholders": {"count": {"type": "int"}}},
   "batchTruncated": "Only the first {max} videos were added.",

@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quality480pVeryLow => '480p Muito Baixa';
 
   @override
-  String get quality360pHigh => ' 360p Alta';
+  String get quality360pHigh => '360p Alta';
 
   @override
   String get quality360pMedium => '360p Média';
@@ -227,7 +229,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get privacyPolicyTitle => 'Política de Privacidade';
 
   @override
-  String get adConsentTitle => 'Configurações de privacidade';
+  String get adConsentTitle => 'Definições de privacidade';
 
   @override
   String get imprintTitle => 'Notas legais';
@@ -402,7 +404,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get removeAdsActiveTitle => 'Sem anúncios ✓';
 
   @override
-  String get removeAdsActiveSubtitle => 'Obrigado pelo teu apoio!';
+  String get removeAdsActiveSubtitle => 'Obrigado pelo seu apoio!';
 
   @override
   String get restorePurchasesTitle => 'Restaurar compra';
@@ -423,7 +425,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get audioOnly => 'Apenas áudio';
 
   @override
-  String get audioOnlyTooltip => 'Explicação do Som apenas';
+  String get audioOnlyTooltip => 'Explicação sobre apenas áudio';
 
   @override
   String get audioOnlyInfoContent =>
@@ -440,7 +442,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cpuWarningContent =>
-      'Este vídeo tem mais de 5 minutos. Em dispositivos mais antigos, a conversão pode causar uma elevada utilização do processador – isto é normal.\n\nPodes simplesmente deixar o telemóvel ao lado, a aplicação continua a funcionar em segundo plano.';
+      'Este vídeo tem mais de 5 minutos. Em dispositivos mais antigos, a conversão pode causar uma elevada utilização do processador – isto é normal.\n\nPode simplesmente deixar o telemóvel ao lado, a aplicação continua a funcionar em segundo plano.';
 
   @override
   String get cpuWarningCheckbox => 'Não mostrar mais';
@@ -493,7 +495,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Ative as notificações nas definições de conversão em segundo plano.';
+      'Ative as notificações nas Definições para converter em segundo plano.';
 
   @override
   String get notificationPermissionOpenSettings => 'Definições';
@@ -570,7 +572,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proHintBody =>
-      'Com uma compra única, podes remover os anúncios da aplicação de forma permanente.';
+      'Com uma compra única, pode remover os anúncios da aplicação de forma permanente.';
 
   @override
   String get proHintLater => 'Mais tarde';
@@ -1011,7 +1013,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get quality480pVeryLow => '480p Muito Baixa';
 
   @override
-  String get quality360pHigh => ' 360p Alta';
+  String get quality360pHigh => '360p Alta';
 
   @override
   String get quality360pMedium => '360p Média';
@@ -1432,7 +1434,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get notificationPermissionDenied =>
-      'Ative as notificações nas configurações de conversão em segundo plano.';
+      'Ative as notificações nas Configurações para converter em segundo plano.';
 
   @override
   String get notificationPermissionOpenSettings => 'Configurações';
@@ -1597,14 +1599,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get fitPad => 'Barras';
 
   @override
-  String get fitCrop => 'Cortar';
+  String get fitCrop => 'Recortar';
 
   @override
   String get fitStretch => 'Esticar';
 
   @override
   String get fitModeInfoContent =>
-      'O destino tem uma proporção diferente da do vídeo.\n\nBarras → a imagem inteira continua visível e barras pretas preenchem o resto\nCortar → o centro é recortado e as bordas são perdidas\nEsticar → a imagem é distorcida até preencher o quadro';
+      'O destino tem uma proporção diferente da do vídeo.\n\nBarras → a imagem inteira continua visível e barras pretas preenchem o resto\nRecortar → o centro é recortado e as bordas são perdidas\nEsticar → a imagem é distorcida até preencher o quadro';
 
   @override
   String get deleteOriginal => 'Excluir original';

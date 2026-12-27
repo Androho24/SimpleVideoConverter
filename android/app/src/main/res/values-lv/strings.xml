@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video pārveidotājs</string>
+    <string name="notification_converting">Konvertē…</string>
+    <string name="notification_done_title">Konvertēšana pabeigta</string>
+    <string name="notification_done_tap">Pieskarieties, lai saglabātu vai atmestu</string>
+    <string name="notification_channel_progress">Konvertēšanas progress</string>
+    <string name="notification_channel_done">Konvertēšana pabeigta</string>
+</resources>

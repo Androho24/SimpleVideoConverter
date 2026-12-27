@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -261,7 +263,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get crfInfoContentWideScale =>
-      '25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala fra 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.';
+      '25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala på 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Oppløsning';
@@ -746,7 +748,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Beskjæring og undertekster er bare tilgjengelig for én video.';
+      'Trimming og undertekster er bare tilgjengelig for én video.';
 
   @override
   String batchUnreadable(int count) {
@@ -904,7 +906,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get normalSubtitlesInfoContent =>
-      'Undertekstene tegnes permanent inn i bildet. De vises i alle avspillere og kan ikke slås av senere.\n\nStøtter SRT- og ASS-filer. Tekststørrelse, plassering og undertekster som kan slås av og på, finnes i Ekspertmodus.';
+      'Undertekstene tegnes permanent inn i bildet. De vises i alle avspillere og kan ikke slås av senere.\n\nStøtter SRT- og ASS-filer. Tekststørrelse, plassering og undertekster som valgfritt spor finnes i ekspertmodus.';
 
   @override
   String get streamCopyLabel => 'Original (kopier)';

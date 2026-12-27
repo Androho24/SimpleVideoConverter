@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -168,7 +170,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get autoSaveTitle => 'บันทึกไฟล์วิดีโออัตโนมัติ';
 
   @override
-  String get autoSaveSubtitle => 'ววิดีโอจะถูกบันทึกโดยอัตโนมัติหลังจากการแปลง';
+  String get autoSaveSubtitle => 'วิดีโอจะถูกบันทึกโดยอัตโนมัติหลังจากการแปลง';
 
   @override
   String get videoCodecTitle => 'โคเดกวิดีโอ';
@@ -349,7 +351,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get resolutionExplainContent =>
-      '360p (640×360) → ไฟล์ขนาดเล็กมาก,\nเช่น สำหรับ WhatsApp\n\n480p (854×480) → ความละเอียดมาตรฐาน (SD)\n\n720p (1280×720) → HD, เหมาะสำหรับอุปกรณ์พกพา\n\n1080p (1920×1080) → Full HD, เป็นมาตรฐานสำหรับ\nYouTube และทีวี\n\nHigh/Medium/Low หมายถึงระดับคุณภาพที่ความละเอียดเดียวกัน — ยิ่งสูง ไฟล์ก็ยิ่งใหญ่';
+      '360p (640×360) → ไฟล์ขนาดเล็กมาก,\nเช่น สำหรับ WhatsApp\n\n480p (854×480) → ความละเอียดมาตรฐาน (SD)\n\n720p (1280×720) → HD, เหมาะสำหรับอุปกรณ์พกพา\n\n1080p (1920×1080) → Full HD, เป็นมาตรฐานสำหรับ\nYouTube และทีวี\n\nสูง/ปานกลาง/ต่ำ หมายถึงระดับคุณภาพที่ความละเอียดเดียวกัน — ยิ่งสูง ไฟล์ก็ยิ่งใหญ่';
 
   @override
   String get resolutionTooltip => 'คำอธิบายความละเอียด';
@@ -445,7 +447,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String storageWarningContent(String available, String required) {
-    return 'อุปกรณ์ของคุณมีพื้นที่ว่างเพียง $available MB การแปลงต้องใช้พื้นที่ประมาณ $required MB โปรด';
+    return 'อุปกรณ์ของคุณมีพื้นที่ว่างเพียง $available MB การแปลงต้องใช้พื้นที่ประมาณ $required MB โปรดเพิ่มพื้นที่ว่างก่อน';
   }
 
   @override
@@ -487,7 +489,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'เปิดการแจ้งเตือนในการตั้งค่าการแปลงพื้นหลัง';
+      'เปิดการแจ้งเตือนในการตั้งค่าเพื่อแปลงในพื้นหลัง';
 
   @override
   String get notificationPermissionOpenSettings => 'การตั้งค่า';
@@ -530,7 +532,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get audioChannelsInfoContent =>
-      'ต้นฉบับ → รักษาการจัดวางช่องเสียงต้นฉบับ\nสเตอริโอ → 2.0 (ลดคุณภาพเป็น 2.0 หากจำเป็น)\nโมโน → 1 ช่อง (ไฟล์ขนาดเล็กที่สุด)\n5.1 → ลำโพงรอบทิศทาง 6 ช่อง (สำหรับแหล่งเสียงรอบทิศทางเท่านั้น)\n\nการลดคุณภาพเสียง (เช่น 5.1 → สเตอริโอ) รองรับ การเพิ่มคุณภาพเสียงไม่รองรับ';
+      'ต้นฉบับ → รักษาการจัดวางช่องเสียงต้นฉบับ\nสเตอริโอ → 2.0 (ลดช่องเสียงหากจำเป็น)\nโมโน → 1 ช่อง (ไฟล์ขนาดเล็กที่สุด)\n5.1 → เสียงรอบทิศทาง 6 ช่อง (สำหรับแหล่งเสียงรอบทิศทางเท่านั้น)\n\nรองรับการลดช่องเสียง (เช่น 5.1 → สเตอริโอ) แต่ไม่รองรับการเพิ่มช่องเสียง';
 
   @override
   String get audioChannelOriginal => 'ต้นฉบับ';
@@ -549,7 +551,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get targetBitrateInfoContent =>
-      '500 kbps–2 Mbps → การบีบอัดสูง เหมาะสำหรับแอปส่งข้อความ\n4–8 Mbps → คุณภาพปกติ/ดีที่ 1080p\n12 Mbps → คุณภาพสูงที่ 1080p / คุณภาพต่ำที่ 4K\n20 Mbps → คุณภาพสตรีมมิ่ง 4K\n\nค่ากำหนดเอง: ผ่านไอคอนดินสอ (500–100000 kbps)\n\nไม่เหมือนกับ CRF คุณภาพอาจแตกต่างกันระหว่างฉาก ใช้ CRF เพื่อผลลัพธ์ที่ดีกว่าที่ขนาดไฟล์เท่ากัน';
+      '500 kbps–2 Mbps → การบีบอัดสูง เหมาะสำหรับแอปส่งข้อความ\n4–8 Mbps → คุณภาพปกติ/ดีที่ 1080p\n12 Mbps → คุณภาพสูงที่ 1080p / คุณภาพต่ำที่ 4K\n20 Mbps → คุณภาพสตรีมมิง 4K\n\nค่ากำหนดเอง: ผ่านไอคอนดินสอ (500–100000 kbps)\n\nไม่เหมือนกับ CRF คุณภาพอาจแตกต่างกันระหว่างฉาก ใช้ CRF เพื่อผลลัพธ์ที่ดีกว่าที่ขนาดไฟล์เท่ากัน';
 
   @override
   String get targetBitrateWideScaleHint =>

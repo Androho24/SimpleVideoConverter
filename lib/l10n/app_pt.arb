@@ -24,7 +24,7 @@
   "quality480pMedium": "480p Média",
   "quality480pLow": "480p Baixa",
   "quality480pVeryLow": "480p Muito Baixa",
-  "quality360pHigh": " 360p Alta",
+  "quality360pHigh": "360p Alta",
   "quality360pMedium": "360p Média",
   "quality360pLow": "360p Baixa",
   "quality360pVeryLow": "360p Muito Baixa",
@@ -72,7 +72,7 @@
   "gplLicenseTitle": "Texto da licença GPL-3.0",
   "sourceCodeTitle": "Código-fonte (GitHub)",
   "privacyPolicyTitle": "Política de Privacidade",
-  "adConsentTitle": "Configurações de privacidade",
+  "adConsentTitle": "Definições de privacidade",
   "imprintTitle":
 
 "Notas legais",
@@ -129,7 +129,7 @@
   "removeAdsTitle": "Remover anúncios",
   "removeAdsSubtitle": "Compra única – {price}",
   "removeAdsActiveTitle": "Sem anúncios ✓",
-  "removeAdsActiveSubtitle": "Obrigado pelo teu apoio!",
+  "removeAdsActiveSubtitle": "Obrigado pelo seu apoio!",
   "restorePurchasesTitle": "Restaurar compra",
 
 "purchaseButton": "Comprar",
@@ -137,14 +137,14 @@
   "purchaseSuccess": "Obrigado! A publicidade foi desativada.",
   "appName": "Conversor de Vídeo",
   "audioOnly": "Apenas áudio",
-  "audioOnlyTooltip": "Explicação do Som apenas",
+  "audioOnlyTooltip": "Explicação sobre apenas áudio",
   "audioOnlyInfoContent": "Extraia apenas a faixa de áudio do vídeo – sem imagem.\n\nModo Normal: MP3 a 192 kbps.\nModo Especialista: Codec e taxa de bits a partir das definições de áudio.\n\nÚtil, por exemplo, para guardar música ou podcasts a partir de vídeos.",
 
 
 "aspectLocked": "Proporção da imagem bloqueada",
   "aspectUnlocked": "Proporção da imagem livre",
   "cpuWarningTitle": "Ficheiro grande",
-  "cpuWarningContent": "Este vídeo tem mais de 5 minutos. Em dispositivos mais antigos, a conversão pode causar uma elevada utilização do processador – isto é normal.\n\nPodes simplesmente deixar o telemóvel ao lado, a aplicação continua a funcionar em segundo plano.",
+  "cpuWarningContent": "Este vídeo tem mais de 5 minutos. Em dispositivos mais antigos, a conversão pode causar uma elevada utilização do processador – isto é normal.\n\nPode simplesmente deixar o telemóvel ao lado, a aplicação continua a funcionar em segundo plano.",
   "cpuWarningCheckbox": "Não mostrar mais",
   "storageWarningTitle": "Espaço de armazenamento insuficiente",
   "storageWarningContent": "O seu dispositivo tem apenas {available} MB de espaço livre. São necessários aproximadamente {required} MB para a conversão. Por favor, liberte espaço primeiro.",
@@ -161,7 +161,7 @@
   "notificationPermissionContent": "Permita notificações para que a conversão possa continuar enquanto utiliza outras aplicações. Sem esta autorização, a aplicação tem de permanecer aberta.",
   "notificationPermissionNotNow": "Não agora",
   "notificationPermissionAllow": "Permitir",
-  "notificationPermissionDenied": "Ative as notificações nas definições de conversão em segundo plano.",
+  "notificationPermissionDenied": "Ative as notificações nas Definições para converter em segundo plano.",
   "notificationPermissionOpenSettings": "Definições",
 
   "backButton": "Voltar",
@@ -190,7 +190,7 @@
 
     "rateAppTitle": "Avaliar a aplicação",
     "proHintTitle": "Utilizar sem anúncios",
-    "proHintBody": "Com uma compra única, podes remover os anúncios da aplicação de forma permanente.",
+    "proHintBody": "Com uma compra única, pode remover os anúncios da aplicação de forma permanente.",
     "proHintLater": "Mais tarde",
     "restoreError": "Não foi possível recuperar as compras. A Play Store está indisponível neste momento — por favor, tente novamente.",
     "restoreNoPurchases": "Não foram encontradas compras anteriores.",

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vaizdo keitiklis</string>
+    <string name="notification_converting">Konvertuojama…</string>
+    <string name="notification_done_title">Konvertavimas baigtas</string>
+    <string name="notification_done_tap">Palieskite, kad išsaugotumėte arba atmestumėte</string>
+    <string name="notification_channel_progress">Konvertavimo eiga</string>
+    <string name="notification_channel_done">Konvertavimas baigtas</string>
+</resources>

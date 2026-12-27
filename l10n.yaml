@@ -1,3 +1,5 @@
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
+# LRI/PDI in den RTL-Sprachen sind gewollt (siehe tool/translations/TRANSLATION_GUIDE.md).
+header: '// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment'

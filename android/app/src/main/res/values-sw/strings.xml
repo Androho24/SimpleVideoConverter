@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kigeuzi cha Video</string>
+    <string name="notification_converting">Inageuza…</string>
+    <string name="notification_done_title">Ugeuzaji umekamilika</string>
+    <string name="notification_done_tap">Gusa ili kuhifadhi au kutupa</string>
+    <string name="notification_channel_progress">Maendeleo ya ugeuzaji</string>
+    <string name="notification_channel_done">Ugeuzaji uliokamilika</string>
+</resources>

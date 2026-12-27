@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -72,7 +74,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quality480pVeryLow => '480p Muy baja';
 
   @override
-  String get quality360pHigh => ' 360p Alta';
+  String get quality360pHigh => '360p Alta';
 
   @override
   String get quality360pMedium => '360p Media';
@@ -120,7 +122,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vista previa no disponible\n(Resolución demasiado alta para este dispositivo)';
 
   @override
-  String get noVideoLoaded => 'Cargue primero un vídeo.';
+  String get noVideoLoaded => 'Carga primero un vídeo.';
 
   @override
   String get cancelConversionTitle => '¿Cancelar la conversión?';
@@ -340,7 +342,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String audioCodec,
     String formats,
   ) {
-    return '$videoCodec + $audioCodec es compatible con: $formats';
+    return 'Formatos compatibles con $videoCodec + $audioCodec: $formats';
   }
 
   @override
@@ -362,7 +364,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get resolutionTooltip => 'Explicación de las resoluciones';
 
   @override
-  String get trimArea => 'Área de recorte';
+  String get trimArea => 'Intervalo de corte';
 
   @override
   String trimStartLabel(String time) {
@@ -461,7 +463,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feedbackSubtitle =>
-      'Enviar errores, sugerencias de mejora o comentarios';
+      'Enviar informes de errores, sugerencias de mejora o comentarios';
 
   @override
   String get feedbackCategoryLabel => 'Categoría';
@@ -496,7 +498,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationPermissionDenied =>
-      'Activa las notificaciones en los ajustes de conversión en segundo plano.';
+      'Activa las notificaciones en Ajustes para convertir en segundo plano.';
 
   @override
   String get notificationPermissionOpenSettings => 'Ajustes';
@@ -521,7 +523,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openSourceLicensesTitle => 'Licencias de código abierto';
 
   @override
-  String get legalSectionTitle => 'Aviso legal';
+  String get legalSectionTitle => 'Información legal';
 
   @override
   String get proSectionTitle => 'Pro';
@@ -668,7 +670,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fitModeInfoContent =>
-      'El destino tiene una relación de aspecto distinta a la del vídeo.\n\nBarras → se ve toda la imagen y unas barras negras rellenan el resto\nRecortar → se corta el centro y se pierden los bordes\nEstirar → la imagen se deforma hasta llenar el marco';
+      'El destino tiene una relación de aspecto distinta a la del vídeo.\n\nBarras → se ve toda la imagen y unas barras negras rellenan el resto\nRecortar → se conserva el centro y se pierden los bordes\nEstirar → la imagen se deforma hasta llenar el marco';
 
   @override
   String get deleteOriginal => 'Eliminar original';
@@ -749,7 +751,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'El recorte y los subtítulos solo están disponibles para un único vídeo.';
+      'El corte y los subtítulos solo están disponibles para un único vídeo.';
 
   @override
   String batchUnreadable(int count) {
@@ -878,7 +880,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'El archivo de subtítulos y el área de recorte no se guardan.';
+      'El archivo de subtítulos y el intervalo de corte no se guardan.';
 
   @override
   String get presetNameTaken => 'Este nombre ya está en uso.';
@@ -1401,7 +1403,8 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get feedbackTitle => 'Comentarios y asistencia';
 
   @override
-  String get feedbackSubtitle => 'Envía errores, sugerencias o comentarios';
+  String get feedbackSubtitle =>
+      'Envía reportes de errores, sugerencias o comentarios';
 
   @override
   String get feedbackCategoryLabel => 'Categoría';
@@ -1577,7 +1580,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'Se desactivó el codificador por hardware: solo admite el modo de tasa de bits.';
 
   @override
-  String get resolutionPresetLabel => 'Ajuste predefinido';
+  String get resolutionPresetLabel => 'Preajuste';
 
   @override
   String get resolutionOriginal => 'Original';
@@ -1601,14 +1604,14 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get fitPad => 'Barras';
 
   @override
-  String get fitCrop => 'Recortar';
+  String get fitCrop => 'Cortar bordes';
 
   @override
   String get fitStretch => 'Estirar';
 
   @override
   String get fitModeInfoContent =>
-      'La relación de aspecto de salida es distinta de la del video.\n\nBarras → se conserva toda la imagen y el resto se rellena con barras negras\nRecortar → se conserva la parte central y se pierden los bordes\nEstirar → la imagen se deforma para llenar el cuadro';
+      'La relación de aspecto de salida es distinta de la del video.\n\nBarras → se conserva toda la imagen y el resto se rellena con barras negras\nCortar bordes → se conserva la parte central y se pierden los bordes\nEstirar → la imagen se deforma para llenar el cuadro';
 
   @override
   String get deleteOriginal => 'Eliminar original';
@@ -1720,11 +1723,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   }
 
   @override
-  String get batchSkipVideo => 'Saltar video';
+  String get batchSkipVideo => 'Omitir video';
 
   @override
   String get batchCancelContent =>
-      'Los videos que ya terminaron siguen guardados.';
+      'Los videos que ya se terminaron de convertir siguen guardados.';
 
   @override
   String get batchStatusWaiting => 'En espera';
@@ -1868,11 +1871,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get streamCopyVideoHint =>
-      'El video se copia sin cambios. La calidad, la resolución y los cuadros por segundo quedan como en el original.';
+      'El video se copia sin cambios. La calidad, la resolución y los fotogramas por segundo quedan como en el original.';
 
   @override
   String streamCopyStartHint(String time) {
-    return 'Un video copiado solo puede comenzar en un cuadro clave. Comenzará en $time.';
+    return 'Un video copiado solo puede comenzar en un fotograma clave. Comenzará en $time.';
   }
 
   @override

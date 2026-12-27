@@ -56,10 +56,21 @@ class SubtitleService {
   /// heißt Windows-1252 (westliche Sprachen, und Hindi, das keine gängige
   /// Altcodierung für Untertitel hat).
   static String? legacyCharsetFor(String localeTag) => switch (localeTag) {
-    'cs' || 'hr' || 'hu' || 'pl' || 'ro' || 'sk' || 'sl' => 'windows-1250',
-    'ru' || 'uk' => 'windows-1251',
+    'bs' ||
+    'cs' ||
+    'hr' ||
+    'hu' ||
+    'pl' ||
+    'ro' ||
+    'sk' ||
+    'sl' ||
+    'sq' => 'windows-1250',
+    'bg' || 'kk' || 'mk' || 'ru' || 'sr' || 'uk' => 'windows-1251',
     'el' => 'windows-1253',
-    'tr' => 'windows-1254',
+    'az' || 'tr' => 'windows-1254',
+    'he' => 'windows-1255',
+    'ar' || 'fa' || 'ur' => 'windows-1256',
+    'et' || 'lt' || 'lv' => 'windows-1257',
     'vi' => 'windows-1258',
     'th' => 'TIS-620',
     'ja' => 'Shift_JIS',

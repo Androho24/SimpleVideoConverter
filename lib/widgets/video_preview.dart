@@ -77,7 +77,10 @@ class _VideoPreviewState extends State<VideoPreview> {
           child: VideoPlayer(controller),
         ),
         const SizedBox(height: 4),
+        // Wiedergabe-Knöpfe bleiben in jeder Sprache links → rechts, sonst
+        // stünde „10 s vor“ auf Arabisch links neben „10 s zurück“.
         Row(
+          textDirection: TextDirection.ltr,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(

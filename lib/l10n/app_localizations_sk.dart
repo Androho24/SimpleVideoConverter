@@ -1,3 +1,5 @@
+// ignore_for_file: text_direction_code_point_in_literal, text_direction_code_point_in_comment
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
@@ -359,7 +361,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get resolutionTooltip => 'Informácie o rozlíšeniach';
 
   @override
-  String get trimArea => 'Rozsah orezania';
+  String get trimArea => 'Rozsah skrátenia';
 
   @override
   String trimStartLabel(String time) {
@@ -746,7 +748,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get batchOnlySingleHint =>
-      'Orezanie a titulky sú dostupné len pre jedno video.';
+      'Skrátenie a titulky sú dostupné len pre jedno video.';
 
   @override
   String batchUnreadable(int count) {
@@ -873,7 +875,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Súbor s titulkami a rozsah orezania sa neukladajú.';
+      'Súbor s titulkami a rozsah skrátenia sa neukladajú.';
 
   @override
   String get presetNameTaken => 'Tento názov sa už používa.';

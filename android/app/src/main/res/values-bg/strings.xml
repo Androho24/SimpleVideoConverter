@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Видео конвертор</string>
+    <string name="notification_converting">Конвертиране…</string>
+    <string name="notification_done_title">Конвертирането завърши</string>
+    <string name="notification_done_tap">Докоснете, за да запазите или отхвърлите</string>
+    <string name="notification_channel_progress">Напредък на конвертирането</string>
+    <string name="notification_channel_done">Завършено конвертиране</string>
+</resources>

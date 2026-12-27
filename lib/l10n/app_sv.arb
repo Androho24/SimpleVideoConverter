@@ -221,7 +221,7 @@
   "subtitlePositionTop": "Upptill",
   "subtitleBackgroundTitle": "Grå bakgrund",
   "batchSummary": "{count} videor · {duration}",
-  "batchOnlySingleHint": "Beskärning och undertexter finns bara för en enskild video.",
+  "batchOnlySingleHint": "Trimning och undertexter finns bara för en enskild video.",
   "batchUnreadable": "Vissa videor kunde inte läsas och togs bort ({count}).",
   "batchTruncated": "Bara de första {max} videorna lades till.",
   "batchRemoveVideo": "Ta bort",

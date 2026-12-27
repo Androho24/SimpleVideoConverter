@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ভিডিও কনভার্টার</string>
+    <string name="notification_converting">কনভার্ট হচ্ছে…</string>
+    <string name="notification_done_title">কনভার্শন সম্পন্ন</string>
+    <string name="notification_done_tap">সংরক্ষণ বা বাদ দিতে ট্যাপ করুন</string>
+    <string name="notification_channel_progress">কনভার্শনের অগ্রগতি</string>
+    <string name="notification_channel_done">কনভার্শন সম্পন্ন</string>
+</resources>

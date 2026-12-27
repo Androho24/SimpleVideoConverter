@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../models/burn_in_subtitle.dart';
 import '../models/expert_settings.dart';
 import '../models/video_metadata.dart';
+import '../services/bidi_text.dart';
 import '../services/batch_planner.dart';
 import '../services/conversion_job_builder.dart';
 import '../services/ffmpeg_codec_options.dart';
@@ -92,9 +93,7 @@ class _ExpertControlsState extends State<ExpertControls> {
     _heightController = TextEditingController(
       text: initHeight == 0 ? '' : initHeight.toString(),
     );
-    _targetBitrateController = TextEditingController(
-      text: _targetBitrateLabel(widget.settings.targetBitrateKbps),
-    );
+    _targetBitrateController = TextEditingController();
     // ExpertSettings im Parent synchronisieren, falls Metadaten verwendet wurden
     if (widget.settings.width == 0 &&
         widget.settings.height == 0 &&
@@ -107,6 +106,15 @@ class _ExpertControlsState extends State<ExpertControls> {
         }
       });
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Nicht in initState: Die Beschriftung hängt an der Schreibrichtung.
+    _targetBitrateController.text = _targetBitrateLabel(
+      widget.settings.targetBitrateKbps,
+    );
   }
 
   @override
@@ -310,7 +318,11 @@ class _ExpertControlsState extends State<ExpertControls> {
         enabled: !_videoLocked && widget.metadata != null,
         requestFocusOnTap: false,
         initialSelection: s.resolutionPreset,
-        label: Text(l.resolutionPresetLabel),
+        label: Text(
+          l.resolutionPresetLabel,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         inputDecorationTheme: _menuDecoration,
         menuStyle: _menuStyle,
         dropdownMenuEntries: [
@@ -336,6 +348,11 @@ class _ExpertControlsState extends State<ExpertControls> {
         },
       );
 
+  /// Für Reihen mit vielen Knöpfen: lange Übersetzungen werden kleiner statt
+  /// mitten im Wort umzubrechen.
+  Widget _shrinkingLabel(String text) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+
   Widget _buildAspectRatioMenu(AppLocalizations l, ExpertSettings s) =>
       DropdownMenu<String>(
         key: ValueKey('expert_aspect_ratio_${s.aspectRatio}'),
@@ -343,7 +360,11 @@ class _ExpertControlsState extends State<ExpertControls> {
         enabled: !_videoLocked && widget.metadata != null,
         requestFocusOnTap: false,
         initialSelection: s.aspectRatio,
-        label: Text(l.aspectRatioLabel),
+        label: Text(
+          l.aspectRatioLabel,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         inputDecorationTheme: _menuDecoration,
         menuStyle: _menuStyle,
         dropdownMenuEntries: [
@@ -421,14 +442,15 @@ class _ExpertControlsState extends State<ExpertControls> {
       return [
         DropdownMenuEntry(value: 0, label: l.silent),
         for (final b in [192, 256, 320, 384, 448, 640])
-          DropdownMenuEntry(value: b, label: '$b kbps'),
+          DropdownMenuEntry(value: b, label: isolateLtr(context, '$b kbps')),
       ];
     }
     final maxBitrate = codec == 'opus' ? 192 : 320;
     return [
       DropdownMenuEntry(value: 0, label: l.silent),
       for (final b in [64, 96, 128, 192, 320])
-        if (b <= maxBitrate) DropdownMenuEntry(value: b, label: '$b kbps'),
+        if (b <= maxBitrate)
+          DropdownMenuEntry(value: b, label: isolateLtr(context, '$b kbps')),
     ];
   }
 
@@ -438,7 +460,7 @@ class _ExpertControlsState extends State<ExpertControls> {
   ) {
     final srcCh = widget.metadata?.audioChannels ?? 0;
     return [
-      ButtonSegment(value: 0, label: Text(l.audioChannelOriginal)),
+      ButtonSegment(value: 0, label: _shrinkingLabel(l.audioChannelOriginal)),
       if (srcCh >= 6 && s.audioCodec != 'mp3')
         const ButtonSegment(value: 6, label: Text('5.1')),
       if (srcCh != 1)
@@ -623,11 +645,12 @@ class _ExpertControlsState extends State<ExpertControls> {
 
   /// Gibt einen lesbaren Label für eine Ziel-Bitrate in kbps zurück.
   String _targetBitrateLabel(int kbps) {
-    if (kbps < 1000) return '$kbps kbps';
+    if (kbps < 1000) return isolateLtr(context, '$kbps kbps');
     final mbps = kbps / 1000;
-    return mbps == mbps.truncateToDouble()
-        ? '${mbps.toInt()} Mbps'
-        : '$mbps Mbps';
+    return isolateLtr(
+      context,
+      mbps == mbps.truncateToDouble() ? '${mbps.toInt()} Mbps' : '$mbps Mbps',
+    );
   }
 
   /// Öffnet den Eingabedialog für einen eigenen Bitraten-Wert. Der bestätigte
@@ -1121,7 +1144,7 @@ class _ExpertControlsState extends State<ExpertControls> {
           SegmentedButton<int>(
             showSelectedIcon: false,
             segments: [
-              ButtonSegment(value: 0, label: Text(l.orig)),
+              ButtonSegment(value: 0, label: _shrinkingLabel(l.orig)),
               ButtonSegment(value: 24, label: Text('24')),
               ButtonSegment(value: 25, label: Text('25')),
               ButtonSegment(value: 30, label: Text('30')),
