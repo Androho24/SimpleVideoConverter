@@ -282,5 +282,19 @@
   "welcomeExpertTitle": "Modo Avançado",
   "welcomeExpertDescription": "Defina codec, formato, resolução e taxa de bits do seu jeito e adicione legendas.",
   "welcomeOutro": "Boas conversões!",
-  "welcomeStart": "Começar"
+  "welcomeStart": "Começar",
+  "presetLabel": "Predefinição",
+  "presetDefault": "Padrão",
+  "presetModified": "Predefinição (alterada)",
+  "presetNew": "Nova predefinição",
+  "presetSave": "Salvar predefinição",
+  "presetName": "Nome",
+  "presetSaveHint": "O arquivo de legendas e o intervalo de corte não são salvos.",
+  "presetNameTaken": "Este nome já está em uso.",
+  "presetOverwriteContent": "“{name}” já existe. Substituir?",
+  "presetOverwrite": "Substituir",
+  "presetRename": "Renomear predefinição",
+  "presetDelete": "Excluir predefinição",
+  "presetDeleteContent": "Excluir a predefinição “{name}”?",
+  "presetSaved": "Predefinição “{name}” salva."
 }

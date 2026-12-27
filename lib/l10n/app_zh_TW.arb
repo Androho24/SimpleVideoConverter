@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "專家模式",
   "welcomeExpertDescription": "自行設定編解碼器、格式、解析度和位元率，還能加入字幕。",
   "welcomeOutro": "祝你轉檔愉快！",
-  "welcomeStart": "開始使用"
+  "welcomeStart": "開始使用",
+  "presetLabel": "預設組合",
+  "presetDefault": "預設值",
+  "presetModified": "預設組合（已變更）",
+  "presetNew": "新增預設組合",
+  "presetSave": "儲存預設組合",
+  "presetName": "名稱",
+  "presetSaveHint": "字幕檔和剪輯範圍不會儲存。",
+  "presetNameTaken": "這個名稱已在使用中。",
+  "presetOverwriteContent": "「{name}」已存在。要覆寫嗎？",
+  "presetOverwrite": "覆寫",
+  "presetRename": "重新命名預設組合",
+  "presetDelete": "刪除預設組合",
+  "presetDeleteContent": "要刪除預設組合「{name}」嗎？",
+  "presetSaved": "已儲存預設組合「{name}」。"
 }

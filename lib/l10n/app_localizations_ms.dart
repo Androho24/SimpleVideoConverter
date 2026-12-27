@@ -851,4 +851,53 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Mari mulakan';
+
+  @override
+  String get presetLabel => 'Praset';
+
+  @override
+  String get presetDefault => 'Lalai';
+
+  @override
+  String get presetModified => 'Praset (diubah)';
+
+  @override
+  String get presetNew => 'Praset baharu';
+
+  @override
+  String get presetSave => 'Simpan praset';
+
+  @override
+  String get presetName => 'Nama';
+
+  @override
+  String get presetSaveHint =>
+      'Fail sari kata dan julat potongan tidak disimpan.';
+
+  @override
+  String get presetNameTaken => 'Nama ini sudah digunakan.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” sudah wujud. Tulis ganti?';
+  }
+
+  @override
+  String get presetOverwrite => 'Tulis ganti';
+
+  @override
+  String get presetRename => 'Namakan semula praset';
+
+  @override
+  String get presetDelete => 'Padam praset';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Padam praset “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Praset “$name” disimpan.';
+  }
 }

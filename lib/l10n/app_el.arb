@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Λειτουργία για προχωρημένους",
   "welcomeExpertDescription": "Ορίστε μόνοι σας κωδικοποιητή, μορφή, ανάλυση και ρυθμό μετάδοσης bit και προσθέστε υπότιτλους.",
   "welcomeOutro": "Καλές μετατροπές!",
-  "welcomeStart": "Ξεκινάμε"
+  "welcomeStart": "Ξεκινάμε",
+  "presetLabel": "Προφίλ",
+  "presetDefault": "Προεπιλογή",
+  "presetModified": "Προφίλ (τροποποιημένο)",
+  "presetNew": "Νέο προφίλ",
+  "presetSave": "Αποθήκευση προφίλ",
+  "presetName": "Όνομα",
+  "presetSaveHint": "Το αρχείο υποτίτλων και το εύρος περικοπής δεν αποθηκεύονται.",
+  "presetNameTaken": "Αυτό το όνομα χρησιμοποιείται ήδη.",
+  "presetOverwriteContent": "Το «{name}» υπάρχει ήδη. Αντικατάσταση;",
+  "presetOverwrite": "Αντικατάσταση",
+  "presetRename": "Μετονομασία προφίλ",
+  "presetDelete": "Διαγραφή προφίλ",
+  "presetDeleteContent": "Διαγραφή του προφίλ «{name}»;",
+  "presetSaved": "Το προφίλ «{name}» αποθηκεύτηκε."
 }

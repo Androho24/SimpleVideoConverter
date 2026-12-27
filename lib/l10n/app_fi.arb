@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Asiantuntijatila",
   "welcomeExpertDescription": "Valitse itse koodekki, muoto, resoluutio ja bittinopeus sekä lisää tekstitykset.",
   "welcomeOutro": "Mukavia muunnoshetkiä!",
-  "welcomeStart": "Aloitetaan"
+  "welcomeStart": "Aloitetaan",
+  "presetLabel": "Esiasetus",
+  "presetDefault": "Oletus",
+  "presetModified": "Esiasetus (muokattu)",
+  "presetNew": "Uusi esiasetus",
+  "presetSave": "Tallenna esiasetus",
+  "presetName": "Nimi",
+  "presetSaveHint": "Tekstitystiedostoa ja leikkausaluetta ei tallenneta.",
+  "presetNameTaken": "Nimi on jo käytössä.",
+  "presetOverwriteContent": "”{name}” on jo olemassa. Korvataanko se?",
+  "presetOverwrite": "Korvaa",
+  "presetRename": "Nimeä esiasetus uudelleen",
+  "presetDelete": "Poista esiasetus",
+  "presetDeleteContent": "Poistetaanko esiasetus ”{name}”?",
+  "presetSaved": "Esiasetus ”{name}” tallennettu."
 }

@@ -285,5 +285,19 @@
   "welcomeExpertTitle": "Režim pro pokročilé",
   "welcomeExpertDescription": "Sami určete kodek, formát, rozlišení a datový tok a přidejte titulky.",
   "welcomeOutro": "Příjemné převádění!",
-  "welcomeStart": "Pojďme na to"
+  "welcomeStart": "Pojďme na to",
+  "presetLabel": "Předvolba",
+  "presetDefault": "Výchozí",
+  "presetModified": "Předvolba (změněná)",
+  "presetNew": "Nová předvolba",
+  "presetSave": "Uložit předvolbu",
+  "presetName": "Název",
+  "presetSaveHint": "Soubor s titulky a rozsah střihu se neukládají.",
+  "presetNameTaken": "Tento název se už používá.",
+  "presetOverwriteContent": "„{name}“ už existuje. Přepsat?",
+  "presetOverwrite": "Přepsat",
+  "presetRename": "Přejmenovat předvolbu",
+  "presetDelete": "Smazat předvolbu",
+  "presetDeleteContent": "Smazat předvolbu „{name}“?",
+  "presetSaved": "Předvolba „{name}“ byla uložena."
 }

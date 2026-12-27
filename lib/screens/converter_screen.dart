@@ -16,6 +16,7 @@ import 'package:video_player/video_player.dart';
 import '../l10n/app_localizations.dart';
 import '../models/batch_video.dart';
 import '../models/burn_in_subtitle.dart';
+import '../models/expert_preset.dart';
 import '../models/expert_settings.dart';
 import '../models/quality_option.dart';
 import '../models/video_metadata.dart';
@@ -26,6 +27,8 @@ import '../services/ad_config.dart';
 import '../services/batch_conversion_controller.dart';
 import '../services/batch_planner.dart';
 import '../services/conversion_job_builder.dart';
+import '../services/expert_preset_store.dart';
+import '../services/expert_settings_adapter.dart';
 import '../services/ffmpeg_codec_options.dart';
 import '../services/gallery_service.dart';
 import '../services/hardware_encoder_service.dart';
@@ -44,6 +47,7 @@ import '../widgets/app_header.dart';
 import '../widgets/batch_video_list.dart';
 import '../widgets/convert_section.dart';
 import '../widgets/expert_controls.dart';
+import '../widgets/expert_preset_bar.dart';
 import '../widgets/load_error_dialog.dart';
 import '../widgets/quality_selector.dart';
 import '../widgets/trim_slider.dart';
@@ -91,6 +95,11 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   String _videoCodec = PreferencesService.videoCodecH264;
   bool _hardwareHevcAvailable = false;
   ExpertSettings _expertSettings = const ExpertSettings();
+  final _presetStore = ExpertPresetStore();
+
+  /// Der Eintrag „Standard“: Ausgangswerte mit dem Codec, der beim Start in
+  /// den Einstellungen stand.
+  ExpertSettings _defaultExpertSettings = const ExpertSettings();
   bool _isPickingSubtitle = false;
   VideoPlayerController? _playerController;
   Timer? _seekDebounce;
@@ -100,8 +109,8 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   List<BatchVideo> _batchVideos = const [];
 
   /// Stellvertreter für die Einstellungs-Widgets (BatchPlanner). Einmal pro
-  /// Auswahl gebaut, nicht pro build: ExpertControls setzt seine Maße zurück,
-  /// sobald sich das Metadaten-Objekt ändert.
+  /// Auswahl gebaut, nicht pro build: Ein neues Metadaten-Objekt gilt in
+  /// ExpertControls als neues Video.
   VideoMetadata? _batchMetadata;
 
   bool get _isBatch => _batchVideos.length > 1;
@@ -300,6 +309,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     final quality = await PreferencesService.getLastQualityIndex();
     final videoCodec = await PreferencesService.getVideoCodec();
     final hardwareHevc = await HardwareEncoderService.hasHardwareHevcEncoder();
+    await _presetStore.load();
     if (mounted) {
       setState(() {
         _hardwareHevcAvailable = hardwareHevc;
@@ -308,9 +318,95 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
         _cpuWarningDismissed = dismissed;
         _selectedQualityIndex = quality;
         _videoCodec = videoCodec;
-        _expertSettings = _expertSettings.copyWith(videoCodec: videoCodec);
+        _defaultExpertSettings = ExpertSettings(videoCodec: videoCodec);
+        _expertSettings = _applyToCurrentVideo(_presetTemplate);
       });
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // Voreinstellungen des Expertenmodus
+  // -------------------------------------------------------------------------
+
+  ExpertSettings get _presetTemplate =>
+      _presetStore.active?.settings ?? _defaultExpertSettings;
+
+  bool get _presetModified => ExpertSettingsAdapter.isModified(
+    _expertSettings,
+    template: _presetTemplate,
+    metadata: _settingsMetadata,
+    hardwareEncoderAvailable: _hardwareHevcAvailable,
+  );
+
+  ExpertSettings _applyToCurrentVideo(ExpertSettings template) =>
+      ExpertSettingsAdapter.apply(
+        template,
+        current: _expertSettings,
+        metadata: _settingsMetadata,
+        hardwareEncoderAvailable: _hardwareHevcAvailable,
+      );
+
+  /// Experteneinstellungen für ein neu geladenes Video. Vor dem Wechsel der
+  /// Metadaten aufrufen: Ob die Voreinstellung verändert wurde, entscheidet
+  /// sich am bisherigen Video. Eigene Änderungen daran bleiben erhalten.
+  ExpertSettings _expertSettingsForNewVideo(VideoMetadata meta) {
+    final preset = _presetStore.active;
+    if (preset == null) {
+      return ExpertSettingsAdapter.forNewVideo(_expertSettings, meta);
+    }
+    return ExpertSettingsAdapter.apply(
+      _presetModified ? _expertSettings : preset.settings,
+      current: _expertSettings,
+      metadata: meta,
+      hardwareEncoderAvailable: _hardwareHevcAvailable,
+    );
+  }
+
+  Future<void> _selectPreset(ExpertPreset? preset) async {
+    await _presetStore.select(preset);
+    if (!mounted) return;
+    setState(() => _expertSettings = _applyToCurrentVideo(_presetTemplate));
+    _updateEstimatedSize();
+  }
+
+  Future<void> _addPreset() async {
+    final name = await showNewPresetDialog(
+      context,
+      store: _presetStore,
+      initialName: _presetStore.suggestName(_expertSettings),
+    );
+    if (name != null) await _savePresetAs(name);
+  }
+
+  Future<void> _savePresetAs(String name) async {
+    await _presetStore.save(name, _expertSettings);
+    if (!mounted) return;
+    setState(() {});
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.presetSaved(name)),
+        ),
+      );
+  }
+
+  Future<void> _renamePreset(ExpertPreset preset) async {
+    final name = await showRenamePresetDialog(
+      context,
+      store: _presetStore,
+      preset: preset,
+    );
+    if (name == null) return;
+    await _presetStore.rename(preset, name);
+    if (mounted) setState(() {});
+  }
+
+  /// Die Einstellungen bleiben stehen, nur der gespeicherte Eintrag geht.
+  Future<void> _deletePreset(ExpertPreset preset) async {
+    if (!await confirmDeletePreset(context, preset)) return;
+    await _presetStore.delete(preset);
+    if (mounted) setState(() {});
   }
 
   Future<void> _refreshCodecPreferences() async {
@@ -508,7 +604,9 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     final oldController = _playerController;
     final representative = BatchPlanner.representativeMetadata(videos);
     final quality = _adjustedQualityIndex(representative);
+    final expertSettings = _expertSettingsForNewVideo(representative);
     setState(() {
+      _expertSettings = expertSettings;
       _isLoading = false;
       _videoSource = null;
       _videoDisplayName = null;
@@ -542,7 +640,9 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   Future<void> _replaceBatch(List<BatchVideo> remaining) async {
     if (remaining.length >= 2) {
       final representative = BatchPlanner.representativeMetadata(remaining);
+      final expertSettings = _expertSettingsForNewVideo(representative);
       setState(() {
+        _expertSettings = expertSettings;
         _batchVideos = remaining;
         _batchMetadata = representative;
         _selectedQualityIndex = _adjustedQualityIndex(representative);
@@ -690,9 +790,11 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     final replacesVideo = _videoSource != null;
 
     final adjustedQualityIndex = _adjustedQualityIndex(meta);
+    final expertSettings = _expertSettingsForNewVideo(meta);
 
     setState(() {
       _clearBatch();
+      _expertSettings = expertSettings;
       _isLoading = false;
       _videoSource = source;
       _videoDisplayName = displayName;
@@ -1475,6 +1577,17 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                 const SizedBox(height: 16),
 
                 if (_isExpertMode) ...[
+                  ExpertPresetBar(
+                    presets: _presetStore.presets,
+                    active: _presetStore.active,
+                    modified: _presetModified,
+                    onSelected: _selectPreset,
+                    onSave: (preset) => _savePresetAs(preset.name),
+                    onAdd: _addPreset,
+                    onRename: _renamePreset,
+                    onDelete: _deletePreset,
+                  ),
+                  const SizedBox(height: 16),
                   ExpertControls(
                     settings: _expertSettings,
                     isConverting: false,

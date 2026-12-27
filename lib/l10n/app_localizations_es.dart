@@ -857,6 +857,55 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Empezar';
+
+  @override
+  String get presetLabel => 'Ajuste guardado';
+
+  @override
+  String get presetDefault => 'Predeterminado';
+
+  @override
+  String get presetModified => 'Ajuste guardado (modificado)';
+
+  @override
+  String get presetNew => 'Nuevo ajuste';
+
+  @override
+  String get presetSave => 'Guardar ajuste';
+
+  @override
+  String get presetName => 'Nombre';
+
+  @override
+  String get presetSaveHint =>
+      'El archivo de subtítulos y el rango de recorte no se guardan.';
+
+  @override
+  String get presetNameTaken => 'Este nombre ya está en uso.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '«$name» ya existe. ¿Sobrescribirlo?';
+  }
+
+  @override
+  String get presetOverwrite => 'Sobrescribir';
+
+  @override
+  String get presetRename => 'Cambiar nombre del ajuste';
+
+  @override
+  String get presetDelete => 'Eliminar ajuste';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '¿Eliminar el ajuste «$name»?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Ajuste «$name» guardado.';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -1710,4 +1759,53 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get welcomeStart => 'Comenzar';
+
+  @override
+  String get presetLabel => 'Ajuste guardado';
+
+  @override
+  String get presetDefault => 'Predeterminado';
+
+  @override
+  String get presetModified => 'Ajuste guardado (modificado)';
+
+  @override
+  String get presetNew => 'Nuevo ajuste';
+
+  @override
+  String get presetSave => 'Guardar ajuste';
+
+  @override
+  String get presetName => 'Nombre';
+
+  @override
+  String get presetSaveHint =>
+      'El archivo de subtítulos y el rango de recorte no se guardan.';
+
+  @override
+  String get presetNameTaken => 'Este nombre ya está en uso.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” ya existe. ¿Quieres sobrescribirlo?';
+  }
+
+  @override
+  String get presetOverwrite => 'Sobrescribir';
+
+  @override
+  String get presetRename => 'Cambiar nombre del ajuste';
+
+  @override
+  String get presetDelete => 'Eliminar ajuste';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '¿Eliminar el ajuste “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Ajuste “$name” guardado.';
+  }
 }

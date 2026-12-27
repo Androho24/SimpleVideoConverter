@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Modo experto",
   "welcomeExpertDescription": "Elige a tu gusto el códec, el formato, la resolución y la tasa de bits, y agrega subtítulos.",
   "welcomeOutro": "¡Disfruta convirtiendo!",
-  "welcomeStart": "Comenzar"
+  "welcomeStart": "Comenzar",
+  "presetLabel": "Ajuste guardado",
+  "presetDefault": "Predeterminado",
+  "presetModified": "Ajuste guardado (modificado)",
+  "presetNew": "Nuevo ajuste",
+  "presetSave": "Guardar ajuste",
+  "presetName": "Nombre",
+  "presetSaveHint": "El archivo de subtítulos y el rango de recorte no se guardan.",
+  "presetNameTaken": "Este nombre ya está en uso.",
+  "presetOverwriteContent": "“{name}” ya existe. ¿Quieres sobrescribirlo?",
+  "presetOverwrite": "Sobrescribir",
+  "presetRename": "Cambiar nombre del ajuste",
+  "presetDelete": "Eliminar ajuste",
+  "presetDeleteContent": "¿Eliminar el ajuste “{name}”?",
+  "presetSaved": "Ajuste “{name}” guardado."
 }

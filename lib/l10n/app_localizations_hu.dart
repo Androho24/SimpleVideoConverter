@@ -853,4 +853,53 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Kezdjük';
+
+  @override
+  String get presetLabel => 'Mentett beállítás';
+
+  @override
+  String get presetDefault => 'Alapértelmezett';
+
+  @override
+  String get presetModified => 'Mentett beállítás (módosítva)';
+
+  @override
+  String get presetNew => 'Új beállítás';
+
+  @override
+  String get presetSave => 'Beállítás mentése';
+
+  @override
+  String get presetName => 'Név';
+
+  @override
+  String get presetSaveHint =>
+      'A feliratfájl és a vágási tartomány nem kerül mentésre.';
+
+  @override
+  String get presetNameTaken => 'Ez a név már foglalt.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return 'A(z) „$name” már létezik. Felülírod?';
+  }
+
+  @override
+  String get presetOverwrite => 'Felülírás';
+
+  @override
+  String get presetRename => 'Beállítás átnevezése';
+
+  @override
+  String get presetDelete => 'Beállítás törlése';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Törlöd a(z) „$name” beállítást?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'A(z) „$name” beállítás mentve.';
+  }
 }

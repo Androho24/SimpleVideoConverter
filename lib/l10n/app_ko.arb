@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "전문가 모드",
   "welcomeExpertDescription": "코덱, 형식, 해상도, 비트레이트를 직접 정하고 자막을 추가할 수 있습니다.",
   "welcomeOutro": "즐겁게 변환하세요!",
-  "welcomeStart": "시작하기"
+  "welcomeStart": "시작하기",
+  "presetLabel": "프리셋",
+  "presetDefault": "기본값",
+  "presetModified": "프리셋 (변경됨)",
+  "presetNew": "새 프리셋",
+  "presetSave": "프리셋 저장",
+  "presetName": "이름",
+  "presetSaveHint": "자막 파일과 자르기 구간은 저장되지 않습니다.",
+  "presetNameTaken": "이미 사용 중인 이름입니다.",
+  "presetOverwriteContent": "‘{name}’이(가) 이미 있습니다. 덮어쓸까요?",
+  "presetOverwrite": "덮어쓰기",
+  "presetRename": "프리셋 이름 변경",
+  "presetDelete": "프리셋 삭제",
+  "presetDeleteContent": "‘{name}’ 프리셋을 삭제할까요?",
+  "presetSaved": "‘{name}’ 프리셋을 저장했습니다."
 }

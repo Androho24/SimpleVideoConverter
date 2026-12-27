@@ -70,11 +70,12 @@ class _ExpertControlsState extends State<ExpertControls> {
   late final TextEditingController _widthController;
   late final TextEditingController _heightController;
   late final TextEditingController _targetBitrateController;
-  bool _aspectLocked = true;
+  late bool _aspectLocked;
 
   @override
   void initState() {
     super.initState();
+    _aspectLocked = widget.settings.aspectRatio != ExpertSettings.aspectCustom;
     // Bevorzuge explizit gesetzte Werte aus settings; falle auf Metadaten zurück
     // (z.B. beim Wechsel Normal → Expert mit bereits geladenem Video)
     final initWidth = widget.settings.width != 0
@@ -115,32 +116,19 @@ class _ExpertControlsState extends State<ExpertControls> {
         widget.settings.targetBitrateKbps,
       );
     }
-    if (widget.metadata != oldWidget.metadata && widget.metadata != null) {
-      _widthController.text = widget.metadata!.width.toString();
-      _heightController.text = widget.metadata!.height.toString();
-      setState(() => _aspectLocked = true);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        var updated = widget.settings.copyWith(
-          resolutionPreset: 0,
-          aspectRatio: ExpertSettings.aspectOriginal,
-          width: widget.metadata!.width,
-          height: widget.metadata!.height,
-        );
-        // AC3 zurücksetzen wenn neues Video kein Surround hat
-        if (updated.audioCodec == 'ac3' &&
-            (widget.metadata?.audioChannels ?? 0) < 3) {
-          updated = updated.copyWith(audioCodec: 'aac', audioBitrate: 128);
-        }
-        // Kanal-Auswahl zurücksetzen wenn nicht mehr mit Quelle kompatibel
-        final srcCh = widget.metadata?.audioChannels ?? 0;
-        if ((updated.audioChannels == 6 && srcCh < 6) ||
-            (updated.audioChannels == 2 && srcCh == 1)) {
-          updated = updated.copyWith(audioChannels: 0);
-        }
-        updated = _withCompatibleContainer(updated);
-        widget.onChanged(updated);
-      });
+    // Maße von außen: neues Video oder Voreinstellung, beides rechnet der
+    // Screen über den ExpertSettingsAdapter. Eigene Eingaben stehen schon in
+    // den Feldern; sie neu zu setzen würde den Cursor versetzen.
+    final s = widget.settings;
+    if ((int.tryParse(_widthController.text) ?? 0) != s.width ||
+        (int.tryParse(_heightController.text) ?? 0) != s.height) {
+      _setDimensionFields(s.width, s.height);
+    }
+    final isCustom = s.aspectRatio == ExpertSettings.aspectCustom;
+    if (widget.metadata != oldWidget.metadata ||
+        isCustom !=
+            (oldWidget.settings.aspectRatio == ExpertSettings.aspectCustom)) {
+      _aspectLocked = !isCustom;
     }
   }
 
@@ -498,12 +486,8 @@ class _ExpertControlsState extends State<ExpertControls> {
   }
 
   String _videoCodecLabel(AppLocalizations l, String codec) => switch (codec) {
-    MediaFormatCompatibility.videoCodecH264 => 'H.264',
-    MediaFormatCompatibility.videoCodecH265 => 'H.265',
-    MediaFormatCompatibility.videoCodecVp9 => 'VP9',
-    MediaFormatCompatibility.videoCodecAv1 => 'AV1',
     MediaFormatCompatibility.videoCodecXvid => l.xvidLegacyLabel,
-    _ => codec.toUpperCase(),
+    _ => MediaFormatCompatibility.videoCodecLabel(codec),
   };
 
   /// VP9 und AV1 haben eine 0–63-Skala mit anderer Bedeutung als die 0–51 von
@@ -541,15 +525,6 @@ class _ExpertControlsState extends State<ExpertControls> {
         ? '${l.av1SlowHint} ${l.av1HighResHint}'
         : l.av1SlowHint;
   }
-
-  String _audioCodecLabel(String codec) => switch (codec) {
-    MediaFormatCompatibility.audioCodecAac => 'AAC',
-    MediaFormatCompatibility.audioCodecMp3 => 'MP3',
-    MediaFormatCompatibility.audioCodecOpus => 'Opus',
-    MediaFormatCompatibility.audioCodecAc3 => 'AC3',
-    MediaFormatCompatibility.audioCodecVorbis => 'Vorbis',
-    _ => codec.toUpperCase(),
-  };
 
   Widget _choiceChip({
     required Key key,
@@ -1150,7 +1125,7 @@ class _ExpertControlsState extends State<ExpertControls> {
             ])
               _choiceChip(
                 key: ValueKey('expert_audio_codec_$codec'),
-                label: _audioCodecLabel(codec),
+                label: MediaFormatCompatibility.audioCodecLabel(codec),
                 selected: s.audioCodec == codec,
                 enabled: !widget.isConverting && s.audioBitrate != 0,
                 onSelected: () {
@@ -1386,7 +1361,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               return Text(
                 l.compatibleFormatsHint(
                   _videoCodecLabel(l, s.videoCodec),
-                  _audioCodecLabel(s.audioCodec),
+                  MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
                   compatible,
                 ),
                 style: theme.textTheme.bodySmall?.copyWith(

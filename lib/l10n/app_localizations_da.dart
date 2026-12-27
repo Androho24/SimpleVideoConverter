@@ -853,4 +853,52 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Kom i gang';
+
+  @override
+  String get presetLabel => 'Forudindstilling';
+
+  @override
+  String get presetDefault => 'Standard';
+
+  @override
+  String get presetModified => 'Forudindstilling (ændret)';
+
+  @override
+  String get presetNew => 'Ny forudindstilling';
+
+  @override
+  String get presetSave => 'Gem forudindstilling';
+
+  @override
+  String get presetName => 'Navn';
+
+  @override
+  String get presetSaveHint => 'Undertekstfilen og trimområdet gemmes ikke.';
+
+  @override
+  String get presetNameTaken => 'Navnet er allerede i brug.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” findes allerede. Vil du overskrive den?';
+  }
+
+  @override
+  String get presetOverwrite => 'Overskriv';
+
+  @override
+  String get presetRename => 'Omdøb forudindstilling';
+
+  @override
+  String get presetDelete => 'Slet forudindstilling';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Vil du slette forudindstillingen “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Forudindstillingen “$name” er gemt.';
+  }
 }

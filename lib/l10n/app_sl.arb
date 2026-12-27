@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Napredni način",
   "welcomeExpertDescription": "Sami določite kodek, obliko, ločljivost in bitno hitrost ter dodajte podnapise.",
   "welcomeOutro": "Prijetno pretvarjanje!",
-  "welcomeStart": "Začnimo"
+  "welcomeStart": "Začnimo",
+  "presetLabel": "Prednastavitev",
+  "presetDefault": "Privzeto",
+  "presetModified": "Prednastavitev (spremenjena)",
+  "presetNew": "Nova prednastavitev",
+  "presetSave": "Shrani prednastavitev",
+  "presetName": "Ime",
+  "presetSaveHint": "Datoteka s podnapisi in obseg obrezovanja se ne shranita.",
+  "presetNameTaken": "To ime je že v uporabi.",
+  "presetOverwriteContent": "»{name}« že obstaja. Želite prepisati?",
+  "presetOverwrite": "Prepiši",
+  "presetRename": "Preimenuj prednastavitev",
+  "presetDelete": "Izbriši prednastavitev",
+  "presetDeleteContent": "Želite izbrisati prednastavitev »{name}«?",
+  "presetSaved": "Prednastavitev »{name}« je shranjena."
 }

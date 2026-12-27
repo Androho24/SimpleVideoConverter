@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Chế độ chuyên gia",
   "welcomeExpertDescription": "Tự chọn bộ mã hóa, định dạng, độ phân giải và tốc độ bit, đồng thời thêm phụ đề.",
   "welcomeOutro": "Chúc bạn chuyển đổi vui vẻ!",
-  "welcomeStart": "Bắt đầu"
+  "welcomeStart": "Bắt đầu",
+  "presetLabel": "Cấu hình sẵn",
+  "presetDefault": "Mặc định",
+  "presetModified": "Cấu hình sẵn (đã thay đổi)",
+  "presetNew": "Cấu hình mới",
+  "presetSave": "Lưu cấu hình",
+  "presetName": "Tên",
+  "presetSaveHint": "Tệp phụ đề và đoạn cắt không được lưu.",
+  "presetNameTaken": "Tên này đã được dùng.",
+  "presetOverwriteContent": "“{name}” đã tồn tại. Ghi đè?",
+  "presetOverwrite": "Ghi đè",
+  "presetRename": "Đổi tên cấu hình",
+  "presetDelete": "Xóa cấu hình",
+  "presetDeleteContent": "Xóa cấu hình “{name}”?",
+  "presetSaved": "Đã lưu cấu hình “{name}”."
 }

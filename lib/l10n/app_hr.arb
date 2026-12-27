@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Stručni način rada",
   "welcomeExpertDescription": "Sami odredite kodek, format, razlučivost i brzinu prijenosa te dodajte titlove.",
   "welcomeOutro": "Ugodno pretvaranje!",
-  "welcomeStart": "Krenimo"
+  "welcomeStart": "Krenimo",
+  "presetLabel": "Predložak",
+  "presetDefault": "Zadano",
+  "presetModified": "Predložak (izmijenjen)",
+  "presetNew": "Novi predložak",
+  "presetSave": "Spremi predložak",
+  "presetName": "Naziv",
+  "presetSaveHint": "Datoteka s titlovima i raspon rezanja ne spremaju se.",
+  "presetNameTaken": "Taj se naziv već koristi.",
+  "presetOverwriteContent": "„{name}” već postoji. Zamijeniti?",
+  "presetOverwrite": "Zamijeni",
+  "presetRename": "Preimenuj predložak",
+  "presetDelete": "Izbriši predložak",
+  "presetDeleteContent": "Izbrisati predložak „{name}”?",
+  "presetSaved": "Predložak „{name}” spremljen je."
 }

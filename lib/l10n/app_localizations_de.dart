@@ -853,4 +853,53 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Los geht\'s';
+
+  @override
+  String get presetLabel => 'Voreinstellung';
+
+  @override
+  String get presetDefault => 'Standard';
+
+  @override
+  String get presetModified => 'Voreinstellung (geändert)';
+
+  @override
+  String get presetNew => 'Neue Voreinstellung';
+
+  @override
+  String get presetSave => 'Voreinstellung speichern';
+
+  @override
+  String get presetName => 'Name';
+
+  @override
+  String get presetSaveHint =>
+      'Untertiteldatei und Trim-Bereich werden nicht gespeichert.';
+
+  @override
+  String get presetNameTaken => 'Dieser Name ist schon vergeben.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '„$name“ gibt es schon. Überschreiben?';
+  }
+
+  @override
+  String get presetOverwrite => 'Überschreiben';
+
+  @override
+  String get presetRename => 'Voreinstellung umbenennen';
+
+  @override
+  String get presetDelete => 'Voreinstellung löschen';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Voreinstellung „$name“ löschen?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Voreinstellung „$name“ gespeichert.';
+  }
 }

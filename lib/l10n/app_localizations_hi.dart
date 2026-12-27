@@ -850,4 +850,52 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get welcomeStart => 'शुरू करें';
+
+  @override
+  String get presetLabel => 'प्रीसेट';
+
+  @override
+  String get presetDefault => 'डिफ़ॉल्ट';
+
+  @override
+  String get presetModified => 'प्रीसेट (बदला गया)';
+
+  @override
+  String get presetNew => 'नया प्रीसेट';
+
+  @override
+  String get presetSave => 'प्रीसेट सेव करें';
+
+  @override
+  String get presetName => 'नाम';
+
+  @override
+  String get presetSaveHint => 'सबटाइटल फ़ाइल और ट्रिम रेंज सेव नहीं होती हैं।';
+
+  @override
+  String get presetNameTaken => 'यह नाम पहले से इस्तेमाल में है।';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” पहले से मौजूद है। क्या इसे बदलना है?';
+  }
+
+  @override
+  String get presetOverwrite => 'बदलें';
+
+  @override
+  String get presetRename => 'प्रीसेट का नाम बदलें';
+
+  @override
+  String get presetDelete => 'प्रीसेट मिटाएँ';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'प्रीसेट “$name” मिटाएँ?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'प्रीसेट “$name” सेव हो गया।';
+  }
 }

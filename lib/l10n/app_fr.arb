@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Mode Expert",
   "welcomeExpertDescription": "Choisissez vous-même le codec, le format, la résolution et le débit binaire, et ajoutez des sous-titres.",
   "welcomeOutro": "Bonnes conversions !",
-  "welcomeStart": "C'est parti"
+  "welcomeStart": "C'est parti",
+  "presetLabel": "Préréglage",
+  "presetDefault": "Par défaut",
+  "presetModified": "Préréglage (modifié)",
+  "presetNew": "Nouveau préréglage",
+  "presetSave": "Enregistrer le préréglage",
+  "presetName": "Nom",
+  "presetSaveHint": "Le fichier de sous-titres et la plage de découpe ne sont pas enregistrés.",
+  "presetNameTaken": "Ce nom est déjà utilisé.",
+  "presetOverwriteContent": "« {name} » existe déjà. Le remplacer ?",
+  "presetOverwrite": "Remplacer",
+  "presetRename": "Renommer le préréglage",
+  "presetDelete": "Supprimer le préréglage",
+  "presetDeleteContent": "Supprimer le préréglage « {name} » ?",
+  "presetSaved": "Préréglage « {name} » enregistré."
 }

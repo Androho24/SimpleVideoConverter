@@ -853,4 +853,53 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Iniziamo';
+
+  @override
+  String get presetLabel => 'Preset';
+
+  @override
+  String get presetDefault => 'Predefinito';
+
+  @override
+  String get presetModified => 'Preset (modificato)';
+
+  @override
+  String get presetNew => 'Nuovo preset';
+
+  @override
+  String get presetSave => 'Salva preset';
+
+  @override
+  String get presetName => 'Nome';
+
+  @override
+  String get presetSaveHint =>
+      'Il file dei sottotitoli e l\'intervallo di taglio non vengono salvati.';
+
+  @override
+  String get presetNameTaken => 'Questo nome è già in uso.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” esiste già. Sovrascriverlo?';
+  }
+
+  @override
+  String get presetOverwrite => 'Sovrascrivi';
+
+  @override
+  String get presetRename => 'Rinomina preset';
+
+  @override
+  String get presetDelete => 'Elimina preset';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Eliminare il preset “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Preset “$name” salvato.';
+  }
 }

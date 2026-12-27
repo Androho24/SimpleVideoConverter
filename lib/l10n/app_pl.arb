@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Tryb ekspercki",
   "welcomeExpertDescription": "Samodzielnie wybierz kodek, format, rozdzielczość i przepływność oraz dodaj napisy.",
   "welcomeOutro": "Miłego konwertowania!",
-  "welcomeStart": "Zaczynamy"
+  "welcomeStart": "Zaczynamy",
+  "presetLabel": "Zestaw ustawień",
+  "presetDefault": "Domyślne",
+  "presetModified": "Zestaw ustawień (zmieniono)",
+  "presetNew": "Nowy zestaw ustawień",
+  "presetSave": "Zapisz ustawienia",
+  "presetName": "Nazwa",
+  "presetSaveHint": "Plik napisów i zakres przycinania nie są zapisywane.",
+  "presetNameTaken": "Ta nazwa jest już używana.",
+  "presetOverwriteContent": "„{name}” już istnieje. Zastąpić?",
+  "presetOverwrite": "Zastąp",
+  "presetRename": "Zmień nazwę zestawu",
+  "presetDelete": "Usuń zestaw",
+  "presetDeleteContent": "Usunąć zestaw „{name}”?",
+  "presetSaved": "Zapisano zestaw „{name}”."
 }

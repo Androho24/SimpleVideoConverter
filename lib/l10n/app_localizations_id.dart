@@ -851,4 +851,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Ayo mulai';
+
+  @override
+  String get presetLabel => 'Preset';
+
+  @override
+  String get presetDefault => 'Default';
+
+  @override
+  String get presetModified => 'Preset (diubah)';
+
+  @override
+  String get presetNew => 'Preset baru';
+
+  @override
+  String get presetSave => 'Simpan preset';
+
+  @override
+  String get presetName => 'Nama';
+
+  @override
+  String get presetSaveHint =>
+      'File subtitle dan rentang potong tidak disimpan.';
+
+  @override
+  String get presetNameTaken => 'Nama ini sudah digunakan.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” sudah ada. Timpa?';
+  }
+
+  @override
+  String get presetOverwrite => 'Timpa';
+
+  @override
+  String get presetRename => 'Ganti nama preset';
+
+  @override
+  String get presetDelete => 'Hapus preset';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Hapus preset “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Preset “$name” disimpan.';
+  }
 }

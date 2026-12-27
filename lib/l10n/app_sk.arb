@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Expertný režim",
   "welcomeExpertDescription": "Sami určte kodek, formát, rozlíšenie a dátový tok a pridajte titulky.",
   "welcomeOutro": "Príjemné konvertovanie!",
-  "welcomeStart": "Poďme na to"
+  "welcomeStart": "Poďme na to",
+  "presetLabel": "Predvoľba",
+  "presetDefault": "Predvolené",
+  "presetModified": "Predvoľba (zmenená)",
+  "presetNew": "Nová predvoľba",
+  "presetSave": "Uložiť predvoľbu",
+  "presetName": "Názov",
+  "presetSaveHint": "Súbor s titulkami a rozsah strihu sa neukladajú.",
+  "presetNameTaken": "Tento názov sa už používa.",
+  "presetOverwriteContent": "„{name}“ už existuje. Prepísať?",
+  "presetOverwrite": "Prepísať",
+  "presetRename": "Premenovať predvoľbu",
+  "presetDelete": "Odstrániť predvoľbu",
+  "presetDeleteContent": "Odstrániť predvoľbu „{name}“?",
+  "presetSaved": "Predvoľba „{name}“ bola uložená."
 }

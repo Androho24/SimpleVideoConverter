@@ -829,4 +829,52 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get welcomeStart => '시작하기';
+
+  @override
+  String get presetLabel => '프리셋';
+
+  @override
+  String get presetDefault => '기본값';
+
+  @override
+  String get presetModified => '프리셋 (변경됨)';
+
+  @override
+  String get presetNew => '새 프리셋';
+
+  @override
+  String get presetSave => '프리셋 저장';
+
+  @override
+  String get presetName => '이름';
+
+  @override
+  String get presetSaveHint => '자막 파일과 자르기 구간은 저장되지 않습니다.';
+
+  @override
+  String get presetNameTaken => '이미 사용 중인 이름입니다.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '‘$name’이(가) 이미 있습니다. 덮어쓸까요?';
+  }
+
+  @override
+  String get presetOverwrite => '덮어쓰기';
+
+  @override
+  String get presetRename => '프리셋 이름 변경';
+
+  @override
+  String get presetDelete => '프리셋 삭제';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '‘$name’ 프리셋을 삭제할까요?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return '‘$name’ 프리셋을 저장했습니다.';
+  }
 }

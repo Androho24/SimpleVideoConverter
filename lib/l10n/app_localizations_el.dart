@@ -856,4 +856,53 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Ξεκινάμε';
+
+  @override
+  String get presetLabel => 'Προφίλ';
+
+  @override
+  String get presetDefault => 'Προεπιλογή';
+
+  @override
+  String get presetModified => 'Προφίλ (τροποποιημένο)';
+
+  @override
+  String get presetNew => 'Νέο προφίλ';
+
+  @override
+  String get presetSave => 'Αποθήκευση προφίλ';
+
+  @override
+  String get presetName => 'Όνομα';
+
+  @override
+  String get presetSaveHint =>
+      'Το αρχείο υποτίτλων και το εύρος περικοπής δεν αποθηκεύονται.';
+
+  @override
+  String get presetNameTaken => 'Αυτό το όνομα χρησιμοποιείται ήδη.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return 'Το «$name» υπάρχει ήδη. Αντικατάσταση;';
+  }
+
+  @override
+  String get presetOverwrite => 'Αντικατάσταση';
+
+  @override
+  String get presetRename => 'Μετονομασία προφίλ';
+
+  @override
+  String get presetDelete => 'Διαγραφή προφίλ';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Διαγραφή του προφίλ «$name»;';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Το προφίλ «$name» αποθηκεύτηκε.';
+  }
 }

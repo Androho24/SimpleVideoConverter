@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Mode Ahli",
   "welcomeExpertDescription": "Tentukan sendiri codec, format, resolusi, dan bitrate, serta tambahkan subtitle.",
   "welcomeOutro": "Selamat mengonversi!",
-  "welcomeStart": "Ayo mulai"
+  "welcomeStart": "Ayo mulai",
+  "presetLabel": "Preset",
+  "presetDefault": "Default",
+  "presetModified": "Preset (diubah)",
+  "presetNew": "Preset baru",
+  "presetSave": "Simpan preset",
+  "presetName": "Nama",
+  "presetSaveHint": "File subtitle dan rentang potong tidak disimpan.",
+  "presetNameTaken": "Nama ini sudah digunakan.",
+  "presetOverwriteContent": "“{name}” sudah ada. Timpa?",
+  "presetOverwrite": "Timpa",
+  "presetRename": "Ganti nama preset",
+  "presetDelete": "Hapus preset",
+  "presetDeleteContent": "Hapus preset “{name}”?",
+  "presetSaved": "Preset “{name}” disimpan."
 }

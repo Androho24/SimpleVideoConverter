@@ -172,5 +172,20 @@ class MediaFormatCompatibility {
     return null;
   }
 
+  static String videoCodecLabel(String codec) => switch (codec) {
+    videoCodecH264 => 'H.264',
+    videoCodecH265 => 'H.265',
+    videoCodecVp9 => 'VP9',
+    videoCodecAv1 => 'AV1',
+    videoCodecXvid => 'Xvid',
+    _ => codec.toUpperCase(),
+  };
+
+  static String audioCodecLabel(String codec) => switch (codec) {
+    audioCodecOpus => 'Opus',
+    audioCodecVorbis => 'Vorbis',
+    _ => codec.toUpperCase(),
+  };
+
   static String labelFor(String id) => optionFor(id)?.label ?? id.toUpperCase();
 }

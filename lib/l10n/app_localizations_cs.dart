@@ -848,4 +848,53 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Pojďme na to';
+
+  @override
+  String get presetLabel => 'Předvolba';
+
+  @override
+  String get presetDefault => 'Výchozí';
+
+  @override
+  String get presetModified => 'Předvolba (změněná)';
+
+  @override
+  String get presetNew => 'Nová předvolba';
+
+  @override
+  String get presetSave => 'Uložit předvolbu';
+
+  @override
+  String get presetName => 'Název';
+
+  @override
+  String get presetSaveHint =>
+      'Soubor s titulky a rozsah střihu se neukládají.';
+
+  @override
+  String get presetNameTaken => 'Tento název se už používá.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '„$name“ už existuje. Přepsat?';
+  }
+
+  @override
+  String get presetOverwrite => 'Přepsat';
+
+  @override
+  String get presetRename => 'Přejmenovat předvolbu';
+
+  @override
+  String get presetDelete => 'Smazat předvolbu';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Smazat předvolbu „$name“?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Předvolba „$name“ byla uložena.';
+  }
 }

@@ -853,4 +853,53 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Почнімо';
+
+  @override
+  String get presetLabel => 'Пресет';
+
+  @override
+  String get presetDefault => 'За замовчуванням';
+
+  @override
+  String get presetModified => 'Пресет (змінений)';
+
+  @override
+  String get presetNew => 'Новий пресет';
+
+  @override
+  String get presetSave => 'Зберегти пресет';
+
+  @override
+  String get presetName => 'Назва';
+
+  @override
+  String get presetSaveHint =>
+      'Файл субтитрів і діапазон обрізання не зберігаються.';
+
+  @override
+  String get presetNameTaken => 'Ця назва вже використовується.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '«$name» уже існує. Перезаписати?';
+  }
+
+  @override
+  String get presetOverwrite => 'Перезаписати';
+
+  @override
+  String get presetRename => 'Перейменувати пресет';
+
+  @override
+  String get presetDelete => 'Видалити пресет';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Видалити пресет «$name»?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Пресет «$name» збережено.';
+  }
 }

@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Uzman Mod",
   "welcomeExpertDescription": "Kodeği, biçimi, çözünürlüğü ve bit hızını kendin belirle, altyazı ekle.",
   "welcomeOutro": "Keyifli dönüştürmeler!",
-  "welcomeStart": "Haydi başlayalım"
+  "welcomeStart": "Haydi başlayalım",
+  "presetLabel": "Ön ayar",
+  "presetDefault": "Varsayılan",
+  "presetModified": "Ön ayar (değiştirildi)",
+  "presetNew": "Yeni ön ayar",
+  "presetSave": "Ön ayarı kaydet",
+  "presetName": "Ad",
+  "presetSaveHint": "Altyazı dosyası ve kırpma aralığı kaydedilmez.",
+  "presetNameTaken": "Bu ad zaten kullanılıyor.",
+  "presetOverwriteContent": "“{name}” zaten var. Üzerine yazılsın mı?",
+  "presetOverwrite": "Üzerine yaz",
+  "presetRename": "Ön ayarı yeniden adlandır",
+  "presetDelete": "Ön ayarı sil",
+  "presetDeleteContent": "“{name}” ön ayarı silinsin mi?",
+  "presetSaved": "“{name}” ön ayarı kaydedildi."
 }

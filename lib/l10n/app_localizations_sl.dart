@@ -854,4 +854,53 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Začnimo';
+
+  @override
+  String get presetLabel => 'Prednastavitev';
+
+  @override
+  String get presetDefault => 'Privzeto';
+
+  @override
+  String get presetModified => 'Prednastavitev (spremenjena)';
+
+  @override
+  String get presetNew => 'Nova prednastavitev';
+
+  @override
+  String get presetSave => 'Shrani prednastavitev';
+
+  @override
+  String get presetName => 'Ime';
+
+  @override
+  String get presetSaveHint =>
+      'Datoteka s podnapisi in obseg obrezovanja se ne shranita.';
+
+  @override
+  String get presetNameTaken => 'To ime je že v uporabi.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '»$name« že obstaja. Želite prepisati?';
+  }
+
+  @override
+  String get presetOverwrite => 'Prepiši';
+
+  @override
+  String get presetRename => 'Preimenuj prednastavitev';
+
+  @override
+  String get presetDelete => 'Izbriši prednastavitev';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Želite izbrisati prednastavitev »$name«?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Prednastavitev »$name« je shranjena.';
+  }
 }

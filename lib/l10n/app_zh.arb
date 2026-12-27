@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "专家模式",
   "welcomeExpertDescription": "自行设置编解码器、格式、分辨率和码率，还可以添加字幕。",
   "welcomeOutro": "祝你转换愉快！",
-  "welcomeStart": "开始使用"
+  "welcomeStart": "开始使用",
+  "presetLabel": "预设",
+  "presetDefault": "默认",
+  "presetModified": "预设（已修改）",
+  "presetNew": "新建预设",
+  "presetSave": "保存预设",
+  "presetName": "名称",
+  "presetSaveHint": "字幕文件和裁剪范围不会保存。",
+  "presetNameTaken": "该名称已被使用。",
+  "presetOverwriteContent": "“{name}”已存在。要覆盖吗？",
+  "presetOverwrite": "覆盖",
+  "presetRename": "重命名预设",
+  "presetDelete": "删除预设",
+  "presetDeleteContent": "要删除预设“{name}”吗？",
+  "presetSaved": "已保存预设“{name}”。"
 }

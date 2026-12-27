@@ -27,9 +27,25 @@ class AppTheme {
   static Color get actionButtonBackground => lightScheme.primary;
   static Color get actionButtonForeground => lightScheme.onPrimary;
 
+  /// Der gewählte Eintrag eines aufgeklappten Dropdowns ist farbig hinterlegt,
+  /// ohne eigene Form eckig und bis an den Rand. Der Abstand rückt die
+  /// gerundete Fläche vom Menürand ab.
+  static final _menuButtonTheme = MenuButtonThemeData(
+    style: ButtonStyle(
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
+  );
+  static const _menuTheme = MenuThemeData(
+    style: MenuStyle(padding: WidgetStatePropertyAll(EdgeInsets.all(4))),
+  );
+
   static final ThemeData light = ThemeData(
     colorScheme: lightScheme,
     useMaterial3: true,
+    menuButtonTheme: _menuButtonTheme,
+    menuTheme: _menuTheme,
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
@@ -40,6 +56,8 @@ class AppTheme {
   static final ThemeData dark = ThemeData(
     colorScheme: darkScheme,
     useMaterial3: true,
+    menuButtonTheme: _menuButtonTheme,
+    menuTheme: _menuTheme,
     appBarTheme: AppBarTheme(
       backgroundColor: darkScheme.surface,
       foregroundColor: darkScheme.onSurface,

@@ -271,5 +271,19 @@
   "welcomeExpertTitle": "विशेषज्ञ मोड",
   "welcomeExpertDescription": "कोडेक, फ़ॉर्मेट, रिज़ॉल्यूशन और बिटरेट खुद चुनें और सबटाइटल जोड़ें।",
   "welcomeOutro": "कन्वर्ट करने का आनंद लें!",
-  "welcomeStart": "शुरू करें"
+  "welcomeStart": "शुरू करें",
+  "presetLabel": "प्रीसेट",
+  "presetDefault": "डिफ़ॉल्ट",
+  "presetModified": "प्रीसेट (बदला गया)",
+  "presetNew": "नया प्रीसेट",
+  "presetSave": "प्रीसेट सेव करें",
+  "presetName": "नाम",
+  "presetSaveHint": "सबटाइटल फ़ाइल और ट्रिम रेंज सेव नहीं होती हैं।",
+  "presetNameTaken": "यह नाम पहले से इस्तेमाल में है।",
+  "presetOverwriteContent": "“{name}” पहले से मौजूद है। क्या इसे बदलना है?",
+  "presetOverwrite": "बदलें",
+  "presetRename": "प्रीसेट का नाम बदलें",
+  "presetDelete": "प्रीसेट मिटाएँ",
+  "presetDeleteContent": "प्रीसेट “{name}” मिटाएँ?",
+  "presetSaved": "प्रीसेट “{name}” सेव हो गया।"
 }

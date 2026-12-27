@@ -854,6 +854,55 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Começar';
+
+  @override
+  String get presetLabel => 'Predefinição';
+
+  @override
+  String get presetDefault => 'Padrão';
+
+  @override
+  String get presetModified => 'Predefinição (alterada)';
+
+  @override
+  String get presetNew => 'Nova predefinição';
+
+  @override
+  String get presetSave => 'Guardar predefinição';
+
+  @override
+  String get presetName => 'Nome';
+
+  @override
+  String get presetSaveHint =>
+      'O ficheiro de legendas e o intervalo de corte não são guardados.';
+
+  @override
+  String get presetNameTaken => 'Este nome já está a ser utilizado.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” já existe. Substituir?';
+  }
+
+  @override
+  String get presetOverwrite => 'Substituir';
+
+  @override
+  String get presetRename => 'Mudar o nome da predefinição';
+
+  @override
+  String get presetDelete => 'Eliminar predefinição';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Eliminar a predefinição “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Predefinição “$name” guardada.';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1704,4 +1753,53 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get welcomeStart => 'Começar';
+
+  @override
+  String get presetLabel => 'Predefinição';
+
+  @override
+  String get presetDefault => 'Padrão';
+
+  @override
+  String get presetModified => 'Predefinição (alterada)';
+
+  @override
+  String get presetNew => 'Nova predefinição';
+
+  @override
+  String get presetSave => 'Salvar predefinição';
+
+  @override
+  String get presetName => 'Nome';
+
+  @override
+  String get presetSaveHint =>
+      'O arquivo de legendas e o intervalo de corte não são salvos.';
+
+  @override
+  String get presetNameTaken => 'Este nome já está em uso.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” já existe. Substituir?';
+  }
+
+  @override
+  String get presetOverwrite => 'Substituir';
+
+  @override
+  String get presetRename => 'Renomear predefinição';
+
+  @override
+  String get presetDelete => 'Excluir predefinição';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Excluir a predefinição “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Predefinição “$name” salva.';
+  }
 }

@@ -307,5 +307,19 @@
   "welcomeExpertTitle": "โหมดขั้นสูง",
   "welcomeExpertDescription": "กำหนดโคเดก รูปแบบ ความละเอียด และบิตเรตได้เอง พร้อมเพิ่มคำบรรยาย",
   "welcomeOutro": "ขอให้สนุกกับการแปลงวิดีโอ!",
-  "welcomeStart": "เริ่มเลย"
+  "welcomeStart": "เริ่มเลย",
+  "presetLabel": "พรีเซ็ต",
+  "presetDefault": "ค่าเริ่มต้น",
+  "presetModified": "พรีเซ็ต (แก้ไขแล้ว)",
+  "presetNew": "พรีเซ็ตใหม่",
+  "presetSave": "บันทึกพรีเซ็ต",
+  "presetName": "ชื่อ",
+  "presetSaveHint": "ไฟล์คำบรรยายและช่วงที่ตัดจะไม่ถูกบันทึก",
+  "presetNameTaken": "ชื่อนี้ถูกใช้แล้ว",
+  "presetOverwriteContent": "มี “{name}” อยู่แล้ว ต้องการเขียนทับไหม",
+  "presetOverwrite": "เขียนทับ",
+  "presetRename": "เปลี่ยนชื่อพรีเซ็ต",
+  "presetDelete": "ลบพรีเซ็ต",
+  "presetDeleteContent": "ลบพรีเซ็ต “{name}” ไหม",
+  "presetSaved": "บันทึกพรีเซ็ต “{name}” แล้ว"
 }

@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Mod Pakar",
   "welcomeExpertDescription": "Tetapkan sendiri kodek, format, resolusi dan kadar bit, serta tambahkan sari kata.",
   "welcomeOutro": "Selamat menukar video!",
-  "welcomeStart": "Mari mulakan"
+  "welcomeStart": "Mari mulakan",
+  "presetLabel": "Praset",
+  "presetDefault": "Lalai",
+  "presetModified": "Praset (diubah)",
+  "presetNew": "Praset baharu",
+  "presetSave": "Simpan praset",
+  "presetName": "Nama",
+  "presetSaveHint": "Fail sari kata dan julat potongan tidak disimpan.",
+  "presetNameTaken": "Nama ini sudah digunakan.",
+  "presetOverwriteContent": "“{name}” sudah wujud. Tulis ganti?",
+  "presetOverwrite": "Tulis ganti",
+  "presetRename": "Namakan semula praset",
+  "presetDelete": "Padam praset",
+  "presetDeleteContent": "Padam praset “{name}”?",
+  "presetSaved": "Praset “{name}” disimpan."
 }

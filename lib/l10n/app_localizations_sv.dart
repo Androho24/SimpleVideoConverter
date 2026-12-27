@@ -852,4 +852,52 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Sätt igång';
+
+  @override
+  String get presetLabel => 'Förinställning';
+
+  @override
+  String get presetDefault => 'Standard';
+
+  @override
+  String get presetModified => 'Förinställning (ändrad)';
+
+  @override
+  String get presetNew => 'Ny förinställning';
+
+  @override
+  String get presetSave => 'Spara förinställning';
+
+  @override
+  String get presetName => 'Namn';
+
+  @override
+  String get presetSaveHint => 'Undertextfilen och trimområdet sparas inte.';
+
+  @override
+  String get presetNameTaken => 'Namnet används redan.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '”$name” finns redan. Vill du skriva över?';
+  }
+
+  @override
+  String get presetOverwrite => 'Skriv över';
+
+  @override
+  String get presetRename => 'Byt namn på förinställning';
+
+  @override
+  String get presetDelete => 'Ta bort förinställning';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Vill du ta bort förinställningen ”$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Förinställningen ”$name” har sparats.';
+  }
 }

@@ -853,4 +853,53 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Aan de slag';
+
+  @override
+  String get presetLabel => 'Voorinstelling';
+
+  @override
+  String get presetDefault => 'Standaard';
+
+  @override
+  String get presetModified => 'Voorinstelling (gewijzigd)';
+
+  @override
+  String get presetNew => 'Nieuwe voorinstelling';
+
+  @override
+  String get presetSave => 'Voorinstelling opslaan';
+
+  @override
+  String get presetName => 'Naam';
+
+  @override
+  String get presetSaveHint =>
+      'Het ondertitelbestand en het bijsnijdbereik worden niet opgeslagen.';
+
+  @override
+  String get presetNameTaken => 'Deze naam is al in gebruik.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '‘$name’ bestaat al. Overschrijven?';
+  }
+
+  @override
+  String get presetOverwrite => 'Overschrijven';
+
+  @override
+  String get presetRename => 'Voorinstelling hernoemen';
+
+  @override
+  String get presetDelete => 'Voorinstelling verwijderen';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Voorinstelling ‘$name’ verwijderen?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Voorinstelling ‘$name’ opgeslagen.';
+  }
 }

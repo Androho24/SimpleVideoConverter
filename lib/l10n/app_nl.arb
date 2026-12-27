@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Expertmodus",
   "welcomeExpertDescription": "Kies zelf codec, formaat, resolutie en bitsnelheid, en voeg ondertitels toe.",
   "welcomeOutro": "Veel plezier met converteren!",
-  "welcomeStart": "Aan de slag"
+  "welcomeStart": "Aan de slag",
+  "presetLabel": "Voorinstelling",
+  "presetDefault": "Standaard",
+  "presetModified": "Voorinstelling (gewijzigd)",
+  "presetNew": "Nieuwe voorinstelling",
+  "presetSave": "Voorinstelling opslaan",
+  "presetName": "Naam",
+  "presetSaveHint": "Het ondertitelbestand en het bijsnijdbereik worden niet opgeslagen.",
+  "presetNameTaken": "Deze naam is al in gebruik.",
+  "presetOverwriteContent": "‘{name}’ bestaat al. Overschrijven?",
+  "presetOverwrite": "Overschrijven",
+  "presetRename": "Voorinstelling hernoemen",
+  "presetDelete": "Voorinstelling verwijderen",
+  "presetDeleteContent": "Voorinstelling ‘{name}’ verwijderen?",
+  "presetSaved": "Voorinstelling ‘{name}’ opgeslagen."
 }

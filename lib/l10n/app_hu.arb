@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Szakértői mód",
   "welcomeExpertDescription": "Te választod meg a kodeket, a formátumot, a felbontást és a bitrátát, és feliratot is adhatsz hozzá.",
   "welcomeOutro": "Jó konvertálást!",
-  "welcomeStart": "Kezdjük"
+  "welcomeStart": "Kezdjük",
+  "presetLabel": "Mentett beállítás",
+  "presetDefault": "Alapértelmezett",
+  "presetModified": "Mentett beállítás (módosítva)",
+  "presetNew": "Új beállítás",
+  "presetSave": "Beállítás mentése",
+  "presetName": "Név",
+  "presetSaveHint": "A feliratfájl és a vágási tartomány nem kerül mentésre.",
+  "presetNameTaken": "Ez a név már foglalt.",
+  "presetOverwriteContent": "A(z) „{name}” már létezik. Felülírod?",
+  "presetOverwrite": "Felülírás",
+  "presetRename": "Beállítás átnevezése",
+  "presetDelete": "Beállítás törlése",
+  "presetDeleteContent": "Törlöd a(z) „{name}” beállítást?",
+  "presetSaved": "A(z) „{name}” beállítás mentve."
 }

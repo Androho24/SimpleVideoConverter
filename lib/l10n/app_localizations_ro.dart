@@ -854,4 +854,53 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Să începem';
+
+  @override
+  String get presetLabel => 'Presetare';
+
+  @override
+  String get presetDefault => 'Implicit';
+
+  @override
+  String get presetModified => 'Presetare (modificată)';
+
+  @override
+  String get presetNew => 'Presetare nouă';
+
+  @override
+  String get presetSave => 'Salvează presetarea';
+
+  @override
+  String get presetName => 'Nume';
+
+  @override
+  String get presetSaveHint =>
+      'Fișierul de subtitrare și intervalul de tăiere nu se salvează.';
+
+  @override
+  String get presetNameTaken => 'Acest nume este deja folosit.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '„$name” există deja. Îl suprascrii?';
+  }
+
+  @override
+  String get presetOverwrite => 'Suprascrie';
+
+  @override
+  String get presetRename => 'Redenumește presetarea';
+
+  @override
+  String get presetDelete => 'Șterge presetarea';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Ștergi presetarea „$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Presetarea „$name” a fost salvată.';
+  }
 }

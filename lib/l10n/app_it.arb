@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Modalità Esperto",
   "welcomeExpertDescription": "Scegli tu codec, formato, risoluzione e bitrate, e aggiungi i sottotitoli.",
   "welcomeOutro": "Buona conversione!",
-  "welcomeStart": "Iniziamo"
+  "welcomeStart": "Iniziamo",
+  "presetLabel": "Preset",
+  "presetDefault": "Predefinito",
+  "presetModified": "Preset (modificato)",
+  "presetNew": "Nuovo preset",
+  "presetSave": "Salva preset",
+  "presetName": "Nome",
+  "presetSaveHint": "Il file dei sottotitoli e l'intervallo di taglio non vengono salvati.",
+  "presetNameTaken": "Questo nome è già in uso.",
+  "presetOverwriteContent": "“{name}” esiste già. Sovrascriverlo?",
+  "presetOverwrite": "Sovrascrivi",
+  "presetRename": "Rinomina preset",
+  "presetDelete": "Elimina preset",
+  "presetDeleteContent": "Eliminare il preset “{name}”?",
+  "presetSaved": "Preset “{name}” salvato."
 }

@@ -429,5 +429,19 @@
   "welcomeExpertTitle": "Expert-Modus",
   "welcomeExpertDescription": "Bestimme Codec, Format, Auflösung und Bitrate selbst und füge Untertitel hinzu.",
   "welcomeOutro": "Viel Spaß beim Konvertieren!",
-  "welcomeStart": "Los geht's"
+  "welcomeStart": "Los geht's",
+  "presetLabel": "Voreinstellung",
+  "presetDefault": "Standard",
+  "presetModified": "Voreinstellung (geändert)",
+  "presetNew": "Neue Voreinstellung",
+  "presetSave": "Voreinstellung speichern",
+  "presetName": "Name",
+  "presetSaveHint": "Untertiteldatei und Trim-Bereich werden nicht gespeichert.",
+  "presetNameTaken": "Dieser Name ist schon vergeben.",
+  "presetOverwriteContent": "„{name}“ gibt es schon. Überschreiben?",
+  "presetOverwrite": "Überschreiben",
+  "presetRename": "Voreinstellung umbenennen",
+  "presetDelete": "Voreinstellung löschen",
+  "presetDeleteContent": "Voreinstellung „{name}“ löschen?",
+  "presetSaved": "Voreinstellung „{name}“ gespeichert."
 }

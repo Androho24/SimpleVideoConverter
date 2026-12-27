@@ -825,4 +825,52 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get welcomeStart => 'はじめる';
+
+  @override
+  String get presetLabel => 'プリセット';
+
+  @override
+  String get presetDefault => 'デフォルト';
+
+  @override
+  String get presetModified => 'プリセット（変更あり）';
+
+  @override
+  String get presetNew => '新しいプリセット';
+
+  @override
+  String get presetSave => 'プリセットを保存';
+
+  @override
+  String get presetName => '名前';
+
+  @override
+  String get presetSaveHint => '字幕ファイルとトリミング範囲は保存されません。';
+
+  @override
+  String get presetNameTaken => 'この名前はすでに使われています。';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '「$name」はすでに存在します。上書きしますか？';
+  }
+
+  @override
+  String get presetOverwrite => '上書き';
+
+  @override
+  String get presetRename => 'プリセットの名前を変更';
+
+  @override
+  String get presetDelete => 'プリセットを削除';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'プリセット「$name」を削除しますか？';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'プリセット「$name」を保存しました。';
+  }
 }

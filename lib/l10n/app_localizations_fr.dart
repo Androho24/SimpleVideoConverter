@@ -856,4 +856,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get welcomeStart => 'C\'est parti';
+
+  @override
+  String get presetLabel => 'Préréglage';
+
+  @override
+  String get presetDefault => 'Par défaut';
+
+  @override
+  String get presetModified => 'Préréglage (modifié)';
+
+  @override
+  String get presetNew => 'Nouveau préréglage';
+
+  @override
+  String get presetSave => 'Enregistrer le préréglage';
+
+  @override
+  String get presetName => 'Nom';
+
+  @override
+  String get presetSaveHint =>
+      'Le fichier de sous-titres et la plage de découpe ne sont pas enregistrés.';
+
+  @override
+  String get presetNameTaken => 'Ce nom est déjà utilisé.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '« $name » existe déjà. Le remplacer ?';
+  }
+
+  @override
+  String get presetOverwrite => 'Remplacer';
+
+  @override
+  String get presetRename => 'Renommer le préréglage';
+
+  @override
+  String get presetDelete => 'Supprimer le préréglage';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Supprimer le préréglage « $name » ?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Préréglage « $name » enregistré.';
+  }
 }

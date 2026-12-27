@@ -263,5 +263,19 @@
   "welcomeExpertTitle": "Експертний режим",
   "welcomeExpertDescription": "Задавай кодек, формат, роздільну здатність і бітрейт на свій розсуд та додавай субтитри.",
   "welcomeOutro": "Приємної конвертації!",
-  "welcomeStart": "Почнімо"
+  "welcomeStart": "Почнімо",
+  "presetLabel": "Пресет",
+  "presetDefault": "За замовчуванням",
+  "presetModified": "Пресет (змінений)",
+  "presetNew": "Новий пресет",
+  "presetSave": "Зберегти пресет",
+  "presetName": "Назва",
+  "presetSaveHint": "Файл субтитрів і діапазон обрізання не зберігаються.",
+  "presetNameTaken": "Ця назва вже використовується.",
+  "presetOverwriteContent": "«{name}» уже існує. Перезаписати?",
+  "presetOverwrite": "Перезаписати",
+  "presetRename": "Перейменувати пресет",
+  "presetDelete": "Видалити пресет",
+  "presetDeleteContent": "Видалити пресет «{name}»?",
+  "presetSaved": "Пресет «{name}» збережено."
 }

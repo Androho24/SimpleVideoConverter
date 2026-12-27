@@ -847,4 +847,52 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Bắt đầu';
+
+  @override
+  String get presetLabel => 'Cấu hình sẵn';
+
+  @override
+  String get presetDefault => 'Mặc định';
+
+  @override
+  String get presetModified => 'Cấu hình sẵn (đã thay đổi)';
+
+  @override
+  String get presetNew => 'Cấu hình mới';
+
+  @override
+  String get presetSave => 'Lưu cấu hình';
+
+  @override
+  String get presetName => 'Tên';
+
+  @override
+  String get presetSaveHint => 'Tệp phụ đề và đoạn cắt không được lưu.';
+
+  @override
+  String get presetNameTaken => 'Tên này đã được dùng.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” đã tồn tại. Ghi đè?';
+  }
+
+  @override
+  String get presetOverwrite => 'Ghi đè';
+
+  @override
+  String get presetRename => 'Đổi tên cấu hình';
+
+  @override
+  String get presetDelete => 'Xóa cấu hình';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Xóa cấu hình “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Đã lưu cấu hình “$name”.';
+  }
 }

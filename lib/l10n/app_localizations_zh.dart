@@ -818,6 +818,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get welcomeStart => '开始使用';
+
+  @override
+  String get presetLabel => '预设';
+
+  @override
+  String get presetDefault => '默认';
+
+  @override
+  String get presetModified => '预设（已修改）';
+
+  @override
+  String get presetNew => '新建预设';
+
+  @override
+  String get presetSave => '保存预设';
+
+  @override
+  String get presetName => '名称';
+
+  @override
+  String get presetSaveHint => '字幕文件和裁剪范围不会保存。';
+
+  @override
+  String get presetNameTaken => '该名称已被使用。';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name”已存在。要覆盖吗？';
+  }
+
+  @override
+  String get presetOverwrite => '覆盖';
+
+  @override
+  String get presetRename => '重命名预设';
+
+  @override
+  String get presetDelete => '删除预设';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '要删除预设“$name”吗？';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return '已保存预设“$name”。';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1634,4 +1682,52 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get welcomeStart => '開始使用';
+
+  @override
+  String get presetLabel => '預設組合';
+
+  @override
+  String get presetDefault => '預設值';
+
+  @override
+  String get presetModified => '預設組合（已變更）';
+
+  @override
+  String get presetNew => '新增預設組合';
+
+  @override
+  String get presetSave => '儲存預設組合';
+
+  @override
+  String get presetName => '名稱';
+
+  @override
+  String get presetSaveHint => '字幕檔和剪輯範圍不會儲存。';
+
+  @override
+  String get presetNameTaken => '這個名稱已在使用中。';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '「$name」已存在。要覆寫嗎？';
+  }
+
+  @override
+  String get presetOverwrite => '覆寫';
+
+  @override
+  String get presetRename => '重新命名預設組合';
+
+  @override
+  String get presetDelete => '刪除預設組合';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '要刪除預設組合「$name」嗎？';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return '已儲存預設組合「$name」。';
+  }
 }

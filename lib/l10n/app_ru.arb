@@ -284,5 +284,19 @@
   "welcomeExpertTitle": "Режим Эксперт",
   "welcomeExpertDescription": "Сами задайте кодек, формат, разрешение и битрейт, а также добавьте субтитры.",
   "welcomeOutro": "Приятной конвертации!",
-  "welcomeStart": "Начать"
+  "welcomeStart": "Начать",
+  "presetLabel": "Пресет",
+  "presetDefault": "По умолчанию",
+  "presetModified": "Пресет (изменён)",
+  "presetNew": "Новый пресет",
+  "presetSave": "Сохранить пресет",
+  "presetName": "Название",
+  "presetSaveHint": "Файл субтитров и диапазон обрезки не сохраняются.",
+  "presetNameTaken": "Это название уже используется.",
+  "presetOverwriteContent": "«{name}» уже существует. Перезаписать?",
+  "presetOverwrite": "Перезаписать",
+  "presetRename": "Переименовать пресет",
+  "presetDelete": "Удалить пресет",
+  "presetDeleteContent": "Удалить пресет «{name}»?",
+  "presetSaved": "Пресет «{name}» сохранён."
 }

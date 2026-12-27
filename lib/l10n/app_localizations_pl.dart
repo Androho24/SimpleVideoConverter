@@ -852,4 +852,53 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Zaczynamy';
+
+  @override
+  String get presetLabel => 'Zestaw ustawień';
+
+  @override
+  String get presetDefault => 'Domyślne';
+
+  @override
+  String get presetModified => 'Zestaw ustawień (zmieniono)';
+
+  @override
+  String get presetNew => 'Nowy zestaw ustawień';
+
+  @override
+  String get presetSave => 'Zapisz ustawienia';
+
+  @override
+  String get presetName => 'Nazwa';
+
+  @override
+  String get presetSaveHint =>
+      'Plik napisów i zakres przycinania nie są zapisywane.';
+
+  @override
+  String get presetNameTaken => 'Ta nazwa jest już używana.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '„$name” już istnieje. Zastąpić?';
+  }
+
+  @override
+  String get presetOverwrite => 'Zastąp';
+
+  @override
+  String get presetRename => 'Zmień nazwę zestawu';
+
+  @override
+  String get presetDelete => 'Usuń zestaw';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Usunąć zestaw „$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Zapisano zestaw „$name”.';
+  }
 }

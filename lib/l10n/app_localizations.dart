@@ -1674,6 +1674,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let\'s go'**
   String get welcomeStart;
+
+  /// Expertenmodus: Beschriftung der Auswahl gespeicherter Konvertierungseinstellungen
+  ///
+  /// In en, this message translates to:
+  /// **'Preset'**
+  String get presetLabel;
+
+  /// Eintrag der Auswahl: Ausgangswerte der App
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get presetDefault;
+
+  /// Beschriftung der Auswahl (statt presetLabel), wenn die Einstellungen von der gewählten Voreinstellung abweichen
+  ///
+  /// In en, this message translates to:
+  /// **'Preset (modified)'**
+  String get presetModified;
+
+  /// Tooltip des Plus-Knopfs und Titel des Dialogs für eine neue Voreinstellung
+  ///
+  /// In en, this message translates to:
+  /// **'New preset'**
+  String get presetNew;
+
+  /// Tooltip des Speichern-Knopfs: Änderungen in die gewählte Voreinstellung übernehmen
+  ///
+  /// In en, this message translates to:
+  /// **'Save preset'**
+  String get presetSave;
+
+  /// Beschriftung des Namensfelds
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get presetName;
+
+  /// Hilfetext unter dem Namensfeld beim Speichern
+  ///
+  /// In en, this message translates to:
+  /// **'The subtitle file and the trim range are not saved.'**
+  String get presetSaveHint;
+
+  /// Fehlertext beim Umbenennen auf einen vergebenen Namen
+  ///
+  /// In en, this message translates to:
+  /// **'This name is already in use.'**
+  String get presetNameTaken;
+
+  /// Rückfrage beim Speichern unter einem vergebenen Namen
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” already exists. Overwrite it?'**
+  String presetOverwriteContent(String name);
+
+  /// Knopf der Rückfrage zum Überschreiben
+  ///
+  /// In en, this message translates to:
+  /// **'Overwrite'**
+  String get presetOverwrite;
+
+  /// Menüeintrag und Dialogtitel
+  ///
+  /// In en, this message translates to:
+  /// **'Rename preset'**
+  String get presetRename;
+
+  /// Menüeintrag
+  ///
+  /// In en, this message translates to:
+  /// **'Delete preset'**
+  String get presetDelete;
+
+  /// Rückfrage vor dem Löschen
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the preset “{name}”?'**
+  String presetDeleteContent(String name);
+
+  /// SnackBar nach dem Speichern
+  ///
+  /// In en, this message translates to:
+  /// **'Preset “{name}” saved.'**
+  String presetSaved(String name);
 }
 
 class _AppLocalizationsDelegate

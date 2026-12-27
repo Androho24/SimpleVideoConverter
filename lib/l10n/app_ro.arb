@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Mod expert",
   "welcomeExpertDescription": "Stabilește tu codecul, formatul, rezoluția și rata de biți și adaugă subtitrări.",
   "welcomeOutro": "Conversii plăcute!",
-  "welcomeStart": "Să începem"
+  "welcomeStart": "Să începem",
+  "presetLabel": "Presetare",
+  "presetDefault": "Implicit",
+  "presetModified": "Presetare (modificată)",
+  "presetNew": "Presetare nouă",
+  "presetSave": "Salvează presetarea",
+  "presetName": "Nume",
+  "presetSaveHint": "Fișierul de subtitrare și intervalul de tăiere nu se salvează.",
+  "presetNameTaken": "Acest nume este deja folosit.",
+  "presetOverwriteContent": "„{name}” există deja. Îl suprascrii?",
+  "presetOverwrite": "Suprascrie",
+  "presetRename": "Redenumește presetarea",
+  "presetDelete": "Șterge presetarea",
+  "presetDeleteContent": "Ștergi presetarea „{name}”?",
+  "presetSaved": "Presetarea „{name}” a fost salvată."
 }

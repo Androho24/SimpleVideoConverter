@@ -844,4 +844,52 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get welcomeStart => 'เริ่มเลย';
+
+  @override
+  String get presetLabel => 'พรีเซ็ต';
+
+  @override
+  String get presetDefault => 'ค่าเริ่มต้น';
+
+  @override
+  String get presetModified => 'พรีเซ็ต (แก้ไขแล้ว)';
+
+  @override
+  String get presetNew => 'พรีเซ็ตใหม่';
+
+  @override
+  String get presetSave => 'บันทึกพรีเซ็ต';
+
+  @override
+  String get presetName => 'ชื่อ';
+
+  @override
+  String get presetSaveHint => 'ไฟล์คำบรรยายและช่วงที่ตัดจะไม่ถูกบันทึก';
+
+  @override
+  String get presetNameTaken => 'ชื่อนี้ถูกใช้แล้ว';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return 'มี “$name” อยู่แล้ว ต้องการเขียนทับไหม';
+  }
+
+  @override
+  String get presetOverwrite => 'เขียนทับ';
+
+  @override
+  String get presetRename => 'เปลี่ยนชื่อพรีเซ็ต';
+
+  @override
+  String get presetDelete => 'ลบพรีเซ็ต';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'ลบพรีเซ็ต “$name” ไหม';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'บันทึกพรีเซ็ต “$name” แล้ว';
+  }
 }

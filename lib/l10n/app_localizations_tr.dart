@@ -853,4 +853,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Haydi başlayalım';
+
+  @override
+  String get presetLabel => 'Ön ayar';
+
+  @override
+  String get presetDefault => 'Varsayılan';
+
+  @override
+  String get presetModified => 'Ön ayar (değiştirildi)';
+
+  @override
+  String get presetNew => 'Yeni ön ayar';
+
+  @override
+  String get presetSave => 'Ön ayarı kaydet';
+
+  @override
+  String get presetName => 'Ad';
+
+  @override
+  String get presetSaveHint => 'Altyazı dosyası ve kırpma aralığı kaydedilmez.';
+
+  @override
+  String get presetNameTaken => 'Bu ad zaten kullanılıyor.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '“$name” zaten var. Üzerine yazılsın mı?';
+  }
+
+  @override
+  String get presetOverwrite => 'Üzerine yaz';
+
+  @override
+  String get presetRename => 'Ön ayarı yeniden adlandır';
+
+  @override
+  String get presetDelete => 'Ön ayarı sil';
+
+  @override
+  String presetDeleteContent(String name) {
+    return '“$name” ön ayarı silinsin mi?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return '“$name” ön ayarı kaydedildi.';
+  }
 }

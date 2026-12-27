@@ -852,4 +852,53 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Aloitetaan';
+
+  @override
+  String get presetLabel => 'Esiasetus';
+
+  @override
+  String get presetDefault => 'Oletus';
+
+  @override
+  String get presetModified => 'Esiasetus (muokattu)';
+
+  @override
+  String get presetNew => 'Uusi esiasetus';
+
+  @override
+  String get presetSave => 'Tallenna esiasetus';
+
+  @override
+  String get presetName => 'Nimi';
+
+  @override
+  String get presetSaveHint =>
+      'Tekstitystiedostoa ja leikkausaluetta ei tallenneta.';
+
+  @override
+  String get presetNameTaken => 'Nimi on jo käytössä.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '”$name” on jo olemassa. Korvataanko se?';
+  }
+
+  @override
+  String get presetOverwrite => 'Korvaa';
+
+  @override
+  String get presetRename => 'Nimeä esiasetus uudelleen';
+
+  @override
+  String get presetDelete => 'Poista esiasetus';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Poistetaanko esiasetus ”$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Esiasetus ”$name” tallennettu.';
+  }
 }

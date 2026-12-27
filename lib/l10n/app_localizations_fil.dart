@@ -855,4 +855,53 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Simulan na';
+
+  @override
+  String get presetLabel => 'Preset';
+
+  @override
+  String get presetDefault => 'Default';
+
+  @override
+  String get presetModified => 'Preset (binago)';
+
+  @override
+  String get presetNew => 'Bagong preset';
+
+  @override
+  String get presetSave => 'I-save ang preset';
+
+  @override
+  String get presetName => 'Pangalan';
+
+  @override
+  String get presetSaveHint =>
+      'Hindi sine-save ang subtitle file at ang saklaw ng pag-trim.';
+
+  @override
+  String get presetNameTaken => 'Ginagamit na ang pangalang ito.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return 'Mayroon nang “$name”. I-overwrite ito?';
+  }
+
+  @override
+  String get presetOverwrite => 'I-overwrite';
+
+  @override
+  String get presetRename => 'Palitan ang pangalan ng preset';
+
+  @override
+  String get presetDelete => 'I-delete ang preset';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'I-delete ang preset na “$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Na-save ang preset na “$name”.';
+  }
 }

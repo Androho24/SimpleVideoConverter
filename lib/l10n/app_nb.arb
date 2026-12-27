@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Ekspertmodus",
   "welcomeExpertDescription": "Velg selv kodek, format, oppløsning og bithastighet, og legg til undertekster.",
   "welcomeOutro": "God fornøyelse med konverteringen!",
-  "welcomeStart": "Sett i gang"
+  "welcomeStart": "Sett i gang",
+  "presetLabel": "Forhåndsinnstilling",
+  "presetDefault": "Standard",
+  "presetModified": "Forhåndsinnstilling (endret)",
+  "presetNew": "Ny forhåndsinnstilling",
+  "presetSave": "Lagre forhåndsinnstilling",
+  "presetName": "Navn",
+  "presetSaveHint": "Undertekstfilen og trimmeområdet lagres ikke.",
+  "presetNameTaken": "Navnet er allerede i bruk.",
+  "presetOverwriteContent": "«{name}» finnes allerede. Vil du overskrive?",
+  "presetOverwrite": "Overskriv",
+  "presetRename": "Gi nytt navn til forhåndsinnstilling",
+  "presetDelete": "Slett forhåndsinnstilling",
+  "presetDeleteContent": "Vil du slette forhåndsinnstillingen «{name}»?",
+  "presetSaved": "Forhåndsinnstillingen «{name}» er lagret."
 }

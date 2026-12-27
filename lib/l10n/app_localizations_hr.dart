@@ -855,4 +855,53 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Krenimo';
+
+  @override
+  String get presetLabel => 'Predložak';
+
+  @override
+  String get presetDefault => 'Zadano';
+
+  @override
+  String get presetModified => 'Predložak (izmijenjen)';
+
+  @override
+  String get presetNew => 'Novi predložak';
+
+  @override
+  String get presetSave => 'Spremi predložak';
+
+  @override
+  String get presetName => 'Naziv';
+
+  @override
+  String get presetSaveHint =>
+      'Datoteka s titlovima i raspon rezanja ne spremaju se.';
+
+  @override
+  String get presetNameTaken => 'Taj se naziv već koristi.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '„$name” već postoji. Zamijeniti?';
+  }
+
+  @override
+  String get presetOverwrite => 'Zamijeni';
+
+  @override
+  String get presetRename => 'Preimenuj predložak';
+
+  @override
+  String get presetDelete => 'Izbriši predložak';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Izbrisati predložak „$name”?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Predložak „$name” spremljen je.';
+  }
 }

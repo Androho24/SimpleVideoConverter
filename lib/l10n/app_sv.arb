@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Expertläge",
   "welcomeExpertDescription": "Välj själv kodek, format, upplösning och bithastighet, och lägg till undertexter.",
   "welcomeOutro": "Trevlig konvertering!",
-  "welcomeStart": "Sätt igång"
+  "welcomeStart": "Sätt igång",
+  "presetLabel": "Förinställning",
+  "presetDefault": "Standard",
+  "presetModified": "Förinställning (ändrad)",
+  "presetNew": "Ny förinställning",
+  "presetSave": "Spara förinställning",
+  "presetName": "Namn",
+  "presetSaveHint": "Undertextfilen och trimområdet sparas inte.",
+  "presetNameTaken": "Namnet används redan.",
+  "presetOverwriteContent": "”{name}” finns redan. Vill du skriva över?",
+  "presetOverwrite": "Skriv över",
+  "presetRename": "Byt namn på förinställning",
+  "presetDelete": "Ta bort förinställning",
+  "presetDeleteContent": "Vill du ta bort förinställningen ”{name}”?",
+  "presetSaved": "Förinställningen ”{name}” har sparats."
 }

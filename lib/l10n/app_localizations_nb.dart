@@ -853,4 +853,52 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get welcomeStart => 'Sett i gang';
+
+  @override
+  String get presetLabel => 'Forhåndsinnstilling';
+
+  @override
+  String get presetDefault => 'Standard';
+
+  @override
+  String get presetModified => 'Forhåndsinnstilling (endret)';
+
+  @override
+  String get presetNew => 'Ny forhåndsinnstilling';
+
+  @override
+  String get presetSave => 'Lagre forhåndsinnstilling';
+
+  @override
+  String get presetName => 'Navn';
+
+  @override
+  String get presetSaveHint => 'Undertekstfilen og trimmeområdet lagres ikke.';
+
+  @override
+  String get presetNameTaken => 'Navnet er allerede i bruk.';
+
+  @override
+  String presetOverwriteContent(String name) {
+    return '«$name» finnes allerede. Vil du overskrive?';
+  }
+
+  @override
+  String get presetOverwrite => 'Overskriv';
+
+  @override
+  String get presetRename => 'Gi nytt navn til forhåndsinnstilling';
+
+  @override
+  String get presetDelete => 'Slett forhåndsinnstilling';
+
+  @override
+  String presetDeleteContent(String name) {
+    return 'Vil du slette forhåndsinnstillingen «$name»?';
+  }
+
+  @override
+  String presetSaved(String name) {
+    return 'Forhåndsinnstillingen «$name» er lagret.';
+  }
 }

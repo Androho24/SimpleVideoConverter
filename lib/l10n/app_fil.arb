@@ -251,5 +251,19 @@
   "welcomeExpertTitle": "Expert Mode",
   "welcomeExpertDescription": "Ikaw mismo ang pumili ng codec, format, resolution at bitrate, at magdagdag ng mga subtitle.",
   "welcomeOutro": "Mag-enjoy sa pag-convert!",
-  "welcomeStart": "Simulan na"
+  "welcomeStart": "Simulan na",
+  "presetLabel": "Preset",
+  "presetDefault": "Default",
+  "presetModified": "Preset (binago)",
+  "presetNew": "Bagong preset",
+  "presetSave": "I-save ang preset",
+  "presetName": "Pangalan",
+  "presetSaveHint": "Hindi sine-save ang subtitle file at ang saklaw ng pag-trim.",
+  "presetNameTaken": "Ginagamit na ang pangalang ito.",
+  "presetOverwriteContent": "Mayroon nang “{name}”. I-overwrite ito?",
+  "presetOverwrite": "I-overwrite",
+  "presetRename": "Palitan ang pangalan ng preset",
+  "presetDelete": "I-delete ang preset",
+  "presetDeleteContent": "I-delete ang preset na “{name}”?",
+  "presetSaved": "Na-save ang preset na “{name}”."
 }
