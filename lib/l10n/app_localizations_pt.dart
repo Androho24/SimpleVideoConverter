@@ -106,7 +106,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Não foi possível carregar o ficheiro. Por favor, selecione um ficheiro de vídeo.';
+      'Não foi possível ler o vídeo. Copie-o para o armazenamento interno e tente novamente.';
+
+  @override
+  String get errorDetails => 'Detalhes';
 
   @override
   String get previewNotAvailable =>
@@ -819,7 +822,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Toque em «$selectButton», escolha uma qualidade e depois em «$convertButton». Tudo acontece diretamente no seu telemóvel e os seus vídeos não são carregados para lado nenhum.';
+    return 'Toque em «$selectButton», escolha uma qualidade e depois toque em «$convertButton». Tudo acontece diretamente no seu telemóvel e os seus vídeos não são carregados para lado nenhum.';
   }
 
   @override
@@ -955,7 +958,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get fileLoadError =>
-      'Não foi possível carregar o arquivo. Selecione um arquivo de vídeo.';
+      'Não foi possível ler o vídeo. Copie-o para o armazenamento interno e tente novamente.';
+
+  @override
+  String get errorDetails => 'Detalhes';
 
   @override
   String get previewNotAvailable =>
@@ -1666,7 +1672,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Toque em “$selectButton”, escolha uma qualidade e depois em “$convertButton”. Tudo acontece direto no seu celular, e seus vídeos não são enviados para lugar nenhum.';
+    return 'Toque em “$selectButton”, escolha uma qualidade e depois toque em “$convertButton”. Tudo acontece direto no seu celular, e seus vídeos não são enviados para lugar nenhum.';
   }
 
   @override

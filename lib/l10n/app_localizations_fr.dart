@@ -107,7 +107,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Impossible de charger le fichier. Veuillez sélectionner un fichier vidéo.';
+      'Impossible de lire la vidéo. Copiez-la dans la mémoire interne et réessayez.';
+
+  @override
+  String get errorDetails => 'Détails';
 
   @override
   String get previewNotAvailable =>
@@ -821,7 +824,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Appuyez sur « $selectButton », choisissez une qualité, puis sur « $convertButton ». Tout se passe directement sur votre téléphone, vos vidéos ne sont envoyées nulle part.';
+    return 'Appuyez sur « $selectButton », choisissez une qualité, puis appuyez sur « $convertButton ». Tout se passe directement sur votre téléphone, vos vidéos ne sont envoyées nulle part.';
   }
 
   @override

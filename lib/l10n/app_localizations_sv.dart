@@ -105,7 +105,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get invalidVideoFile => 'Välj en giltig videofil.';
 
   @override
-  String get fileLoadError => 'Filen kunde inte läsas in. Välj en videofil.';
+  String get fileLoadError =>
+      'Videon kunde inte läsas. Kopiera den till det interna lagringsutrymmet och försök igen.';
+
+  @override
+  String get errorDetails => 'Information';
 
   @override
   String get previewNotAvailable =>

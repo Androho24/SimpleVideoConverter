@@ -105,7 +105,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get invalidVideoFile => '올바른 동영상 파일을 선택하세요.';
 
   @override
-  String get fileLoadError => '파일을 불러올 수 없습니다. 동영상 파일을 선택하세요.';
+  String get fileLoadError => '동영상을 읽을 수 없습니다. 내부 저장소로 복사한 후 다시 시도하세요.';
+
+  @override
+  String get errorDetails => '세부정보';
 
   @override
   String get previewNotAvailable => '미리보기를 사용할 수 없습니다. 동영상은 변환할 수 있습니다.';

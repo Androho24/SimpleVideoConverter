@@ -3,7 +3,10 @@
 
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'ads_service.dart';
 import 'preferences_service.dart';
 
@@ -43,14 +46,54 @@ class PurchaseService {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Verbindung
+  // ---------------------------------------------------------------------------
+
+  /// Fehlercode des Plugins, wenn sein nativer BillingClient `null` ist.
+  static const _clientUnsetCode = 'UNAVAILABLE';
+
+  /// Führt [action] aus und verbindet bei „BillingClient is unset“ einmal neu.
+  ///
+  /// Der Flutter-Engine ist gecacht und überlebt die MainActivity. Verlässt man
+  /// die App mit „Zurück“, ruft in_app_purchase_android in
+  /// `onDetachedFromActivity` `endConnection()` auf und setzt seinen nativen
+  /// BillingClient auf null. Beim Wiederöffnen hängt sich derselbe Engine an,
+  /// `main()` und [initialize] laufen nicht erneut, und die Dart-Seite des
+  /// Plugins hält sich weiter für verbunden. Jeder Aufruf wirft dann
+  /// `PlatformException(UNAVAILABLE)`; neu verbunden wird nur bei
+  /// `serviceDisconnected`, nicht bei dieser Exception (0.5.2–0.5.5 geprüft).
+  /// Kauf und Wiederherstellen gingen bis zum nächsten Prozessstart nicht.
+  ///
+  /// `setBillingChoice` ist der einzige öffentliche Weg, der eine Verbindung
+  /// erzwingt: endConnection (bei null ein No-op) und startConnection, die
+  /// einen neuen nativen Client anlegt.
+  static Future<T> _withReconnect<T>(Future<T> Function() action) async {
+    try {
+      return await action();
+    } on PlatformException catch (e) {
+      if (e.code != _clientUnsetCode ||
+          defaultTargetPlatform != TargetPlatform.android) {
+        rethrow;
+      }
+      debugPrint('PurchaseService: BillingClient weg, verbinde neu');
+      await InAppPurchase.instance
+          .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+          .setBillingChoice(BillingChoiceMode.playBillingOnly);
+      return action();
+    }
+  }
+
   static Future<void> _loadProductDetails() async {
     try {
-      final available = await InAppPurchase.instance.isAvailable();
+      final available = await _withReconnect(
+        InAppPurchase.instance.isAvailable,
+      );
       if (!available) return;
 
-      final response = await InAppPurchase.instance.queryProductDetails({
-        _productId,
-      });
+      final response = await _withReconnect(
+        () => InAppPurchase.instance.queryProductDetails({_productId}),
+      );
       if (response.productDetails.isNotEmpty) {
         _productDetails = response.productDetails.first;
       }
@@ -75,7 +118,9 @@ class PurchaseService {
         }
       }
       final param = PurchaseParam(productDetails: _productDetails!);
-      await InAppPurchase.instance.buyNonConsumable(purchaseParam: param);
+      await _withReconnect(
+        () => InAppPurchase.instance.buyNonConsumable(purchaseParam: param),
+      );
     } catch (e) {
       // Verbindungsfehler (z. B. „BillingClient is unset") werfen synchron —
       // abfangen, damit kein fataler Crash entsteht. Eigentliche Kauf-Fehler
@@ -91,7 +136,7 @@ class PurchaseService {
   /// ein nicht verbundener BillingClient keinen (fatalen) Crash auslöst.
   static Future<bool> restorePurchases() async {
     try {
-      await InAppPurchase.instance.restorePurchases();
+      await _withReconnect(InAppPurchase.instance.restorePurchases);
       return true;
     } catch (e) {
       debugPrint('PurchaseService: restorePurchases fehlgeschlagen: $e');

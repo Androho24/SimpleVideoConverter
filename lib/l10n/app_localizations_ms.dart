@@ -106,7 +106,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Fail tidak dapat dimuatkan. Sila pilih fail video.';
+      'Video tidak dapat dibaca. Salin video ke storan dalaman dan cuba lagi.';
+
+  @override
+  String get errorDetails => 'Butiran';
 
   @override
   String get previewNotAvailable =>
@@ -816,7 +819,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Ketik “$selectButton”, pilih kualiti, kemudian “$convertButton”. Semuanya berlaku terus pada telefon Anda dan video Anda tidak dimuat naik ke mana-mana.';
+    return 'Ketik “$selectButton”, pilih kualiti, kemudian “$convertButton”. Semuanya berlaku terus pada telefon anda dan video anda tidak dimuat naik ke mana-mana.';
   }
 
   @override

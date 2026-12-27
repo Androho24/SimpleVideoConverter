@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 configurations.configureEach {
@@ -28,6 +29,26 @@ val keyProperties = Properties().apply {
 val localPropertiesFile = rootProject.file("local.properties")
 val localProperties = Properties().apply {
     if (localPropertiesFile.exists()) load(localPropertiesFile.inputStream())
+}
+
+// google_mobile_ads wählt seine SDK-Variante über --dart-define=USE_NEXT_GEN_SDK=true.
+// Ohne den Schalter kompiliert das Plugin gegen das Legacy-SDK, das der exclude oben
+// entfernt: Der Build gelingt, die App stürzt aber beim Start mit NoClassDefFoundError
+// ab. Deshalb hier abbrechen. Erst im Task-Graph, damit der IDE-Sync weiter läuft.
+val usesNextGenAds = (findProperty("dart-defines") as String?)
+    .orEmpty()
+    .split(",")
+    .any { String(Base64.getDecoder().decode(it)) == "USE_NEXT_GEN_SDK=true" }
+val packagingTask = Regex("package(Debug|Profile|Release)(Bundle)?")
+
+gradle.taskGraph.whenReady {
+    val packagesApp = allTasks.any { it.project == project && packagingTask.matches(it.name) }
+    if (packagesApp && !usesNextGenAds) {
+        throw GradleException(
+            "USE_NEXT_GEN_SDK fehlt, die App würde beim Start abstürzen. " +
+                "Mit --dart-define=USE_NEXT_GEN_SDK=true bauen."
+        )
+    }
 }
 
 android {

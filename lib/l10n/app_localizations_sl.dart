@@ -106,7 +106,10 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Datoteke ni bilo mogoče naložiti. Izberite videodatoteko.';
+      'Videoposnetka ni bilo mogoče prebrati. Kopirajte ga v notranjo shrambo in poskusite znova.';
+
+  @override
+  String get errorDetails => 'Podrobnosti';
 
   @override
   String get previewNotAvailable =>

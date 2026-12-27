@@ -61,6 +61,9 @@ This app uses FFmpegKit which includes x264 (GPL). As a result, this app is also
    flutter build apk --debug --dart-define=USE_NEXT_GEN_SDK=true
    ```
 
+   The flag is mandatory for every build, including `flutter build apk --release` and
+   `flutter build appbundle`. Gradle stops the build if it is missing.
+
 ## Note on Secrets
 
 `android/key.properties`, `google-services.json` and signing keystores are excluded from the repository via `.gitignore`. These files contain credentials and must be set up locally.

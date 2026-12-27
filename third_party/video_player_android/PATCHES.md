@@ -59,9 +59,24 @@ Warum nicht einfach sofort `0, 0` senden und die Größe später korrigieren:
 (`video_player.dart`, `initializingCompleter.isCompleted`). Die Größe muss beim
 ersten Event stimmen.
 
+## Zweiter Patch: Vorschau über anderen Bildschirmen (bis Android 9)
+
+Auf Android 9 blieb das Vorschaubild nach dem Wechsel zur Konvertierung oder in
+die Einstellungen stehen und verdeckte Werbung und Bedienelemente (Fire Tablet,
+27.12.2026). Flutter blendet eine verdeckte Plattform-Ansicht aus, indem es ihren
+Rahmen (`FlutterMutatorView`) auf `GONE` setzt. Eine `SurfaceView` beachtet aber nur
+ihre eigene Sichtbarkeit. Ab Android 10 blendet das System die Ebene trotzdem aus
+(`positionLost` ruft `hide()` auf), bis Android 9 nicht.
+
+`VideoSurfaceView` in
+`android/src/main/java/io/flutter/plugins/videoplayer/platformview/PlatformVideoView.java`
+übernimmt deshalb bis API 28 die Sichtbarkeit des Rahmens, beim Ausblenden mit 100 ms
+Verzögerung: Flutter versteckt den Rahmen auch für einzelne ausgelassene Frames, und
+jedes Ausblenden zerstört die Surface. Tests dazu in `PlatformVideoViewTest.java`.
+
 ## Bei einem Plugin-Update
 
 Prüfen, ob der Fix upstream angekommen ist (flutter/packages,
 `packages/video_player/video_player_android`) — dann diesen Ordner samt
 `dependency_overrides`-Block löschen. Sonst: neue Version frisch entpacken,
-`example/` löschen, obigen Patch neu anwenden.
+`example/` löschen, beide Patches neu anwenden.

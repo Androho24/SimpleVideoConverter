@@ -105,7 +105,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get invalidVideoFile => '请选择有效的视频文件。';
 
   @override
-  String get fileLoadError => '无法加载文件。请选择视频文件。';
+  String get fileLoadError => '无法读取视频。请将其复制到内部存储空间后重试。';
+
+  @override
+  String get errorDetails => '详情';
 
   @override
   String get previewNotAvailable => '无法预览，仍可转换视频。';
@@ -918,7 +921,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get invalidVideoFile => '請選擇有效的影片檔案。';
 
   @override
-  String get fileLoadError => '無法載入檔案。請選擇影片檔案。';
+  String get fileLoadError => '無法讀取影片。請將影片複製到內部儲存空間後再試一次。';
+
+  @override
+  String get errorDetails => '詳細資料';
 
   @override
   String get previewNotAvailable => '無法預覽，仍可轉檔。';

@@ -106,7 +106,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Die Datei konnte nicht geladen werden. Bitte eine Videodatei auswählen.';
+      'Das Video konnte nicht gelesen werden. Kopiere es in den internen Speicher und versuche es erneut.';
+
+  @override
+  String get errorDetails => 'Details';
 
   @override
   String get previewNotAvailable =>

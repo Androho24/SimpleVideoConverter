@@ -105,7 +105,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get invalidVideoFile => 'Vui lòng chọn một tệp video hợp lệ.';
 
   @override
-  String get fileLoadError => 'Không thể tải tệp. Vui lòng chọn một tệp video.';
+  String get fileLoadError =>
+      'Không thể đọc video. Hãy sao chép video vào bộ nhớ trong rồi thử lại.';
+
+  @override
+  String get errorDetails => 'Chi tiết';
 
   @override
   String get previewNotAvailable =>

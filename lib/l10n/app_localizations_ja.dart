@@ -105,7 +105,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get invalidVideoFile => '有効な動画ファイルを選択してください。';
 
   @override
-  String get fileLoadError => 'ファイルを読み込めませんでした。動画ファイルを選択してください。';
+  String get fileLoadError => '動画を読み込めませんでした。内部ストレージにコピーしてから、もう一度お試しください。';
+
+  @override
+  String get errorDetails => '詳細';
 
   @override
   String get previewNotAvailable => 'プレビューは利用できません。ただし、動画は変換可能です。';

@@ -105,7 +105,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get invalidVideoFile => 'Pumili ng wastong video file.';
 
   @override
-  String get fileLoadError => 'Hindi ma-load ang file. Pumili ng video file.';
+  String get fileLoadError =>
+      'Hindi mabasa ang video. Kopyahin ito sa internal storage at subukan ulit.';
+
+  @override
+  String get errorDetails => 'Mga Detalye';
 
   @override
   String get previewNotAvailable =>

@@ -89,6 +89,13 @@ public final class PlatformVideoView implements PlatformView {
    * such as after returning from a full-screen route transition.
    */
   private static class VideoSurfaceView extends SurfaceView {
+    // LOCAL PATCH (SimpleVideoConverter), see third_party/video_player_android/PATCHES.md:
+    // Flutter hides a covered platform view by setting its parent to GONE. Up to Android 9 a
+    // SurfaceView ignores that and keeps its surface on screen, above the Flutter UI. The delay
+    // keeps the surface alive when Flutter hides the parent for a single dropped frame only.
+    private static final long HIDE_DELAY_MS = 100;
+
+    private final Runnable hideSurface = () -> setVisibility(View.INVISIBLE);
     private final ExoPlayer exoPlayer;
 
     public VideoSurfaceView(Context context, ExoPlayer exoPlayer) {
@@ -99,9 +106,21 @@ public final class PlatformVideoView implements PlatformView {
     @Override
     protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
       super.onVisibilityChanged(changedView, visibility);
+      if (changedView != this && Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+        followParentVisibility(visibility);
+      }
       // When the view becomes visible again, re-attach the current surface.
       if (visibility == View.VISIBLE && isShown()) {
         bindPlayerToSurface(exoPlayer, getHolder().getSurface());
+      }
+    }
+
+    private void followParentVisibility(int visibility) {
+      removeCallbacks(hideSurface);
+      if (visibility == View.VISIBLE) {
+        setVisibility(View.VISIBLE);
+      } else {
+        postDelayed(hideSurface, HIDE_DELAY_MS);
       }
     }
   }

@@ -106,7 +106,10 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Datoteku nije moguće učitati. Odaberite videodatoteku.';
+      'Videozapis nije moguće pročitati. Kopirajte ga u internu pohranu i pokušajte ponovno.';
+
+  @override
+  String get errorDetails => 'Pojedinosti';
 
   @override
   String get previewNotAvailable =>

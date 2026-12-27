@@ -106,7 +106,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Het bestand kon niet worden geladen. Selecteer een videobestand.';
+      'De video kon niet worden gelezen. Kopieer de video naar de interne opslag en probeer het opnieuw.';
+
+  @override
+  String get errorDetails => 'Details';
 
   @override
   String get previewNotAvailable =>

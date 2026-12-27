@@ -105,7 +105,11 @@ class AppLocalizationsDa extends AppLocalizations {
   String get invalidVideoFile => 'Vælg en gyldig videofil.';
 
   @override
-  String get fileLoadError => 'Filen kunne ikke indlæses. Vælg en videofil.';
+  String get fileLoadError =>
+      'Videoen kunne ikke læses. Kopiér den til det interne lager, og prøv igen.';
+
+  @override
+  String get errorDetails => 'Detaljer';
 
   @override
   String get previewNotAvailable =>

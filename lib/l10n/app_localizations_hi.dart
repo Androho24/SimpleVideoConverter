@@ -106,7 +106,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'फ़ाइल लोड नहीं हो सकी। कृपया एक वीडियो फ़ाइल चुनें।';
+      'वीडियो पढ़ा नहीं जा सका। इसे डिवाइस के इंटरनल स्टोरेज में कॉपी करें और फिर से कोशिश करें।';
+
+  @override
+  String get errorDetails => 'विवरण';
 
   @override
   String get previewNotAvailable =>

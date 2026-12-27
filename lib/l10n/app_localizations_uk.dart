@@ -106,7 +106,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Файл не вдалося завантажити. Будь ласка, виберіть відеофайл.';
+      'Не вдалося прочитати відео. Скопіюйте його у внутрішню пам’ять і повторіть спробу.';
+
+  @override
+  String get errorDetails => 'Докладніше';
 
   @override
   String get previewNotAvailable =>

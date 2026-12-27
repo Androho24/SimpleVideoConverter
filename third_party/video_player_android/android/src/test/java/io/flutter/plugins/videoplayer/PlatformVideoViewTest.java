@@ -4,26 +4,32 @@
 
 package io.flutter.plugins.videoplayer;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.*;
 
+import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
+import android.widget.FrameLayout;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.test.core.app.ApplicationProvider;
 import io.flutter.plugins.videoplayer.platformview.PlatformVideoView;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowSurfaceView;
 
 /** Unit tests for {@link PlatformVideoView}. */
@@ -121,5 +127,61 @@ public class PlatformVideoViewTest {
 
     verify(exoPlayer).setVideoSurface(mockSurface);
     verify(exoPlayer, never()).seekTo(anyLong());
+  }
+
+  // LOCAL PATCH (SimpleVideoConverter), see PATCHES.md.
+  @Test
+  @Config(sdk = Build.VERSION_CODES.P)
+  public void followsParentVisibilityOnAndroid9() {
+    final FrameLayout parent = new FrameLayout(ApplicationProvider.getApplicationContext());
+    final View surfaceView = attachVideoViewTo(parent);
+
+    parent.setVisibility(View.GONE);
+    ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+    assertEquals(View.INVISIBLE, surfaceView.getVisibility());
+
+    parent.setVisibility(View.VISIBLE);
+    ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+    assertEquals(View.VISIBLE, surfaceView.getVisibility());
+  }
+
+  @Test
+  @Config(sdk = Build.VERSION_CODES.P)
+  public void keepsSurfaceWhenParentIsHiddenOnlyBrieflyOnAndroid9() {
+    final FrameLayout parent = new FrameLayout(ApplicationProvider.getApplicationContext());
+    final View surfaceView = attachVideoViewTo(parent);
+
+    parent.setVisibility(View.GONE);
+    ShadowLooper.idleMainLooper(50, TimeUnit.MILLISECONDS);
+    assertEquals(View.VISIBLE, surfaceView.getVisibility());
+
+    parent.setVisibility(View.VISIBLE);
+    ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+    assertEquals(View.VISIBLE, surfaceView.getVisibility());
+  }
+
+  @Test
+  @Config(sdk = 34)
+  public void ignoresParentVisibilityOutsideAndroid9() {
+    final FrameLayout parent = new FrameLayout(ApplicationProvider.getApplicationContext());
+    final View surfaceView = attachVideoViewTo(parent);
+
+    parent.setVisibility(View.GONE);
+    ShadowLooper.idleMainLooper(200, TimeUnit.MILLISECONDS);
+    assertEquals(View.VISIBLE, surfaceView.getVisibility());
+  }
+
+  private static View attachVideoViewTo(FrameLayout parent) {
+    final Activity activity = Robolectric.buildActivity(Activity.class).setup().get();
+    final View surfaceView = new PlatformVideoView(activity, mock(ExoPlayer.class)).getView();
+    parent.addView(surfaceView);
+    // Robolectric has no real surface to bind the player to. Inside an invisible root the view is
+    // never shown, so it does not try, but it still hears about its parent's visibility.
+    final FrameLayout root = new FrameLayout(activity);
+    root.setVisibility(View.INVISIBLE);
+    root.addView(parent);
+    activity.setContentView(root);
+    ShadowLooper.idleMainLooper();
+    return surfaceView;
   }
 }

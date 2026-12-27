@@ -106,7 +106,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Impossibile caricare il file. Seleziona un file video.';
+      'Impossibile leggere il video. Copialo nella memoria interna e riprova.';
+
+  @override
+  String get errorDetails => 'Dettagli';
 
   @override
   String get previewNotAvailable =>

@@ -105,7 +105,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get invalidVideoFile => 'กรุณาเลือกไฟล์วิดีโอที่ถูกต้อง';
 
   @override
-  String get fileLoadError => 'ไม่สามารถโหลดไฟล์ได้ กรุณาเลือกไฟล์วิดีโอ';
+  String get fileLoadError =>
+      'อ่านวิดีโอไม่ได้ โปรดคัดลอกไปยังที่จัดเก็บข้อมูลภายในแล้วลองอีกครั้ง';
+
+  @override
+  String get errorDetails => 'รายละเอียด';
 
   @override
   String get previewNotAvailable =>

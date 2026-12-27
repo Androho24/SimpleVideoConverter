@@ -6,7 +6,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:disk_space_plus/disk_space_plus.dart';
-import 'package:ffmpeg_kit_flutter_new/ffprobe_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -37,6 +36,7 @@ import '../services/preferences_service.dart';
 import '../services/pro_prompt_service.dart';
 import '../services/review_service.dart';
 import '../services/subtitle_service.dart';
+import '../services/video_loader.dart';
 import '../services/video_scale_service.dart';
 import '../services/video_source.dart';
 import '../services/welcome_service.dart';
@@ -44,6 +44,7 @@ import '../widgets/app_header.dart';
 import '../widgets/batch_video_list.dart';
 import '../widgets/convert_section.dart';
 import '../widgets/expert_controls.dart';
+import '../widgets/load_error_dialog.dart';
 import '../widgets/quality_selector.dart';
 import '../widgets/trim_slider.dart';
 import '../widgets/video_preview.dart';
@@ -172,8 +173,8 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
           if (mounted) setState(() => _loadProgress = fraction);
         },
       );
-    } catch (_) {
-      _stopLoadingWithError();
+    } catch (e) {
+      _stopLoadingWithError(VideoLoadException.fromPlatform(e));
       return;
     }
     if (!mounted) return;
@@ -189,15 +190,57 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     );
   }
 
-  void _stopLoadingWithError() {
+  void _stopLoadingWithError(VideoLoadException error) {
     if (!mounted) return;
-    setState(() => _isLoading = false);
+    setState(() {
+      _isLoading = false;
+      _loadProgress = null;
+    });
+    final l = AppLocalizations.of(context)!;
+    final message = switch (error.problem) {
+      VideoLoadProblem.unreadable => l.fileLoadError,
+      VideoLoadProblem.invalid => l.invalidVideoFile,
+      VideoLoadProblem.noSpace => l.storageWarningTitle,
+    };
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(AppLocalizations.of(context)!.invalidVideoFile),
+        content: Text(message),
         backgroundColor: Colors.red,
+        // Mit Aktion bliebe die Leiste sonst stehen, bis man sie antippt.
+        persist: false,
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: l.errorDetails,
+          textColor: Colors.white,
+          onPressed: () {
+            if (mounted) {
+              showLoadErrorDialog(
+                context,
+                message: message,
+                detail: error.detail,
+              );
+            }
+          },
+        ),
       ),
     );
+  }
+
+  /// Wirft [VideoLoadException].
+  Future<(String, VideoMetadata)> _probeVideo(String source) async {
+    try {
+      return await const VideoLoader().load(
+        source,
+        cacheReady: _cacheCleaned,
+        onCopyProgress: (fraction) {
+          if (mounted) setState(() => _loadProgress = fraction);
+        },
+      );
+    } finally {
+      if (mounted && _loadProgress != null) {
+        setState(() => _loadProgress = null);
+      }
+    }
   }
 
   /// Zeigt den Willkommensdialog, wenn er nach einer Neuinstallation noch
@@ -351,10 +394,10 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
             ? null
             : PickedVideos(videos: [PickedVideo(source: path)]);
       }
-    } catch (_) {
+    } catch (e) {
       // Die Auswahl kann scheitern, wenn sich die gewählte Datei nicht lesen
       // lässt (Cloud-Anbieter offline, exotische Dokument-Anbieter).
-      _stopLoadingWithError();
+      _stopLoadingWithError(VideoLoadException.fromPlatform(e));
       return;
     }
     if (picked == null) {
@@ -419,20 +462,20 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   }) async {
     final loaded = <BatchVideo>[];
     var failed = unreadable;
+    VideoLoadException? firstError;
     for (final video in picked) {
-      VideoMetadata meta;
+      final String source;
+      final VideoMetadata meta;
       try {
-        meta = await _extractMetadata(video.source);
-      } catch (_) {
-        meta = const VideoMetadata(durationMs: 0, width: 0, height: 0);
-      }
-      if (meta.durationMs == 0 || meta.width == 0 || meta.height == 0) {
+        (source, meta) = await _probeVideo(video.source);
+      } on VideoLoadException catch (e) {
+        firstError ??= e;
         failed++;
         continue;
       }
       loaded.add(
         BatchVideo(
-          source: video.source,
+          source: source,
           displayName: video.displayName,
           trashUri: video.trashUri,
           metadata: meta,
@@ -441,7 +484,8 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     }
     if (!mounted) return;
     if (loaded.isEmpty) {
-      _stopLoadingWithError();
+      // picked ist nie leer (GalleryService.pickVideos), also gab es einen.
+      _stopLoadingWithError(firstError!);
       return;
     }
     if (loaded.length == 1) {
@@ -583,28 +627,16 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   }
 
   Future<void> _loadPickedVideo(
-    String source,
+    String pickedSource,
     String? displayName,
     String? trashUri,
   ) async {
-    VideoMetadata meta;
+    final String source;
+    final VideoMetadata meta;
     try {
-      meta = await _extractMetadata(source);
-    } catch (_) {
-      // saf-Verweis nicht zu bekommen: Datei schon wieder weg.
-      meta = const VideoMetadata(durationMs: 0, width: 0, height: 0);
-    }
-
-    if (meta.durationMs == 0 || meta.width == 0 || meta.height == 0) {
-      if (mounted) {
-        setState(() => _isLoading = false);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.invalidVideoFile),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
+      (source, meta) = await _probeVideo(pickedSource);
+    } on VideoLoadException catch (e) {
+      _stopLoadingWithError(e);
       return;
     }
 
@@ -740,70 +772,6 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  // -------------------------------------------------------------------------
-  // Metadaten extrahieren (via FFprobeKit)
-  // -------------------------------------------------------------------------
-
-  Future<VideoMetadata> _extractMetadata(String source) async {
-    final session = await FFprobeKit.getMediaInformation(
-      await VideoSource.ffmpegPath(source),
-    );
-    final info = session.getMediaInformation();
-    final streams = info?.getStreams();
-
-    dynamic videoStream;
-    if (streams != null && streams.isNotEmpty) {
-      try {
-        videoStream = streams.firstWhere(
-          (s) => s.getType() == 'video',
-          orElse: () => streams.first,
-        );
-      } catch (_) {
-        videoStream = streams.first;
-      }
-    }
-
-    dynamic audioStream;
-    try {
-      audioStream = streams?.firstWhere((s) => s.getType() == 'audio');
-    } catch (_) {}
-    final channelsRaw = audioStream?.getAllProperties()?['channels'];
-    final audioChannels = channelsRaw is int
-        ? channelsRaw
-        : int.tryParse(channelsRaw?.toString() ?? '0') ?? 0;
-
-    final durationSec = double.tryParse(info?.getDuration() ?? '0') ?? 0.0;
-    final rawWidth = videoStream?.getWidth();
-    final rawHeight = videoStream?.getHeight();
-    final encodedWidth = rawWidth is int
-        ? rawWidth
-        : int.tryParse(rawWidth?.toString() ?? '0') ?? 0;
-    final encodedHeight = rawHeight is int
-        ? rawHeight
-        : int.tryParse(rawHeight?.toString() ?? '0') ?? 0;
-    final videoProperties = videoStream?.getAllProperties();
-    final rotationDegrees = VideoScaleService.probeRotationDegrees(
-      videoProperties,
-    );
-    final (displayWidth, displayHeight) = VideoScaleService.displayDimensions(
-      encodedWidth: encodedWidth,
-      encodedHeight: encodedHeight,
-      rotationDegrees: rotationDegrees,
-      displayAspectRatio: videoStream?.getDisplayAspectRatio(),
-    );
-
-    return VideoMetadata(
-      durationMs: (durationSec * 1000).toInt(),
-      width: displayWidth,
-      height: displayHeight,
-      audioChannels: audioChannels,
-      hasAudio: audioStream != null,
-      hdrTransfer: VideoScaleService.hdrTransfer(
-        videoProperties?['color_transfer'],
       ),
     );
   }

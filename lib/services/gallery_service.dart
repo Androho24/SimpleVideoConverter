@@ -137,6 +137,36 @@ class GalleryService {
     return PickedVideo._fromMap(result);
   }
 
+  /// Kopiert ein direkt gelesenes Video doch in den Cache und liefert den Pfad
+  /// (Rückfall von VideoLoader). Der Name bleibt erhalten, die Kopie liegt in
+  /// einem eigenen Ordner. Wirft mit `no_space`, wenn der Platz nicht reicht,
+  /// sonst mit `copy_failed`.
+  static Future<String> copyVideoToCache(
+    String source, {
+    void Function(double fraction)? onCopyProgress,
+  }) async {
+    _onCopyProgress = onCopyProgress;
+    _ensureHandler();
+    try {
+      final path = await _channel.invokeMethod<String>('copyVideoToCache', {
+        'uri': source,
+      });
+      return path!;
+    } finally {
+      _onCopyProgress = null;
+    }
+  }
+
+  /// Gerät, Android-Version und Dateisystem angeschlossener SD-Karten und
+  /// USB-Sticks für das Fehlerdetail. Null, wenn die Plattform nichts liefert.
+  static Future<String?> describeDevice() async {
+    try {
+      return await _channel.invokeMethod<String>('describeDevice');
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Einmal gesetzt und nicht wieder entfernt: Der Hinweis auf geteilte Videos
   /// muss auch zwischen zwei Auswahlvorgängen ankommen.
   static void _ensureHandler() {

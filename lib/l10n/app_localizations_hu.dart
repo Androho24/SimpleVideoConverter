@@ -106,7 +106,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Nem sikerült betölteni a fájlt. Válassz egy videófájlt.';
+      'Nem sikerült beolvasni a videót. Másold a belső tárhelyre, és próbáld újra.';
+
+  @override
+  String get errorDetails => 'Részletek';
 
   @override
   String get previewNotAvailable =>

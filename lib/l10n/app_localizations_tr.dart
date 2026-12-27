@@ -106,7 +106,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Dosya yüklenemedi. Lütfen bir video dosyası seçin.';
+      'Video okunamadı. Dahili depolamaya kopyalayıp tekrar deneyin.';
+
+  @override
+  String get errorDetails => 'Ayrıntılar';
 
   @override
   String get previewNotAvailable =>

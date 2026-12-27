@@ -106,7 +106,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Soubor se nepodařilo načíst. Vyberte prosím video soubor.';
+      'Video se nepodařilo přečíst. Zkopírujte ho do interního úložiště a zkuste to znovu.';
+
+  @override
+  String get errorDetails => 'Podrobnosti';
 
   @override
   String get previewNotAvailable =>
@@ -813,7 +816,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String welcomeIntro(String selectButton, String convertButton) {
-    return 'Klepněte na „$selectButton“, zvolte kvalitu a potom na „$convertButton“. Vše probíhá přímo ve vašem telefonu, vaše videa se nikam nenahrávají.';
+    return 'Klepněte na „$selectButton“, zvolte kvalitu a potom klepněte na „$convertButton“. Vše probíhá přímo ve vašem telefonu, vaše videa se nikam nenahrávají.';
   }
 
   @override

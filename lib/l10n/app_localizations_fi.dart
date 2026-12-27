@@ -106,7 +106,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Tiedostoa ei voitu ladata. Valitse videotiedosto.';
+      'Videota ei voitu lukea. Kopioi se laitteen sisäiseen tallennustilaan ja yritä uudelleen.';
+
+  @override
+  String get errorDetails => 'Tiedot';
 
   @override
   String get previewNotAvailable =>

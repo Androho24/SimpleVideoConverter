@@ -277,6 +277,10 @@ class MainActivity : FlutterActivity() {
                     }
                     "trashOriginals" ->
                         originalVideoPicker.trashOriginals(call.argument<List<String>>("uris"), result)
+                    "copyVideoToCache" -> originalVideoPicker.copyInBackground(
+                        call.argument<String>("uri"), result
+                    )
+                    "describeDevice" -> result.success(originalVideoPicker.describeDevice())
                     "releaseVideoAccess" -> {
                         originalVideoPicker.releaseAccess(
                             call.argument<List<String>>("keep") ?: emptyList()

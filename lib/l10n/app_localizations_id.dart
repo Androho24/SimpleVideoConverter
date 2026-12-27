@@ -106,7 +106,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'File tidak dapat dimuat. Silakan pilih file video.';
+      'Video tidak dapat dibaca. Salin ke penyimpanan internal, lalu coba lagi.';
+
+  @override
+  String get errorDetails => 'Detail';
 
   @override
   String get previewNotAvailable =>

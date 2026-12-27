@@ -106,7 +106,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Nie udało się załadować pliku. Wybierz plik wideo.';
+      'Nie udało się odczytać filmu. Skopiuj go do pamięci wewnętrznej i spróbuj ponownie.';
+
+  @override
+  String get errorDetails => 'Szczegóły';
 
   @override
   String get previewNotAvailable =>

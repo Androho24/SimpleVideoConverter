@@ -7,11 +7,13 @@ import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 
 /**
@@ -288,6 +290,7 @@ class OriginalVideoPicker(private val activity: Activity) {
         Thread {
             val videos = mutableListOf<Map<String, Any?>>()
             var failed = 0
+            var firstError: Exception? = null
             for ((index, uri) in accepted.withIndex()) {
                 progressOffset = index.toDouble() / accepted.size
                 progressScale = 1.0 / accepted.size
@@ -295,6 +298,7 @@ class OriginalVideoPicker(private val activity: Activity) {
                     videos.add(resolvePicked(uri))
                 } catch (e: Exception) {
                     Log.w(TAG, "Video nicht lesbar: $uri", e)
+                    if (firstError == null) firstError = e
                     failed++
                 }
                 if (accepted.size > 1) reportProgress((index + 1.0) / accepted.size, scaled = false)
@@ -303,7 +307,7 @@ class OriginalVideoPicker(private val activity: Activity) {
             progressScale = 1.0
             activity.runOnUiThread {
                 if (videos.isEmpty()) {
-                    result.error("copy_failed", "Kein Video konnte gelesen werden", null)
+                    result.error(errorCode(firstError), firstError.toString(), null)
                 } else {
                     result.success(
                         mapOf(
@@ -326,21 +330,93 @@ class OriginalVideoPicker(private val activity: Activity) {
      * über den Anbieter — nicht auf dem Main-Thread.
      */
     fun resolveInBackground(uri: Uri, result: MethodChannel.Result) {
+        replyInBackground(result) { resolvePicked(uri) }
+    }
+
+    /**
+     * Kopiert ein Video, das eigentlich direkt gelesen wird, doch in den Cache:
+     * Rückfall, wenn FFprobe über `saf:` nichts damit anfangen kann
+     * (video_loader.dart). Ergebnis: Pfad der Kopie.
+     */
+    fun copyInBackground(uri: String?, result: MethodChannel.Result) {
+        if (uri == null) {
+            result.error("invalid_args", "uri erforderlich", null)
+            return
+        }
+        replyInBackground(result) {
+            val source = Uri.parse(uri)
+            val (displayName, totalBytes) = queryNameAndSize(source)
+            copyToCache(source, displayName, totalBytes)
+        }
+    }
+
+    private fun replyInBackground(result: MethodChannel.Result, work: () -> Any) {
         Thread {
+            var error: Exception? = null
             val reply = try {
-                resolvePicked(uri)
+                work()
             } catch (e: Exception) {
-                Log.w(TAG, "Kopieren fehlgeschlagen", e)
+                Log.w(TAG, "Video nicht lesbar", e)
+                error = e
                 null
             }
             activity.runOnUiThread {
                 if (reply == null) {
-                    result.error("copy_failed", "Video konnte nicht gelesen werden", null)
+                    result.error(errorCode(error), error.toString(), null)
                 } else {
                     result.success(reply)
                 }
             }
         }.start()
+    }
+
+    /**
+     * Für die Meldung auf der Dart-Seite (VideoLoadException): Ein voller
+     * Speicher ist kein Lesefehler.
+     */
+    private fun errorCode(error: Throwable?): String {
+        val noSpace = generateSequence(error) { it.cause }.any {
+            it is NoSpaceException || (it is ErrnoException && it.errno == OsConstants.ENOSPC)
+        }
+        return if (noSpace) "no_space" else "copy_failed"
+    }
+
+    private class NoSpaceException(message: String) : IOException(message)
+
+    /**
+     * Gerät, SD-Karten und USB-Sticks für das Fehlerdetail. Das
+     * Dateisystem steht dabei, weil Hersteller für exFAT und NTFS eigene
+     * Treiber mitbringen und Android 9 Dateien von der Karte direkt darüber
+     * öffnet, nicht über /storage. Ohne Karten-ID, die geht niemanden etwas an.
+     */
+    fun describeDevice(): String {
+        val volumes = try {
+            File("/proc/self/mounts").readLines()
+                .map { it.split(' ') }
+                .filter { it.size > 2 && it[1].startsWith("/mnt/media_rw/") }
+                .map { "${volumeKind(it[0])}: ${it[2]}" }
+                .distinct()
+        } catch (e: Exception) {
+            emptyList()
+        }
+        return "${Build.MANUFACTURER} ${Build.MODEL}, " +
+            "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
+            volumes.joinToString().ifEmpty { "SD/USB: none or hidden" }
+    }
+
+    /**
+     * SD oder USB nach derselben Regel wie Androids vold: MMC ist eine
+     * SD-Karte (im Emulator virtio), alles andere USB. Die Quelle heißt dort
+     * `/dev/block/vold/public:<Major>,<Minor>`; bei anderem Aufbau (eigener
+     * Treiber des Herstellers) bleibt die Art offen.
+     */
+    private fun volumeKind(source: String): String {
+        val major = source.substringAfterLast(':', "").substringBefore(',').toIntOrNull()
+        return when (major) {
+            null -> "SD/USB"
+            179, in 240..254 -> "SD"
+            else -> "USB"
+        }
     }
 
     private fun claim(result: MethodChannel.Result): Boolean {
@@ -411,8 +487,23 @@ class OriginalVideoPicker(private val activity: Activity) {
             ?.trim()
             ?.takeIf { it.isNotEmpty() && it != "." && it != ".." }
             ?: "video.mp4"
+        // Vorher prüfen statt minutenlang zu kopieren und dann zu scheitern.
+        val free = activity.cacheDir.usableSpace
+        if (totalBytes != null && totalBytes > free) {
+            throw NoSpaceException("ENOSPC: $totalBytes bytes needed, $free free")
+        }
         val dir = File(activity.cacheDir, UUID.randomUUID().toString()).apply { mkdirs() }
-        val target = File(dir, safeName)
+        try {
+            copyInto(File(dir, safeName), uri, totalBytes)
+        } catch (e: Exception) {
+            // Sonst belegt die halbe Kopie den Speicher bis zum nächsten Start.
+            dir.deleteRecursively()
+            throw e
+        }
+        return File(dir, safeName).path
+    }
+
+    private fun copyInto(target: File, uri: Uri, totalBytes: Long?) {
         activity.contentResolver.openInputStream(uri).use { input ->
             requireNotNull(input) { "Kein Datenstrom für $uri" }
             target.outputStream().use { output ->
@@ -434,7 +525,6 @@ class OriginalVideoPicker(private val activity: Activity) {
                 }
             }
         }
-        return target.path
     }
 
     private fun reportProgress(fraction: Double, scaled: Boolean = true) {

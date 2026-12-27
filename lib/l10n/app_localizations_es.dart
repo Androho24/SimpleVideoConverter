@@ -106,7 +106,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'No se ha podido cargar el archivo. Seleccione un archivo de vídeo.';
+      'No se ha podido leer el vídeo. Cópialo en el almacenamiento interno e inténtalo de nuevo.';
+
+  @override
+  String get errorDetails => 'Detalles';
 
   @override
   String get previewNotAvailable =>
@@ -958,7 +961,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get fileLoadError =>
-      'No se pudo cargar el archivo. Selecciona un archivo de video.';
+      'No se pudo leer el video. Cópialo al almacenamiento interno y vuelve a intentarlo.';
+
+  @override
+  String get errorDetails => 'Detalles';
 
   @override
   String get previewNotAvailable =>

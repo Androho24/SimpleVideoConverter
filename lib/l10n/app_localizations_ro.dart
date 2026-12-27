@@ -106,7 +106,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Fișierul nu a putut fi încărcat. Selectează un fișier video.';
+      'Videoclipul nu a putut fi citit. Copiază-l în stocarea internă și încearcă din nou.';
+
+  @override
+  String get errorDetails => 'Detalii';
 
   @override
   String get previewNotAvailable =>

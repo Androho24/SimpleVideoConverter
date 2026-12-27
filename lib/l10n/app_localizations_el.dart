@@ -106,7 +106,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fileLoadError =>
-      'Δεν ήταν δυνατή η φόρτωση του αρχείου. Επιλέξτε ένα αρχείο βίντεο.';
+      'Δεν ήταν δυνατή η ανάγνωση του βίντεο. Αντιγράψτε το στον εσωτερικό χώρο αποθήκευσης και δοκιμάστε ξανά.';
+
+  @override
+  String get errorDetails => 'Λεπτομέρειες';
 
   @override
   String get previewNotAvailable =>

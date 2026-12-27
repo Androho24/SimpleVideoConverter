@@ -105,7 +105,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get invalidVideoFile => 'Velg en gyldig videofil.';
 
   @override
-  String get fileLoadError => 'Kunne ikke laste inn filen. Velg en videofil.';
+  String get fileLoadError =>
+      'Kunne ikke lese videoen. Kopier den til den interne lagringen og prøv på nytt.';
+
+  @override
+  String get errorDetails => 'Detaljer';
 
   @override
   String get previewNotAvailable =>

@@ -351,11 +351,17 @@ abstract class AppLocalizations {
   /// **'Please select a valid video file.'**
   String get invalidVideoFile;
 
-  /// Fehlermeldung Datei laden
+  /// Shown when Android cannot read the selected video, e.g. from an SD card or an offline cloud provider
   ///
   /// In en, this message translates to:
-  /// **'The file could not be loaded. Please select a video file.'**
+  /// **'The video could not be read. Copy it to the device\'s internal storage and try again.'**
   String get fileLoadError;
+
+  /// Button on an error message that opens the technical details to copy
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get errorDetails;
 
   /// Hinweis wenn Vorschau nicht möglich (z.B. Auflösung zu hoch)
   ///

@@ -65,7 +65,8 @@
 
   "invalidVideoFile": "Bitte eine gültige Videodatei auswählen.",
 
-  "fileLoadError": "Die Datei konnte nicht geladen werden. Bitte eine Videodatei auswählen.",
+  "fileLoadError": "Das Video konnte nicht gelesen werden. Kopiere es in den internen Speicher und versuche es erneut.",
+  "errorDetails": "Details",
 
   "previewNotAvailable": "Vorschau nicht verfügbar. Das Video kann trotzdem konvertiert werden.",
 

@@ -97,8 +97,11 @@
   "invalidVideoFile": "Please select a valid video file.",
   "@invalidVideoFile": {"description": "Fehlermeldung ungültige Datei"},
 
-  "fileLoadError": "The file could not be loaded. Please select a video file.",
-  "@fileLoadError": {"description": "Fehlermeldung Datei laden"},
+  "fileLoadError": "The video could not be read. Copy it to the device's internal storage and try again.",
+  "@fileLoadError": {"description": "Shown when Android cannot read the selected video, e.g. from an SD card or an offline cloud provider"},
+
+  "errorDetails": "Details",
+  "@errorDetails": {"description": "Button on an error message that opens the technical details to copy"},
 
   "previewNotAvailable": "Preview not available. The video can still be converted.",
   "@previewNotAvailable": {"description": "Hinweis wenn Vorschau nicht möglich (z.B. Auflösung zu hoch)"},

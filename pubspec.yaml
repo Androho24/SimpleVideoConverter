@@ -2,7 +2,7 @@ name: simple_video_converter
 description: "Simple Video Converter mit FFmpegKit (libx264/libx265)"
 publish_to: 'none'
 
-version: 2.4.1+36
+version: 2.4.1+37
 
 environment:
   sdk: ^3.10.0
@@ -26,7 +26,8 @@ dependencies:
   firebase_analytics: ^12.3.0       # Google Analytics für Firebase
   firebase_crashlytics: ^5.2.0      # Crash-Reporting
   google_mobile_ads: ^9.3.0         # Offizielles Flutter-Plugin; Android nutzt per Dart-Define das Next-Gen SDK
-  in_app_purchase: 3.3.0             # Einmaliger Kauf „Werbung entfernen" – 3.3.0 nutzt Billing 8.0.0 (in_app_purchase_android 0.5.0), erfüllt Play-Pflicht ≥ 7.0.0
+  in_app_purchase: 3.3.0             # Einmaliger Kauf „Werbung entfernen"
+  in_app_purchase_android: ^0.5.5    # Direkt für setBillingChoice (Neuverbindung, siehe PurchaseService); 0.5.5 = Billing 9.1.0, ab 0.5.4 kein „Reply already submitted“
   in_app_review: ^2.0.12             # Google Play In-App-Review-Dialog
   gal: ^2.3.2                        # Video in Galerie speichern ohne RAM-Laden
   disk_space_plus: ^0.2.6          # Freier interner Speicherplatz in MB
