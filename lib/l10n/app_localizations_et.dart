@@ -107,6 +107,11 @@ class AppLocalizationsEt extends AppLocalizations {
   String get invalidVideoFile => 'Palun vali sobiv videofail.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Jagatud videot ei õnnestunud lugeda. Ava see rakenduses nupuga „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videot ei õnnestunud lugeda. Kopeeri see seadme sisemällu ja proovi uuesti.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitikiirus';
+
+  @override
+  String get audioTrackLabel => 'Helirada';
+
+  @override
+  String get audioTrackAll => 'Kõik helirajad';
+
+  @override
+  String get audioTrackDefault => 'Vaikerada';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Mõnes videos on mitu helirada, näiteks eri keeltes. Vali, milline alles jätta.\n\nKui jätad alles kõik helirajad, läheb fail suuremaks. Nende vahel saab vahetada ainult pleierites, mis seda toetavad.\n\nEelvaade võib esitada teist helirada.';
 
   @override
   String get audioChannelsLabel => 'Helikanalid';

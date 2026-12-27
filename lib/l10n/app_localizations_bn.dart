@@ -108,6 +108,11 @@ class AppLocalizationsBn extends AppLocalizations {
       'অনুগ্রহ করে একটি বৈধ ভিডিও ফাইল নির্বাচন করুন।';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'শেয়ার করা ভিডিওটি পড়া যায়নি। অ্যাপে “$button” দিয়ে এটি খুলুন।';
+  }
+
+  @override
   String get fileLoadError =>
       'ভিডিওটি পড়া যায়নি। এটি ডিভাইসের ইন্টারনাল স্টোরেজে কপি করে আবার চেষ্টা করুন।';
 
@@ -531,6 +536,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'বিটরেট';
+
+  @override
+  String get audioTrackLabel => 'অডিও ট্র্যাক';
+
+  @override
+  String get audioTrackAll => 'সব অডিও ট্র্যাক';
+
+  @override
+  String get audioTrackDefault => 'ডিফল্ট ট্র্যাক';
+
+  @override
+  String get audioTrackInfoContent =>
+      'কিছু ভিডিওতে একাধিক অডিও ট্র্যাক থাকে, যেমন বিভিন্ন ভাষায়। কোনটি রাখবেন তা বেছে নিন।\n\nসব অডিও ট্র্যাক রাখলে ফাইল বড় হয়। শুধু যেসব প্লেয়ার এটি সমর্থন করে, সেগুলোতেই ট্র্যাক বদলানো যায়।\n\nপ্রিভিউতে অন্য অডিও ট্র্যাক চলতে পারে।';
 
   @override
   String get audioChannelsLabel => 'অডিও চ্যানেল';

@@ -65,6 +65,7 @@
 
   "invalidVideoFile": "Bitte eine gültige Videodatei auswählen.",
 
+  "sharedVideoReadError": "Das geteilte Video konnte nicht gelesen werden. Öffne es in der App über „{button}“.",
   "fileLoadError": "Das Video konnte nicht gelesen werden. Kopiere es in den internen Speicher und versuche es erneut.",
   "errorDetails": "Details",
 
@@ -204,6 +205,10 @@
 
   "audioCodecInfoContent": "AAC → Standard für MP4, beste Kompatibilität\nMP3 → weit verbreiteter Legacy-Codec\nOpus → modern und effizient, ideal für WebM und MKV\nAC3 → Dolby Digital, nur bei Surround-Quellen (≥ 3 Kanäle) verfügbar\nVorbis → offener Codec für WebM und MKV\n\nNicht kompatible Output-Formate werden automatisch deaktiviert.",
 
+  "audioTrackLabel": "Tonspur",
+  "audioTrackAll": "Alle Tonspuren",
+  "audioTrackDefault": "Standardspur",
+  "audioTrackInfoContent": "Manche Videos enthalten mehrere Tonspuren, zum Beispiel in verschiedenen Sprachen. Wähle, welche übernommen wird.\n\nWenn du alle Tonspuren übernimmst, wird die Datei größer. Umschalten lassen sie sich nur in Playern, die das unterstützen.\n\nDie Vorschau spielt eventuell eine andere Tonspur ab.",
   "audioChannelsLabel": "Audiokanäle",
 
   "audioChannelsInfoContent": "Original → Kanal-Layout der Quelle beibehalten\nStereo → 2.0 (Downmix falls nötig)\nMono → 1 Kanal (kleinste Datei)\n5.1 → 6-Kanal Surround (nur bei Surround-Quellen)\n\nDownmixing (z. B. 5.1 → Stereo) wird unterstützt. Upmixing wird nicht angeboten.",

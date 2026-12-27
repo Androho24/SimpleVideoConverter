@@ -107,6 +107,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get invalidVideoFile => '올바른 동영상 파일을 선택하세요.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return '공유된 동영상을 읽을 수 없습니다. 앱에서 “$button”을 눌러 여세요.';
+  }
+
+  @override
   String get fileLoadError => '동영상을 읽을 수 없습니다. 내부 저장소로 복사한 후 다시 시도하세요.';
 
   @override
@@ -521,6 +526,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => '비트레이트';
+
+  @override
+  String get audioTrackLabel => '오디오 트랙';
+
+  @override
+  String get audioTrackAll => '모든 오디오 트랙';
+
+  @override
+  String get audioTrackDefault => '기본 트랙';
+
+  @override
+  String get audioTrackInfoContent =>
+      '일부 동영상에는 여러 언어 등 오디오 트랙이 여러 개 들어 있습니다. 유지할 트랙을 선택하세요.\n\n모든 오디오 트랙을 유지하면 파일이 커집니다. 트랙 전환은 이를 지원하는 플레이어에서만 가능합니다.\n\n미리보기에서는 다른 오디오 트랙이 재생될 수 있습니다.';
 
   @override
   String get audioChannelsLabel => '오디오 채널';

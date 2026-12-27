@@ -1,60 +1,36 @@
-<b>Video Converter & Compressor</b> uses FFmpeg to convert, compress, and trim videos right on your phone. No watermarks, no video uploads, open source.
+<b>Video Converter & Compressor</b> converts, compresses, and trims videos directly on your Android device – powered by FFmpeg, with no watermarks, no uploads, and open-source code.
 
-Convert MOV, MKV, AVI, or WebM to MP4, turn MP4 into MP3, shrink large videos to save storage, resize them for sharing, or extract the audio as MP3.
+Convert MOV, MKV, AVI, WebM, or MPEG-TS to MP4, shrink large recordings for sharing or saving storage space, and extract the audio track as MP3 or other audio formats whenever you need it.
 
-<b>Your videos stay on your device</b>
-All conversion happens locally on your phone. Your videos are not uploaded to any server or cloud service.
+<b>Two modes – simple or in full detail</b>
 
-<b>Two modes for every job</b>
+• <b>Normal mode:</b> Pick a quality preset and quickly convert to MP4. Burning in SRT or ASS subtitles and audio-only extraction work directly here as well.
+• <b>Expert mode:</b> Control container, video and audio codecs, quality via CRF or target bitrate, resolution, aspect ratio, frame rate, and audio channels yourself.
+• <b>Custom presets:</b> Save your Expert settings under a custom name and reuse them for new videos or entire batches.
+• <b>Copy without re-encoding:</b> Copy video and/or audio tracks unchanged – fast and without quality loss, ideal for switching containers, quick trimming at keyframes, or extracting the original audio track.
 
-⚡ <b>Normal Mode</b>
-Pick a quality preset and convert to MP4. Ideal for quickly reducing file size and freeing up storage.
+<b>Practical tools for everyday use</b>
 
-⚙️ <b>Expert Mode</b>
-Use advanced <b>FFmpeg settings</b>: Choose the codec and output format, set the quality with CRF or a target bitrate, and adjust resolution, aspect ratio, frame rate, and audio settings.
+• <b>Batch conversion:</b> Select multiple files at once and process them in a single run with the same settings.
+• <b>Precise trimming:</b> Fine-tune start and end points in 0.1-second steps, set them directly from the current playback position, and check your selection in a looping preview.
+• <b>Multiple audio tracks:</b> If a video has multiple languages, pick the audio track you want or simply keep them all.
+• <b>Aspect ratio & cropping:</b> Fit videos into portrait or landscape formats (9:16, 1:1, 16:9) – with bars or cropped to fit.
+• <b>Subtitles (SRT & ASS):</b> Burn subtitles permanently into the video in Normal or Expert mode (with adjustable size and position in Expert mode), or include them as a switchable track.
+• <b>Preview & size estimate:</b> Preview your video before starting and see approximately how large the output file will be.
+• <b>Share directly:</b> Send videos straight from your gallery or other apps to Video Converter.
 
-<b>Supported output formats</b>
-• Video: MP4, MKV, MOV, WebM, TS, AVI
-• Audio: MP3, AAC, AC3, Opus, Vorbis
+<b>Formats, codecs & HDR</b>
 
-<b>Features</b>
+• <b>Video formats:</b> MP4, MKV, MOV, WebM, MPEG-TS, AVI
+• <b>Video codecs:</b> H.264, H.265 (HEVC, with hardware encoding on supported devices), VP9, AV1, Xvid
+• <b>Audio codecs:</b> AAC (M4A), MP3, Opus, Vorbis (OGG), AC3 (for surround sound)
+• <b>HDR support:</b> HDR videos can stay in HDR with H.265 or AV1, or be cleanly converted to SDR with H.264.
 
-🚫 <b>No watermarks</b>
-Your videos stay clean, without logos or overlays.
+<b>Private, fair & open source</b>
 
-📉 <b>Compress videos</b>
-Reduce video size and save storage space on your device.
+All processing runs locally on your phone – your videos never leave your device and stay free of watermarks. The app is available in 55 languages. 
 
-🎬 <b>Convert formats</b>
-Convert videos to common formats, including MP4, MKV, and WebM.
+A one-time in-app purchase removes ads permanently and supports ongoing development.
 
-🗂️ <b>Batch convert videos</b>
-Select multiple videos and convert or compress them all at once with the same settings.
-
-🎵 <b>Extract audio</b>
-Save the sound of a video as an audio file, for example as MP3.
-
-✂️ <b>Trim videos</b>
-Set exact start and end points before converting.
-
-💬 <b>Add subtitles</b>
-Add SRT or ASS subtitles in Expert Mode, burned into the picture or as a switchable track.
-
-🎛️ <b>Modern codecs</b>
-Encode with H.264, H.265, VP9, or AV1. On supported devices, H.265 can use the hardware encoder for much faster conversions.
-
-🎨 <b>HDR support</b>
-HDR videos can stay in HDR with H.265 or AV1, or be converted to SDR with H.264.
-
-📊 <b>Preview and size estimate</b>
-Preview your video and see the estimated file size before converting.
-
-💎 <b>FFmpeg on Android</b>
-Use proven <b>FFmpeg</b> technology directly in a simple Android app.
-
-✨ <b>Remove ads</b>
-A one-time in-app purchase removes ads permanently and supports the project.
-
-🔓 <b>Open source</b>
-Built on FFmpeg and licensed under the GPL. The source code is publicly available:
+Built on FFmpeg and licensed under the GPL-3.0. The source code is publicly available:
 https://github.com/Androho24/SimpleVideoConverter

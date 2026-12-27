@@ -5,7 +5,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:disk_space_plus/disk_space_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -40,6 +39,7 @@ import '../services/output_size_estimator.dart';
 import '../services/preferences_service.dart';
 import '../services/pro_prompt_service.dart';
 import '../services/review_service.dart';
+import '../services/storage_service.dart';
 import '../services/stream_copy.dart';
 import '../services/subtitle_service.dart';
 import '../services/video_loader.dart';
@@ -47,6 +47,7 @@ import '../services/video_scale_service.dart';
 import '../services/video_source.dart';
 import '../services/welcome_service.dart';
 import '../widgets/app_header.dart';
+import '../widgets/audio_track_selector.dart';
 import '../widgets/batch_video_list.dart';
 import '../widgets/convert_section.dart';
 import '../widgets/expert_controls.dart';
@@ -75,6 +76,11 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   // Verweis auf das Original für „Original löschen“ nach dem Speichern.
   String? _originalTrashUri;
   VideoMetadata? _metadata;
+
+  /// Gewählte Tonspur wie in [VideoMetadata.withAudioTrack], null = Standard.
+  /// Gilt bis zum nächsten Video. Die Metadaten tragen die Wahl schon in sich,
+  /// siehe [_applyAudioTrack].
+  int? _audioTrack;
   double _trimStart = 0.0;
   double _trimEnd = 1.0;
   int _selectedQualityIndex = 0;
@@ -192,7 +198,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
         },
       );
     } catch (e) {
-      _stopLoadingWithError(VideoLoadException.fromPlatform(e));
+      _stopLoadingWithError(VideoLoadException.fromPlatform(e), shared: true);
       return;
     }
     if (!mounted) return;
@@ -208,7 +214,10 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     );
   }
 
-  void _stopLoadingWithError(VideoLoadException error) {
+  /// [shared]: Beim Teilen fehlt meist nur die Leseberechtigung der anderen
+  /// App. Dann hilft die eigene Auswahl, Kopieren in den internen Speicher
+  /// dagegen nicht.
+  void _stopLoadingWithError(VideoLoadException error, {bool shared = false}) {
     if (!mounted) return;
     setState(() {
       _isLoading = false;
@@ -216,6 +225,9 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     });
     final l = AppLocalizations.of(context)!;
     final message = switch (error.problem) {
+      VideoLoadProblem.unreadable when shared => l.sharedVideoReadError(
+        l.selectVideo,
+      ),
       VideoLoadProblem.unreadable => l.fileLoadError,
       VideoLoadProblem.invalid => l.invalidVideoFile,
       VideoLoadProblem.noSpace => l.storageWarningTitle,
@@ -375,6 +387,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     await _presetStore.select(preset);
     if (!mounted) return;
     setState(() => _expertSettings = _applyToCurrentVideo(_presetTemplate));
+    _applyAudioTrack();
     _updateEstimatedSize();
   }
 
@@ -625,6 +638,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _playerController = null;
       _batchVideos = videos;
       _batchMetadata = representative;
+      _audioTrack = null;
       _trimStart = 0.0;
       _trimEnd = 1.0;
       _isMuted = false;
@@ -810,6 +824,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _videoDisplayName = displayName;
       _originalTrashUri = trashUri;
       _metadata = meta;
+      _audioTrack = null;
       _trimStart = 0.0;
       _trimEnd = 1.0;
       _isMuted = false;
@@ -923,6 +938,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _isExpertMode = isExpert;
     });
     PreferencesService.setExpertMode(isExpert);
+    _applyAudioTrack();
     _updateEstimatedSize();
   }
 
@@ -1036,6 +1052,85 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
           _expertSettings = _expertSettings.copyWith(clearBurnInSubtitle: true),
     );
     unawaited(SubtitleService.delete(subtitle));
+  }
+
+  // -------------------------------------------------------------------------
+  // Tonspur
+  // -------------------------------------------------------------------------
+
+  bool get _producesAudioOnly =>
+      _isExpertMode ? _expertSettings.audioOnly : _isAudioOnly;
+
+  /// Die Wahl, wie sie gerade gilt. „Nur Audio“ kann nicht alle Spuren
+  /// aufnehmen; [_audioTrack] bleibt dabei stehen und gilt danach wieder.
+  int? get _effectiveAudioTrack =>
+      _producesAudioOnly && _audioTrack == VideoMetadata.allAudioTracks
+      ? null
+      : _audioTrack;
+
+  void _selectAudioTrack(int? selection) {
+    _audioTrack = selection;
+    _applyAudioTrack();
+    _updateEstimatedSize();
+  }
+
+  /// Überträgt die Wahl in die Metadaten, aus denen sich Größenschätzung,
+  /// Kopieren und FFmpeg-Befehl bedienen. Nach jeder Änderung aufrufen, die
+  /// [_effectiveAudioTrack] betrifft.
+  void _applyAudioTrack() {
+    final selection = _effectiveAudioTrack;
+    if (_isBatch) {
+      if (!_batchVideos.any((v) => v.metadata.hasSeveralAudioTracks)) return;
+      final videos = [
+        for (final video in _batchVideos) video.withAudioTrack(selection),
+      ];
+      final representative = BatchPlanner.representativeMetadata(videos);
+      setState(() {
+        _batchVideos = videos;
+        _batchMetadata = representative;
+        _expertSettings = ExpertSettingsAdapter.fitAudio(
+          _expertSettings,
+          representative,
+        );
+      });
+      return;
+    }
+    final current = _metadata;
+    final updated = current?.withAudioTrack(selection);
+    if (updated == null || identical(updated, current)) return;
+    setState(() {
+      _metadata = updated;
+      _expertSettings = ExpertSettingsAdapter.fitAudio(
+        _expertSettings,
+        updated,
+      );
+    });
+  }
+
+  /// Null, wenn es nichts zu wählen gibt.
+  Widget? _buildAudioTrackSelector() {
+    final muted = _isExpertMode ? _expertSettings.audioBitrate == 0 : _isMuted;
+    if (muted && !_producesAudioOnly) return null;
+    if (_isBatch) {
+      // Nur die Standardspur zur Wahl zu stellen, wäre keine.
+      if (_producesAudioOnly ||
+          !_batchVideos.any((v) => v.metadata.hasSeveralAudioTracks)) {
+        return null;
+      }
+      return AudioTrackSelector(
+        tracks: const [],
+        selected: _effectiveAudioTrack,
+        onChanged: _selectAudioTrack,
+      );
+    }
+    final meta = _metadata;
+    if (meta == null || !meta.hasSeveralAudioTracks) return null;
+    return AudioTrackSelector(
+      tracks: meta.audioTracks,
+      selected: meta.selectedAudioTrack,
+      allowAll: !_producesAudioOnly,
+      onChanged: _selectAudioTrack,
+    );
   }
 
   NormalConversionSettings _normalSettings(String videoCodec) =>
@@ -1163,7 +1258,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   /// Gibt false zurück und zeigt einen Dialog, wenn der Speicher nicht reicht.
   Future<bool> _checkStorage() async {
     if (_estimatedSizeMb <= 0) return true;
-    final freeSpaceMb = await DiskSpacePlus().getFreeDiskSpace;
+    final freeSpaceMb = await StorageService.freeCacheMegabytes();
     if (freeSpaceMb == null) return true; // Nicht ermittelbar: nicht blockieren
     final requiredMb = _estimatedSizeMb * 1.5;
     if (freeSpaceMb >= requiredMb) return true;
@@ -1693,6 +1788,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     batchMetadata: [
                       for (final video in _batchVideos) video.metadata,
                     ],
+                    audioTrackSelector: _buildAudioTrackSelector(),
                   ),
                   const SizedBox(height: 8),
                   ConvertSection(
@@ -1720,6 +1816,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                               : [?_metadata],
                         ),
                       );
+                      _applyAudioTrack();
                       _updateEstimatedSize();
                     },
                     onConvert: _convertVideo,
@@ -1741,6 +1838,11 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     },
                   ),
                   const SizedBox(height: 8),
+                  if (_buildAudioTrackSelector() case final selector?) ...[
+                    const SizedBox(height: 8),
+                    selector,
+                    const SizedBox(height: 8),
+                  ],
                   if (!_isBatch && !_isAudioOnly)
                     NormalSubtitleRow(
                       subtitle: _expertSettings.burnInSubtitle,
@@ -1757,6 +1859,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     },
                     onAudioOnlyChanged: (val) {
                       setState(() => _isAudioOnly = val);
+                      _applyAudioTrack();
                       _updateEstimatedSize();
                     },
                     onConvert: _convertVideo,

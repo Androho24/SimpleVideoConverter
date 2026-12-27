@@ -36,6 +36,7 @@
   "modeNormal": "Normale",
   "modeExpert": "Esperto",
   "invalidVideoFile": "Seleziona un file video valido.",
+  "sharedVideoReadError": "Impossibile leggere il video condiviso. Aprilo nell'app con «{button}».",
   "fileLoadError": "Impossibile leggere il video. Copialo nella memoria interna e riprova.",
   "errorDetails": "Dettagli",
   "previewNotAvailable": "Anteprima non disponibile. Il video può comunque essere convertito.",
@@ -177,6 +178,10 @@
   "encodingModeCrf": "Qualità (CRF)",
   "encodingModeBitrate": "Bitrate",
 
+  "audioTrackLabel": "Traccia audio",
+  "audioTrackAll": "Tutte le tracce audio",
+  "audioTrackDefault": "Traccia predefinita",
+  "audioTrackInfoContent": "Alcuni video contengono più tracce audio, ad esempio in lingue diverse. Scegli quale mantenere.\n\nSe mantieni tutte le tracce audio, il file diventa più grande. Puoi passare dall'una all'altra solo nei lettori che lo supportano.\n\nL'anteprima potrebbe riprodurre un'altra traccia audio.",
   "audioChannelsLabel": "Canali audio",
   "audioChannelsInfoContent": "Originale → mantiene la configurazione dei canali della sorgente\nStereo → 2.0 (downmix se necessario)\nMono → 1 canale (file più piccolo)\n5.1 → surround a 6 canali (solo per sorgenti surround)\n\nIl downmixing (ad es. 5.1 → Stereo) è supportato. L'upmixing non è disponibile.",
   "audioChannelOriginal": "Originale",

@@ -107,6 +107,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get invalidVideoFile => 'בחרו קובץ וידאו תקין.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'לא ניתן לקרוא את הסרטון ששותף. פתחו אותו באפליקציה דרך \"$button\".';
+  }
+
+  @override
   String get fileLoadError =>
       'לא ניתן לקרוא את הסרטון. העתיקו אותו לאחסון הפנימי של המכשיר ונסו שוב.';
 
@@ -526,6 +531,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'קצב סיביות';
+
+  @override
+  String get audioTrackLabel => 'רצועת שמע';
+
+  @override
+  String get audioTrackAll => 'כל רצועות השמע';
+
+  @override
+  String get audioTrackDefault => 'רצועת ברירת המחדל';
+
+  @override
+  String get audioTrackInfoContent =>
+      'סרטונים מסוימים מכילים כמה רצועות שמע, למשל בשפות שונות. יש לבחור איזו מהן תישמר.\n\nשמירת כל רצועות השמע מגדילה את הקובץ. אפשר לעבור ביניהן רק בנגנים שתומכים בכך.\n\nייתכן שבתצוגה המקדימה תושמע רצועת שמע אחרת.';
 
   @override
   String get audioChannelsLabel => 'ערוצי שמע';

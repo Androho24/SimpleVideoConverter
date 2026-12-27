@@ -107,6 +107,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get invalidVideoFile => 'Pumili ng wastong video file.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Hindi mabasa ang ibinahaging video. Buksan ito sa app gamit ang “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Hindi mabasa ang video. Kopyahin ito sa internal storage at subukan ulit.';
 
@@ -534,6 +539,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrate';
+
+  @override
+  String get audioTrackLabel => 'Audio track';
+
+  @override
+  String get audioTrackAll => 'Lahat ng audio track';
+
+  @override
+  String get audioTrackDefault => 'Default na track';
+
+  @override
+  String get audioTrackInfoContent =>
+      'May ilang video na may maraming audio track, halimbawa sa iba\'t ibang wika. Piliin kung alin ang pananatilihin.\n\nKung pananatilihin mo ang lahat ng audio track, lalaki ang file. Makakapagpalit ka lang ng track sa mga player na sumusuporta rito.\n\nMaaaring ibang audio track ang i-play ng preview.';
 
   @override
   String get audioChannelsLabel => 'Mga channel ng audio';

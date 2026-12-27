@@ -107,6 +107,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get invalidVideoFile => 'Izberite veljavno videodatoteko.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Deljenega videoposnetka ni bilo mogoče prebrati. Odprite ga v aplikaciji z možnostjo »$button«.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videoposnetka ni bilo mogoče prebrati. Kopirajte ga v notranjo shrambo in poskusite znova.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitna hitrost';
+
+  @override
+  String get audioTrackLabel => 'Zvočna steza';
+
+  @override
+  String get audioTrackAll => 'Vse zvočne steze';
+
+  @override
+  String get audioTrackDefault => 'Privzeta steza';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Nekateri videoposnetki vsebujejo več zvočnih stez, na primer v različnih jezikih. Izberite, katero želite ohraniti.\n\nČe ohranite vse zvočne steze, bo datoteka večja. Med njimi lahko preklapljate le v predvajalnikih, ki to podpirajo.\n\nPredogled morda predvaja drugo zvočno stezo.';
 
   @override
   String get audioChannelsLabel => 'Zvočni kanali';

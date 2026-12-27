@@ -1,7 +1,10 @@
 // Copyright (C) 2026 Androho Software info@androho.com
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import 'dart:math';
+
 import '../models/burn_in_subtitle.dart';
+import '../models/video_metadata.dart';
 import 'media_format_compatibility.dart';
 
 class FfmpegCodecOptions {
@@ -201,10 +204,68 @@ class FfmpegCodecOptions {
       ? '-ss $startSec -to $endSec -i $input'
       : '-i $input -ss $startSec -to $endSec';
 
-  /// Spuren beim Kopieren: genau das Video und die erste Tonspur, deren Codecs
-  /// geprüft sind (`StreamCopy`). FFmpegs eigene Wahl nähme die Tonspur mit
-  /// den meisten Kanälen und in MKV eine Untertitelspur dazu.
-  static const copyStreamMap = '-map 0:V:0 -map 0:a:0?';
+  /// Spuren beim Kopieren: genau das Video und die gewählte Tonspur (oder
+  /// alle), deren Codecs geprüft sind (`StreamCopy`). FFmpegs eigene Wahl
+  /// nähme die Tonspur mit den meisten Kanälen und in MKV eine
+  /// Untertitelspur dazu.
+  static String copyStreamMap(VideoMetadata metadata) =>
+      '-map 0:V:0 ${audioStreamMap(metadata)}';
+
+  /// Die gewählte Tonspur oder alle, siehe [VideoMetadata.withAudioTrack].
+  /// [optional]: Ein Video ohne Ton wird trotzdem konvertiert, „Nur Audio“
+  /// hat ohne Tonspur dagegen nichts zu tun.
+  static String audioStreamMap(
+    VideoMetadata metadata, {
+    bool optional = true,
+  }) => metadata.keepsAllAudioTracks
+      ? '-map 0:a'
+      : '-map 0:a:${max(0, metadata.selectedAudioTrack ?? 0)}'
+            '${optional ? '?' : ''}';
+
+  /// Spuren beim Neukodieren. Leer, solange die Quelle höchstens eine Tonspur
+  /// hat: Dann wählt FFmpeg selbst richtig, und Dateien, deren einziges Bild
+  /// ein Cover ist, laufen weiter (`0:V` schließt Cover aus).
+  static String encodeStreamMap(
+    VideoMetadata metadata, {
+    required String container,
+  }) {
+    if (!metadata.hasSeveralAudioTracks) return '';
+    return [
+      copyStreamMap(metadata),
+      sourceSubtitleMap(metadata, container: container),
+    ].nonNulls.join(' ');
+  }
+
+  /// Ohne `-map` übernimmt FFmpeg nach MKV und WebM die erste
+  /// Text-Untertitelspur der Quelle (gemessen mit FFmpeg 8). Mit `-map` für
+  /// den Ton ginge sie verloren. In MP4 und den übrigen Formaten gab es sie
+  /// nie, dort scheiterte `-map 0:s` sogar am fehlenden Standard-Encoder.
+  static String? sourceSubtitleMap(
+    VideoMetadata metadata, {
+    required String container,
+  }) =>
+      metadata.textSubtitleTrack != null &&
+          (container == 'mkv' || container == 'webm')
+      ? '-map 0:s:${metadata.textSubtitleTrack}'
+      : null;
+
+  /// Bild-Untertitel (PGS, DVD) lassen sich nicht in Text umwandeln, ein
+  /// `-map` darauf ließe die Konvertierung scheitern.
+  static bool isTextSubtitle(Object? codec) => const {
+    'subrip',
+    'ass',
+    'ssa',
+    'mov_text',
+    'webvtt',
+    'text',
+  }.contains(codec);
+
+  /// libopus lehnt Kanalanordnungen wie 5.1(side) ab, die AC3 und E-AC3
+  /// liefern, und mit ihm bricht die ganze Konvertierung ab. `aformat` wählt
+  /// die nächstliegende, die der Encoder kennt; mono und stereo bleiben.
+  /// Gemessen mit FFmpeg 8.
+  static const opusLayoutFilter =
+      '-af aformat=channel_layouts=mono|stereo|3.0|quad|5.0|5.1|6.1|7.1';
 
   /// Videoargumente zum Kopieren. [sourceCodec] ist FFprobes Name.
   ///
@@ -253,11 +314,12 @@ class FfmpegCodecOptions {
     required double endSec,
     required String container,
     required SubtitleFormat format,
+    String audioMap = '-map 0:a:0?',
   }) {
     final encoder = subtitleTrackEncoder(container, format);
     final videoInput = trimmedInput(input, startSec: startSec, endSec: endSec);
     return '$videoInput -i "$subtitlePath" '
-        '-map 0:V:0 -map 0:a:0? -map 1:0 '
+        '-map 0:V:0 $audioMap -map 1:0 '
         '-c:s $encoder -disposition:s:0 default';
   }
 }

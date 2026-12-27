@@ -68,7 +68,7 @@ class OutputSizeEstimator {
     return _megabytesFromBitrates(
       durationSeconds: durationSeconds,
       videoBitrateBps: videoBitrateBps,
-      audioBitrateKbps: muted ? 0 : 128,
+      audioBitrateKbps: muted ? 0 : 128 * metadata.outputAudioTrackCount,
     );
   }
 
@@ -84,10 +84,11 @@ class OutputSizeEstimator {
     required VideoMetadata metadata,
     required ExpertSettings settings,
   }) {
+    if (settings.audioOnly) metadata = metadata.forAudioOnly;
     settings = StreamCopy.resolve(settings, metadata);
     final audioBitrateKbps = settings.copyAudio
         ? _sourceAudioKbps(metadata)
-        : settings.audioBitrate;
+        : settings.audioBitrate * metadata.outputAudioTrackCount;
     if (settings.audioOnly) {
       return _megabytesFromBitrates(
         durationSeconds: durationSeconds,
@@ -123,8 +124,12 @@ class OutputSizeEstimator {
   }
 
   /// MKV und WebM nennen oft keine Bitrate je Spur.
-  static int _sourceAudioKbps(VideoMetadata metadata) =>
-      metadata.audioBitrateBps > 0 ? metadata.audioBitrateBps ~/ 1000 : 128;
+  static int _sourceAudioKbps(VideoMetadata metadata) {
+    int kbps(int bps) => bps > 0 ? bps ~/ 1000 : 128;
+    return metadata.keepsAllAudioTracks
+        ? metadata.audioTracks.fold(0, (sum, t) => sum + kbps(t.bitrateBps))
+        : kbps(metadata.audioBitrateBps);
+  }
 
   static (int, int) expertOutputDimensions(
     VideoMetadata metadata,

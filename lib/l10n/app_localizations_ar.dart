@@ -107,6 +107,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidVideoFile => 'يرجى اختيار ملف فيديو صالح.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'تعذّرت قراءة الفيديو الذي تمت مشاركته. افتحه في التطبيق عبر «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'تعذّرت قراءة الفيديو. انسخه إلى الذاكرة الداخلية للجهاز وحاول مجدداً.';
 
@@ -526,6 +531,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'معدل البت';
+
+  @override
+  String get audioTrackLabel => 'مسار الصوت';
+
+  @override
+  String get audioTrackAll => 'كل مسارات الصوت';
+
+  @override
+  String get audioTrackDefault => 'المسار الافتراضي';
+
+  @override
+  String get audioTrackInfoContent =>
+      'تحتوي بعض الفيديوهات على عدة مسارات صوتية، بلغات مختلفة مثلاً. اختر المسار الذي تريد الاحتفاظ به.\n\nإذا احتفظت بكل مسارات الصوت، يزداد حجم الملف. ولا يمكنك التبديل بينها إلا في المشغّلات التي تدعم ذلك.\n\nقد تشغّل المعاينة مساراً صوتياً آخر.';
 
   @override
   String get audioChannelsLabel => 'قنوات الصوت';

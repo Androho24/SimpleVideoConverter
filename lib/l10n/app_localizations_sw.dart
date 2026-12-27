@@ -107,6 +107,11 @@ class AppLocalizationsSw extends AppLocalizations {
   String get invalidVideoFile => 'Chagua faili halali la video.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Video iliyoshirikiwa haikuweza kusomwa. Ifungue kwenye programu kupitia “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video haikuweza kusomwa. Nakili faili hilo kwenye hifadhi ya ndani ya kifaa chako kisha ujaribu tena.';
 
@@ -534,6 +539,19 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Kasi ya biti';
+
+  @override
+  String get audioTrackLabel => 'Mkondo wa sauti';
+
+  @override
+  String get audioTrackAll => 'Mikondo yote ya sauti';
+
+  @override
+  String get audioTrackDefault => 'Mkondo wa msingi';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Baadhi ya video zina mikondo kadhaa ya sauti, kwa mfano katika lugha tofauti. Chagua utakaohifadhiwa.\n\nUkihifadhi mikondo yote ya sauti, faili inakuwa kubwa zaidi. Unaweza kubadilisha kati ya mikondo kwenye vichezaji vinavyotumia kipengele hiki pekee.\n\nOnyesho la awali linaweza kucheza mkondo mwingine wa sauti.';
 
   @override
   String get audioChannelsLabel => 'Chaneli za sauti';

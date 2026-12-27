@@ -36,6 +36,7 @@
   "modeNormal": "Normal",
   "modeExpert": "Especialista",
   "invalidVideoFile": "Selecione um ficheiro de vídeo válido.",
+  "sharedVideoReadError": "Não foi possível ler o vídeo partilhado. Abra-o na aplicação através de «{button}».",
   "fileLoadError": "Não foi possível ler o vídeo. Copie-o para o armazenamento interno e tente novamente.",
   "errorDetails": "Detalhes",
   "previewNotAvailable": "Pré-visualização indisponível. O vídeo pode, no entanto, ser convertido.",
@@ -177,6 +178,10 @@
   "encodingModeCrf": "Qualidade (CRF)",
   "encodingModeBitrate": "Taxa de bits",
 
+  "audioTrackLabel": "Faixa de áudio",
+  "audioTrackAll": "Todas as faixas de áudio",
+  "audioTrackDefault": "Faixa padrão",
+  "audioTrackInfoContent": "Alguns vídeos contêm várias faixas de áudio, por exemplo em idiomas diferentes. Escolha qual pretende manter.\n\nSe mantiver todas as faixas de áudio, o ficheiro fica maior. Só pode alternar entre elas em leitores que o suportem.\n\nA pré-visualização pode reproduzir outra faixa de áudio.",
   "audioChannelsLabel": "Canais de áudio",
   "audioChannelsInfoContent": "Original → mantém a disposição dos canais da fonte\nEstéreo → 2.0 (downmix, se necessário)\nMono → 1 canal (ficheiro mais pequeno)\n5.1 → som surround de 6 canais (apenas para fontes surround)\n\nO downmix (por exemplo, 5.1 → Estéreo) é suportado. O upmix não está disponível.",
   "audioChannelOriginal": "Original",

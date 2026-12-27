@@ -8,7 +8,9 @@ import 'package:ffmpeg_kit_flutter_new/ffprobe_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../models/audio_track.dart';
 import '../models/video_metadata.dart';
+import 'ffmpeg_codec_options.dart';
 import 'ffmpeg_log.dart';
 import 'gallery_service.dart';
 import 'video_duration_repair.dart';
@@ -195,14 +197,20 @@ class VideoLoader {
       videoStream = streams.first;
     }
 
-    dynamic audioStream;
-    try {
-      audioStream = streams.firstWhere((s) => s.getType() == 'audio');
-    } catch (_) {}
-    final channelsRaw = audioStream?.getAllProperties()?['channels'];
-    final audioChannels = channelsRaw is int
-        ? channelsRaw
-        : int.tryParse(channelsRaw?.toString() ?? '0') ?? 0;
+    final audioTracks = [
+      for (final stream in streams)
+        if (stream.getType() == 'audio')
+          AudioTrack.fromProbe(stream.getAllProperties() ?? const {}),
+    ];
+    final firstAudio = audioTracks.firstOrNull;
+    final textSubtitle = streams
+        .where((s) => s.getType() == 'subtitle')
+        .toList()
+        .indexWhere(
+          (s) => FfmpegCodecOptions.isTextSubtitle(
+            s.getAllProperties()?['codec_name'],
+          ),
+        );
 
     final durationSec = double.tryParse(info?.getDuration() ?? '0') ?? 0.0;
     final rawWidth = videoStream?.getWidth();
@@ -227,7 +235,6 @@ class VideoLoader {
       displayAspectRatio: videoStream?.getDisplayAspectRatio(),
     );
 
-    final audioBitrate = _parseInt(audioStream?.getBitrate());
     // MKV, WebM und MPEG-TS nennen oft nur die Bitrate der ganzen Datei.
     final videoBitrate = _parseInt(videoStream?.getBitrate());
     final fileBitrate = _parseInt(info?.getBitrate());
@@ -236,21 +243,27 @@ class VideoLoader {
       durationMs: (durationSec * 1000).toInt(),
       width: displayWidth,
       height: displayHeight,
-      audioChannels: audioChannels,
-      hasAudio: audioStream != null,
+      audioChannels: firstAudio?.channels ?? 0,
+      audioTracks: audioTracks,
+      textSubtitleTrack: textSubtitle < 0 ? null : textSubtitle,
+      hasAudio: firstAudio != null,
       hdrTransfer: VideoScaleService.hdrTransfer(
         videoProperties?['color_transfer'],
       ),
       videoCodec: videoProperties?['codec_name']?.toString(),
-      audioCodec: audioStream?.getAllProperties()?['codec_name']?.toString(),
+      audioCodec: firstAudio?.codec,
       videoBitrateBps: videoBitrate > 0
           ? videoBitrate
-          : max(0, fileBitrate - audioBitrate),
-      audioBitrateBps: audioBitrate,
+          : max(
+              0,
+              fileBitrate - audioTracks.fold(0, (sum, t) => sum + t.bitrateBps),
+            ),
+      audioBitrateBps: firstAudio?.bitrateBps ?? 0,
       isRotated: rotationDegrees % 360 != 0,
       startTimeSec: double.tryParse(info?.getStartTime() ?? '') ?? 0,
     );
-    return VideoProbe(metadata: metadata);
+    // Bei mehreren Tonspuren zählt die Standardspur, nicht die erste.
+    return VideoProbe(metadata: metadata.withAudioTrack(null));
   }
 
   /// Drehung aus dem ersten Bild. Das FFprobe im FFmpegKit für Android lässt

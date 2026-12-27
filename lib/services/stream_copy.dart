@@ -74,7 +74,9 @@ class StreamCopy {
 
   static bool canCopyAudio(VideoMetadata meta, String container) =>
       meta.hasAudio &&
-      (_audioCodecs[container]?.contains(meta.audioCodec) ?? false);
+      meta.outputAudioCodecs.every(
+        (codec) => _audioCodecs[container]?.contains(codec) ?? false,
+      );
 
   static bool isVideoCopyable(VideoMetadata meta) =>
       _containerOrder.any((c) => canCopyVideo(meta, c));

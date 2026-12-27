@@ -36,6 +36,7 @@
   "modeNormal": "Normal",
   "modeExpert": "Experto",
   "invalidVideoFile": "Selecciona un archivo de vídeo válido.",
+  "sharedVideoReadError": "No se ha podido leer el vídeo compartido. Ábrelo en la aplicación con «{button}».",
   "fileLoadError": "No se ha podido leer el vídeo. Cópialo en el almacenamiento interno e inténtalo de nuevo.",
   "errorDetails": "Detalles",
   "previewNotAvailable": "Vista previa no disponible. Aun así, el vídeo se puede convertir.",
@@ -177,6 +178,10 @@
   "encodingModeCrf": "Calidad (CRF)",
   "encodingModeBitrate": "Velocidad de bits",
 
+  "audioTrackLabel": "Pista de audio",
+  "audioTrackAll": "Todas las pistas de audio",
+  "audioTrackDefault": "Pista predeterminada",
+  "audioTrackInfoContent": "Algunos vídeos contienen varias pistas de audio, por ejemplo en distintos idiomas. Elige cuál quieres conservar.\n\nSi conservas todas las pistas de audio, el archivo será más grande. Solo podrás cambiar de una a otra en reproductores que lo admitan.\n\nEs posible que la vista previa reproduzca otra pista de audio.",
   "audioChannelsLabel": "Canales de audio",
   "audioChannelsInfoContent": "Original → mantener la disposición de canales de la fuente\nEstéreo → 2.0 (mezcla descendente si es necesario)\nMono → 1 canal (archivo más pequeño)\n5.1 → sonido envolvente de 6 canales (solo para fuentes envolventes)\n\nLa mezcla descendente (p. ej., 5.1 → estéreo) es compatible. No se ofrece mezcla ascendente.",
   "audioChannelOriginal": "Original",

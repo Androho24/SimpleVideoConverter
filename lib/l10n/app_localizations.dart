@@ -394,6 +394,12 @@ abstract class AppLocalizations {
   /// **'Please select a valid video file.'**
   String get invalidVideoFile;
 
+  /// SnackBar, wenn ein aus einer anderen App geteiltes Video nicht lesbar ist, meist fehlt die Berechtigung. {button} ist die Beschriftung aus selectVideo
+  ///
+  /// In en, this message translates to:
+  /// **'The shared video could not be read. Open it in the app using “{button}”.'**
+  String sharedVideoReadError(String button);
+
   /// Shown when Android cannot read the selected video, e.g. from an SD card or an offline cloud provider
   ///
   /// In en, this message translates to:
@@ -1153,6 +1159,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bitrate'**
   String get encodingModeBitrate;
+
+  /// Auswahlfeld für die Tonspur; erscheint nur bei mehreren. Mit angehängter Nummer auch Name einer Spur ohne Sprachangabe („Tonspur 2“)
+  ///
+  /// In en, this message translates to:
+  /// **'Audio track'**
+  String get audioTrackLabel;
+
+  /// Eintrag der Tonspur-Auswahl: alle Spuren übernehmen
+  ///
+  /// In en, this message translates to:
+  /// **'All audio tracks'**
+  String get audioTrackAll;
+
+  /// Eintrag der Tonspur-Auswahl im Batch: von jedem Video die als Standard markierte Spur
+  ///
+  /// In en, this message translates to:
+  /// **'Default track'**
+  String get audioTrackDefault;
+
+  /// Info-Dialog zur Tonspur-Auswahl, in beiden Modi und im Batch
+  ///
+  /// In en, this message translates to:
+  /// **'Some videos contain several audio tracks, for example in different languages. Choose which one to keep.\n\nIf you keep all audio tracks, the file gets larger. You can switch between them only in players that support this.\n\nThe preview may play a different audio track.'**
+  String get audioTrackInfoContent;
 
   /// Label für die Audiokanal-Auswahl
   ///

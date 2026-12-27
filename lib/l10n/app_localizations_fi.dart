@@ -107,6 +107,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get invalidVideoFile => 'Valitse kelvollinen videotiedosto.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Jaettua videota ei voitu lukea. Avaa se sovelluksessa valitsemalla ”$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videota ei voitu lukea. Kopioi se laitteen sisäiseen tallennustilaan ja yritä uudelleen.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bittinopeus';
+
+  @override
+  String get audioTrackLabel => 'Ääniraita';
+
+  @override
+  String get audioTrackAll => 'Kaikki ääniraidat';
+
+  @override
+  String get audioTrackDefault => 'Oletusraita';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Joissakin videoissa on useita ääniraitoja, esimerkiksi eri kielillä. Valitse, mikä säilytetään.\n\nJos säilytät kaikki ääniraidat, tiedostosta tulee suurempi. Voit vaihtaa raitaa vain soittimissa, jotka tukevat sitä.\n\nEsikatselu saattaa toistaa toista ääniraitaa.';
 
   @override
   String get audioChannelsLabel => 'Äänikanavat';

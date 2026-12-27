@@ -107,6 +107,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get invalidVideoFile => 'Selecione um ficheiro de vídeo válido.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Não foi possível ler o vídeo partilhado. Abra-o na aplicação através de «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'Não foi possível ler o vídeo. Copie-o para o armazenamento interno e tente novamente.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Taxa de bits';
+
+  @override
+  String get audioTrackLabel => 'Faixa de áudio';
+
+  @override
+  String get audioTrackAll => 'Todas as faixas de áudio';
+
+  @override
+  String get audioTrackDefault => 'Faixa padrão';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Alguns vídeos contêm várias faixas de áudio, por exemplo em idiomas diferentes. Escolha qual pretende manter.\n\nSe mantiver todas as faixas de áudio, o ficheiro fica maior. Só pode alternar entre elas em leitores que o suportem.\n\nA pré-visualização pode reproduzir outra faixa de áudio.';
 
   @override
   String get audioChannelsLabel => 'Canais de áudio';
@@ -1046,6 +1064,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get invalidVideoFile => 'Selecione um arquivo de vídeo válido.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Não foi possível ler o vídeo compartilhado. Abra-o no app em “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Não foi possível ler o vídeo. Copie-o para o armazenamento interno e tente novamente.';
 
@@ -1472,6 +1495,19 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get encodingModeBitrate => 'Taxa de bits';
+
+  @override
+  String get audioTrackLabel => 'Faixa de áudio';
+
+  @override
+  String get audioTrackAll => 'Todas as faixas de áudio';
+
+  @override
+  String get audioTrackDefault => 'Faixa padrão';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Alguns vídeos contêm várias faixas de áudio, por exemplo em idiomas diferentes. Escolha qual manter.\n\nSe você mantiver todas as faixas de áudio, o arquivo ficará maior. Só é possível alternar entre elas em players compatíveis.\n\nA pré-visualização pode reproduzir outra faixa de áudio.';
 
   @override
   String get audioChannelsLabel => 'Canais de áudio';

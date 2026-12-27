@@ -107,6 +107,11 @@ class AppLocalizationsHy extends AppLocalizations {
   String get invalidVideoFile => 'Խնդրում ենք ընտրել տեսանյութի վավեր ֆայլ։';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Համօգտագործված տեսանյութը չհաջողվեց կարդալ։ Բացեք այն հավելվածում «$button» կոճակով։';
+  }
+
+  @override
   String get fileLoadError =>
       'Տեսանյութը չհաջողվեց կարդալ։ Պատճենեք այն սարքի ներքին հիշողության մեջ և փորձեք նորից։';
 
@@ -533,6 +538,19 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Բիթռեյթ';
+
+  @override
+  String get audioTrackLabel => 'Ձայնային ուղի';
+
+  @override
+  String get audioTrackAll => 'Բոլոր ձայնային ուղիները';
+
+  @override
+  String get audioTrackDefault => 'Լռելյայն ուղի';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Որոշ տեսանյութեր ունեն մի քանի ձայնային ուղի, օրինակ՝ տարբեր լեզուներով։ Ընտրեք, թե որը պահպանել։\n\nԵթե պահպանեք բոլոր ձայնային ուղիները, ֆայլն ավելի մեծ կլինի։ Դրանց միջև կարող եք անցնել միայն այն նվագարկիչներում, որոնք աջակցում են դրան։\n\nՆախադիտումը կարող է նվագարկել այլ ձայնային ուղի։';
 
   @override
   String get audioChannelsLabel => 'Աուդիո ալիքներ';

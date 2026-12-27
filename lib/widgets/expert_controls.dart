@@ -52,6 +52,9 @@ class ExpertControls extends StatefulWidget {
   /// Zuschneiden, Strecken) greift, entscheidet aber jedes Video für sich.
   final List<VideoMetadata> batchMetadata;
 
+  /// Auswahl der Tonspur über dem Audio-Codec, null bei nur einer Spur.
+  final Widget? audioTrackSelector;
+
   const ExpertControls({
     super.key,
     required this.settings,
@@ -63,6 +66,7 @@ class ExpertControls extends StatefulWidget {
     this.onRemoveSubtitle,
     this.showSubtitles = true,
     this.batchMetadata = const [],
+    this.audioTrackSelector,
   });
 
   @override
@@ -1158,6 +1162,11 @@ class _ExpertControlsState extends State<ExpertControls> {
           const SizedBox(height: 12),
         ],
 
+        if (widget.audioTrackSelector case final selector?) ...[
+          selector,
+          const SizedBox(height: 12),
+        ],
+
         // ── Audio-Codec ───────────────────────────────────────────────────────
         Row(
           children: [
@@ -1427,7 +1436,12 @@ class _ExpertControlsState extends State<ExpertControls> {
                       ? StreamCopy.sourceCodecLabel(widget.metadata?.videoCodec)
                       : _videoCodecLabel(l, s.videoCodec),
                   s.copyAudio
-                      ? StreamCopy.sourceCodecLabel(widget.metadata?.audioCodec)
+                      ? {
+                          for (final codec
+                              in widget.metadata?.outputAudioCodecs ??
+                                  const {null})
+                            StreamCopy.sourceCodecLabel(codec),
+                        }.join(' + ')
                       : MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
                   compatible,
                 ),

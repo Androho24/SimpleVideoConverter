@@ -107,6 +107,11 @@ class AppLocalizationsIs extends AppLocalizations {
   String get invalidVideoFile => 'Veldu gilda myndbandsskrá.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Ekki tókst að lesa myndbandið sem var deilt. Opnaðu það í forritinu með „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Ekki tókst að lesa myndbandið. Afritaðu það í innri geymslu tækisins og reyndu aftur.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsIs extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitahraði';
+
+  @override
+  String get audioTrackLabel => 'Hljóðspor';
+
+  @override
+  String get audioTrackAll => 'Öll hljóðspor';
+
+  @override
+  String get audioTrackDefault => 'Sjálfgefið spor';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Sum myndbönd innihalda nokkur hljóðspor, til dæmis á mismunandi tungumálum. Veldu hvaða spori á að halda.\n\nEf þú heldur öllum hljóðsporum verður skráin stærri. Aðeins er hægt að skipta á milli þeirra í spilurum sem styðja það.\n\nForskoðunin gæti spilað annað hljóðspor.';
 
   @override
   String get audioChannelsLabel => 'Hljóðrásir';

@@ -97,6 +97,8 @@
   "invalidVideoFile": "Please select a valid video file.",
   "@invalidVideoFile": {"description": "Fehlermeldung ungültige Datei"},
 
+  "sharedVideoReadError": "The shared video could not be read. Open it in the app using “{button}”.",
+  "@sharedVideoReadError": {"description": "SnackBar, wenn ein aus einer anderen App geteiltes Video nicht lesbar ist, meist fehlt die Berechtigung. {button} ist die Beschriftung aus selectVideo", "placeholders": {"button": {"type": "String"}}},
   "fileLoadError": "The video could not be read. Copy it to the device's internal storage and try again.",
   "@fileLoadError": {"description": "Shown when Android cannot read the selected video, e.g. from an SD card or an offline cloud provider"},
 
@@ -460,6 +462,14 @@
   "encodingModeBitrate": "Bitrate",
   "@encodingModeBitrate": {"description": "Segment für Bitrate-Modus im Encoding-Toggle"},
 
+  "audioTrackLabel": "Audio track",
+  "@audioTrackLabel": {"description": "Auswahlfeld für die Tonspur; erscheint nur bei mehreren. Mit angehängter Nummer auch Name einer Spur ohne Sprachangabe („Tonspur 2“)"},
+  "audioTrackAll": "All audio tracks",
+  "@audioTrackAll": {"description": "Eintrag der Tonspur-Auswahl: alle Spuren übernehmen"},
+  "audioTrackDefault": "Default track",
+  "@audioTrackDefault": {"description": "Eintrag der Tonspur-Auswahl im Batch: von jedem Video die als Standard markierte Spur"},
+  "audioTrackInfoContent": "Some videos contain several audio tracks, for example in different languages. Choose which one to keep.\n\nIf you keep all audio tracks, the file gets larger. You can switch between them only in players that support this.\n\nThe preview may play a different audio track.",
+  "@audioTrackInfoContent": {"description": "Info-Dialog zur Tonspur-Auswahl, in beiden Modi und im Batch"},
   "audioChannelsLabel": "Audio channels",
   "@audioChannelsLabel": {"description": "Label für die Audiokanal-Auswahl"},
 

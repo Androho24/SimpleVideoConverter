@@ -107,6 +107,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get invalidVideoFile => 'Zəhmət olmasa, düzgün video faylı seçin.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Paylaşılan videonu oxumaq mümkün olmadı. Onu tətbiqdə «$button» ilə açın.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videonu oxumaq mümkün olmadı. Onu cihazın daxili yaddaşına kopyalayın və yenidən cəhd edin.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitreyt';
+
+  @override
+  String get audioTrackLabel => 'Səs cığırı';
+
+  @override
+  String get audioTrackAll => 'Bütün səs cığırları';
+
+  @override
+  String get audioTrackDefault => 'Standart cığır';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Bəzi videolarda bir neçə səs cığırı olur, məsələn, müxtəlif dillərdə. Hansının saxlanacağını seçin.\n\nBütün səs cığırlarını saxlasanız, fayl böyüyür. Onlar arasında yalnız bunu dəstəkləyən pleyerlərdə keçid edə bilərsiniz.\n\nÖnbaxış başqa səs cığırını oxuda bilər.';
 
   @override
   String get audioChannelsLabel => 'Səs kanalları';

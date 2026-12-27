@@ -36,6 +36,7 @@
   "modeNormal": "Normalny",
   "modeExpert": "Ekspert",
   "invalidVideoFile": "Wybierz prawidłowy plik wideo.",
+  "sharedVideoReadError": "Nie udało się odczytać udostępnionego filmu. Otwórz go w aplikacji za pomocą „{button}”.",
   "fileLoadError": "Nie udało się odczytać filmu. Skopiuj go do pamięci wewnętrznej i spróbuj ponownie.",
   "errorDetails": "Szczegóły",
   "previewNotAvailable": "Podgląd niedostępny. Film można jednak przekonwertować.",
@@ -175,6 +176,10 @@
   "encodingModeCrf": "Jakość (CRF)",
   "encodingModeBitrate": "Przepływność",
 
+  "audioTrackLabel": "Ścieżka dźwiękowa",
+  "audioTrackAll": "Wszystkie ścieżki dźwiękowe",
+  "audioTrackDefault": "Ścieżka domyślna",
+  "audioTrackInfoContent": "Niektóre filmy zawierają kilka ścieżek dźwiękowych, na przykład w różnych językach. Wybierz, którą zachować.\n\nJeśli zachowasz wszystkie ścieżki dźwiękowe, plik będzie większy. Przełączać je można tylko w odtwarzaczach, które to obsługują.\n\nPodgląd może odtwarzać inną ścieżkę dźwiękową.",
   "audioChannelsLabel": "Kanały audio",
   "audioChannelsInfoContent": "Oryginalne → zachowaj układ kanałów źródłowych\nStereo → 2.0 (w razie potrzeby zredukuj miks)\nMono → 1 kanał (najmniejszy plik)\n5.1 → 6-kanałowy dźwięk przestrzenny (tylko dla źródeł przestrzennych)\n\nDownmixing (np. 5.1 → Stereo) jest obsługiwany. Upmixing nie jest dostępny.",
   "audioChannelOriginal": "Oryginalne",

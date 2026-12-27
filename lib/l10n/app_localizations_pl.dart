@@ -107,6 +107,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get invalidVideoFile => 'Wybierz prawidłowy plik wideo.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Nie udało się odczytać udostępnionego filmu. Otwórz go w aplikacji za pomocą „$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Nie udało się odczytać filmu. Skopiuj go do pamięci wewnętrznej i spróbuj ponownie.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Przepływność';
+
+  @override
+  String get audioTrackLabel => 'Ścieżka dźwiękowa';
+
+  @override
+  String get audioTrackAll => 'Wszystkie ścieżki dźwiękowe';
+
+  @override
+  String get audioTrackDefault => 'Ścieżka domyślna';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Niektóre filmy zawierają kilka ścieżek dźwiękowych, na przykład w różnych językach. Wybierz, którą zachować.\n\nJeśli zachowasz wszystkie ścieżki dźwiękowe, plik będzie większy. Przełączać je można tylko w odtwarzaczach, które to obsługują.\n\nPodgląd może odtwarzać inną ścieżkę dźwiękową.';
 
   @override
   String get audioChannelsLabel => 'Kanały audio';

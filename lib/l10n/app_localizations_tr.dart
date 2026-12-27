@@ -107,6 +107,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get invalidVideoFile => 'Lütfen geçerli bir video dosyası seçin.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Paylaşılan video okunamadı. Uygulamada “$button” ile açın.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video okunamadı. Dahili depolamaya kopyalayıp tekrar deneyin.';
 
@@ -534,6 +539,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bit Hızı';
+
+  @override
+  String get audioTrackLabel => 'Ses parçası';
+
+  @override
+  String get audioTrackAll => 'Tüm ses parçaları';
+
+  @override
+  String get audioTrackDefault => 'Varsayılan parça';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Bazı videolar, örneğin farklı dillerde birden fazla ses parçası içerir. Hangisinin korunacağını seçin.\n\nTüm ses parçalarını korursanız dosya büyür. Parçalar arasında yalnızca bunu destekleyen oynatıcılarda geçiş yapabilirsiniz.\n\nÖnizleme başka bir ses parçasını oynatabilir.';
 
   @override
   String get audioChannelsLabel => 'Ses kanalları';

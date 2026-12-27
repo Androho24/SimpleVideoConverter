@@ -107,6 +107,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get invalidVideoFile => 'Selecteer een geldig videobestand.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'De gedeelde video kon niet worden gelezen. Open de video in de app via “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'De video kon niet worden gelezen. Kopieer de video naar de interne opslag en probeer het opnieuw.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitsnelheid';
+
+  @override
+  String get audioTrackLabel => 'Audiospoor';
+
+  @override
+  String get audioTrackAll => 'Alle audiosporen';
+
+  @override
+  String get audioTrackDefault => 'Standaardspoor';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Sommige video\'s bevatten meerdere audiosporen, bijvoorbeeld in verschillende talen. Kies welk spoor je wilt behouden.\n\nAls je alle audiosporen behoudt, wordt het bestand groter. Je kunt alleen wisselen in spelers die dat ondersteunen.\n\nHet voorbeeld speelt mogelijk een ander audiospoor af.';
 
   @override
   String get audioChannelsLabel => 'Audiokanalen';

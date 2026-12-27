@@ -107,6 +107,11 @@ class AppLocalizationsHr extends AppLocalizations {
   String get invalidVideoFile => 'Odaberite valjanu videodatoteku.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Podijeljeni videozapis nije moguće pročitati. Otvorite ga u aplikaciji putem „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videozapis nije moguće pročitati. Kopirajte ga u internu pohranu i pokušajte ponovno.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Brzina prijenosa';
+
+  @override
+  String get audioTrackLabel => 'Zvučna staza';
+
+  @override
+  String get audioTrackAll => 'Sve zvučne staze';
+
+  @override
+  String get audioTrackDefault => 'Zadana staza';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Neki videozapisi sadrže više zvučnih staza, na primjer na različitim jezicima. Odaberite koju želite zadržati.\n\nAko zadržite sve zvučne staze, datoteka postaje veća. Između njih možete prelaziti samo u reproduktorima koji to podržavaju.\n\nPretpregled možda reproducira drugu zvučnu stazu.';
 
   @override
   String get audioChannelsLabel => 'Zvučni kanali';

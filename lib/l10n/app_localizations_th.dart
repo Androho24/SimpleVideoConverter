@@ -107,6 +107,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get invalidVideoFile => 'กรุณาเลือกไฟล์วิดีโอที่ถูกต้อง';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'อ่านวิดีโอที่แชร์มาไม่ได้ โปรดเปิดในแอปผ่าน “$button”';
+  }
+
+  @override
   String get fileLoadError =>
       'อ่านวิดีโอไม่ได้ โปรดคัดลอกไปยังที่จัดเก็บข้อมูลภายในแล้วลองอีกครั้ง';
 
@@ -526,6 +531,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'บิตเรต';
+
+  @override
+  String get audioTrackLabel => 'แทร็กเสียง';
+
+  @override
+  String get audioTrackAll => 'แทร็กเสียงทั้งหมด';
+
+  @override
+  String get audioTrackDefault => 'แทร็กเริ่มต้น';
+
+  @override
+  String get audioTrackInfoContent =>
+      'วิดีโอบางรายการมีแทร็กเสียงหลายแทร็ก เช่น ในภาษาต่าง ๆ เลือกแทร็กที่ต้องการเก็บไว้\n\nหากเก็บแทร็กเสียงทั้งหมด ไฟล์จะมีขนาดใหญ่ขึ้น และสลับแทร็กได้เฉพาะในเครื่องเล่นที่รองรับเท่านั้น\n\nตัวอย่างอาจเล่นแทร็กเสียงอื่น';
 
   @override
   String get audioChannelsLabel => 'ช่องเสียง';

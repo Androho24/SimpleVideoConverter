@@ -107,6 +107,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get invalidVideoFile => 'Будь ласка, виберіть дійсний відеофайл.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Не вдалося прочитати надіслане відео. Відкрийте його в застосунку за допомогою кнопки «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'Не вдалося прочитати відео. Скопіюйте його у внутрішню пам’ять і повторіть спробу.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Бітрейт';
+
+  @override
+  String get audioTrackLabel => 'Звукова доріжка';
+
+  @override
+  String get audioTrackAll => 'Усі звукові доріжки';
+
+  @override
+  String get audioTrackDefault => 'Доріжка за замовчуванням';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Деякі відео містять кілька звукових доріжок, наприклад різними мовами. Виберіть, яку зберегти.\n\nЯкщо зберегти всі звукові доріжки, файл стане більшим. Перемикатися між ними можна лише в програвачах, які це підтримують.\n\nПід час попереднього перегляду може відтворюватися інша звукова доріжка.';
 
   @override
   String get audioChannelsLabel => 'Аудіоканали';

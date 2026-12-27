@@ -107,6 +107,11 @@ class AppLocalizationsBs extends AppLocalizations {
   String get invalidVideoFile => 'Odaberite ispravnu video datoteku.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Podijeljeni video se nije mogao pročitati. Otvorite ga u aplikaciji putem „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video se nije mogao pročitati. Kopirajte ga u internu memoriju uređaja i pokušajte ponovo.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrate';
+
+  @override
+  String get audioTrackLabel => 'Zvučna traka';
+
+  @override
+  String get audioTrackAll => 'Sve zvučne trake';
+
+  @override
+  String get audioTrackDefault => 'Podrazumijevana traka';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Neki videi sadrže više zvučnih traka, na primjer na različitim jezicima. Odaberite koju želite zadržati.\n\nAko zadržite sve zvučne trake, datoteka postaje veća. Između njih možete prelaziti samo u plejerima koji to podržavaju.\n\nPregled možda reproducira drugu zvučnu traku.';
 
   @override
   String get audioChannelsLabel => 'Audio kanali';

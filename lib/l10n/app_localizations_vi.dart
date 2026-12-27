@@ -107,6 +107,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get invalidVideoFile => 'Vui lòng chọn một tệp video hợp lệ.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Không thể đọc video được chia sẻ. Hãy mở video trong ứng dụng bằng “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Không thể đọc video. Hãy sao chép video vào bộ nhớ trong rồi thử lại.';
 
@@ -528,6 +533,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Tốc độ bit';
+
+  @override
+  String get audioTrackLabel => 'Luồng âm thanh';
+
+  @override
+  String get audioTrackAll => 'Tất cả luồng âm thanh';
+
+  @override
+  String get audioTrackDefault => 'Luồng mặc định';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Một số video có nhiều luồng âm thanh, ví dụ bằng các ngôn ngữ khác nhau. Hãy chọn luồng muốn giữ lại.\n\nNếu giữ tất cả luồng âm thanh, tệp sẽ lớn hơn. Bạn chỉ có thể chuyển đổi giữa các luồng trong trình phát có hỗ trợ.\n\nBản xem trước có thể phát một luồng âm thanh khác.';
 
   @override
   String get audioChannelsLabel => 'Kênh âm thanh';

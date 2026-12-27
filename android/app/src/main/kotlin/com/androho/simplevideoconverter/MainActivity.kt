@@ -36,6 +36,7 @@ class MainActivity : FlutterActivity() {
     private val GALLERY_CHANNEL = "com.androho.simplevideoconverter/gallery"
     private val SYSTEM_BARS_CHANNEL = "com.androho.simplevideoconverter/system_bars"
     private val SUBTITLES_CHANNEL = "com.androho.simplevideoconverter/subtitles"
+    private val LANGUAGES_CHANNEL = "com.androho.simplevideoconverter/languages"
     // Ordner unter Movies/ (VideoGallerySaver). Muss zu `Gal.putVideo(…, album:
     // 'Video Converter')` in gallery_service.dart passen, dem Weg unter Android 10.
     private val GALLERY_ALBUM = "Video Converter"
@@ -317,6 +318,19 @@ class MainActivity : FlutterActivity() {
                         decodeLegacyText(
                             call.argument<ByteArray>("bytes"),
                             call.argument<String>("charset"),
+                        ),
+                    )
+                    else -> result.notImplemented()
+                }
+            }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, LANGUAGES_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "displayNames" -> result.success(
+                        LanguageNames.resolve(
+                            call.argument<List<String>>("codes") ?: emptyList(),
+                            call.argument<String>("locale") ?: "",
                         ),
                     )
                     else -> result.notImplemented()

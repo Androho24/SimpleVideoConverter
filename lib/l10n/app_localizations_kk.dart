@@ -107,6 +107,11 @@ class AppLocalizationsKk extends AppLocalizations {
   String get invalidVideoFile => 'Жарамды бейнефайлды таңдаңыз.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Бөлісілген бейнені оқу мүмкін болмады. Оны қолданбада «$button» арқылы ашыңыз.';
+  }
+
+  @override
   String get fileLoadError =>
       'Бейнені оқу мүмкін болмады. Оны құрылғының ішкі жадына көшіріп, қайталап көріңіз.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Битрейт';
+
+  @override
+  String get audioTrackLabel => 'Дыбыс жолы';
+
+  @override
+  String get audioTrackAll => 'Барлық дыбыс жолдары';
+
+  @override
+  String get audioTrackDefault => 'Әдепкі жол';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Кейбір бейнелерде бірнеше дыбыс жолы болады, мысалы, әртүрлі тілде. Қайсысын сақтау керегін таңдаңыз.\n\nБарлық дыбыс жолдарын сақтасаңыз, файл үлкейеді. Олардың арасында тек осыны қолдайтын ойнатқыштарда ауыса аласыз.\n\nАлдын ала қарауда басқа дыбыс жолы ойнатылуы мүмкін.';
 
   @override
   String get audioChannelsLabel => 'Дыбыс арналары';

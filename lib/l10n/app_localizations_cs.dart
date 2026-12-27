@@ -107,6 +107,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get invalidVideoFile => 'Vyberte prosím platný videosoubor.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Sdílené video se nepodařilo přečíst. Otevřete ho v aplikaci pomocí „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video se nepodařilo přečíst. Zkopírujte ho do interního úložiště a zkuste to znovu.';
 
@@ -528,6 +533,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Datový tok';
+
+  @override
+  String get audioTrackLabel => 'Zvuková stopa';
+
+  @override
+  String get audioTrackAll => 'Všechny zvukové stopy';
+
+  @override
+  String get audioTrackDefault => 'Výchozí stopa';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Některá videa obsahují více zvukových stop, například v různých jazycích. Vyberte, která se má zachovat.\n\nPokud zachováte všechny zvukové stopy, soubor bude větší. Přepínat mezi nimi lze jen v přehrávačích, které to podporují.\n\nNáhled může přehrávat jinou zvukovou stopu.';
 
   @override
   String get audioChannelsLabel => 'Zvukové kanály';

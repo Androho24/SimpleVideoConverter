@@ -107,6 +107,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invalidVideoFile => 'Seleziona un file video valido.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Impossibile leggere il video condiviso. Aprilo nell\'app con «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'Impossibile leggere il video. Copialo nella memoria interna e riprova.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrate';
+
+  @override
+  String get audioTrackLabel => 'Traccia audio';
+
+  @override
+  String get audioTrackAll => 'Tutte le tracce audio';
+
+  @override
+  String get audioTrackDefault => 'Traccia predefinita';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Alcuni video contengono più tracce audio, ad esempio in lingue diverse. Scegli quale mantenere.\n\nSe mantieni tutte le tracce audio, il file diventa più grande. Puoi passare dall\'una all\'altra solo nei lettori che lo supportano.\n\nL\'anteprima potrebbe riprodurre un\'altra traccia audio.';
 
   @override
   String get audioChannelsLabel => 'Canali audio';

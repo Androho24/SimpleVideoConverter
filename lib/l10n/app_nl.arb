@@ -36,6 +36,7 @@
   "modeNormal": "Normaal",
   "modeExpert": "Expert",
   "invalidVideoFile": "Selecteer een geldig videobestand.",
+  "sharedVideoReadError": "De gedeelde video kon niet worden gelezen. Open de video in de app via “{button}”.",
   "fileLoadError": "De video kon niet worden gelezen. Kopieer de video naar de interne opslag en probeer het opnieuw.",
   "errorDetails": "Details",
   "previewNotAvailable": "Voorbeeld niet beschikbaar. De video kan toch worden geconverteerd.",
@@ -177,6 +178,10 @@
   "encodingModeCrf": "Kwaliteit (CRF)",
   "encodingModeBitrate": "Bitsnelheid",
 
+  "audioTrackLabel": "Audiospoor",
+  "audioTrackAll": "Alle audiosporen",
+  "audioTrackDefault": "Standaardspoor",
+  "audioTrackInfoContent": "Sommige video's bevatten meerdere audiosporen, bijvoorbeeld in verschillende talen. Kies welk spoor je wilt behouden.\n\nAls je alle audiosporen behoudt, wordt het bestand groter. Je kunt alleen wisselen in spelers die dat ondersteunen.\n\nHet voorbeeld speelt mogelijk een ander audiospoor af.",
   "audioChannelsLabel": "Audiokanalen",
   "audioChannelsInfoContent": "Origineel → behoud indeling van bronkanalen\nStereo → 2.0 (indien nodig downmixen)\nMono → 1 kanaal (kleinste bestand)\n5.1 → 6-kanaals surround (alleen voor surroundbronnen)\n\nDownmixen (bijv. 5.1 → Stereo) wordt ondersteund. Upmixen wordt niet aangeboden.",
   "audioChannelOriginal": "Origineel",

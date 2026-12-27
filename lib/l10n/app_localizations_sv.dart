@@ -107,6 +107,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get invalidVideoFile => 'Välj en giltig videofil.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Den delade videon kunde inte läsas. Öppna den i appen via ”$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videon kunde inte läsas. Kopiera den till det interna lagringsutrymmet och försök igen.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bithastighet';
+
+  @override
+  String get audioTrackLabel => 'Ljudspår';
+
+  @override
+  String get audioTrackAll => 'Alla ljudspår';
+
+  @override
+  String get audioTrackDefault => 'Standardspår';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Vissa videor innehåller flera ljudspår, till exempel på olika språk. Välj vilket som ska behållas.\n\nOm du behåller alla ljudspår blir filen större. Du kan bara växla mellan dem i spelare som stöder det.\n\nFörhandsgranskningen kan spela upp ett annat ljudspår.';
 
   @override
   String get audioChannelsLabel => 'Ljudkanaler';

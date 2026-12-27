@@ -107,6 +107,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get invalidVideoFile => 'لطفاً یک فایل ویدیویی معتبر انتخاب کنید.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'خواندن ویدیوی هم‌رسانی‌شده ممکن نشد. آن را در برنامه از طریق «$button» باز کنید.';
+  }
+
+  @override
   String get fileLoadError =>
       'خواندن ویدیو ممکن نشد. آن را به حافظه داخلی دستگاه کپی کنید و دوباره تلاش کنید.';
 
@@ -529,6 +534,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'نرخ بیت';
+
+  @override
+  String get audioTrackLabel => 'تراک صوتی';
+
+  @override
+  String get audioTrackAll => 'همهٔ تراک‌های صوتی';
+
+  @override
+  String get audioTrackDefault => 'تراک پیش‌فرض';
+
+  @override
+  String get audioTrackInfoContent =>
+      'بعضی ویدیوها چند تراک صوتی دارند، مثلاً به زبان‌های مختلف. انتخاب کنید کدام‌یک حفظ شود.\n\nاگر همهٔ تراک‌های صوتی را نگه دارید، فایل بزرگ‌تر می‌شود. فقط در پخش‌کننده‌هایی که از آن پشتیبانی می‌کنند می‌توانید بین آن‌ها جابه‌جا شوید.\n\nممکن است پیش‌نمایش تراک صوتی دیگری را پخش کند.';
 
   @override
   String get audioChannelsLabel => 'کانال‌های صدا';

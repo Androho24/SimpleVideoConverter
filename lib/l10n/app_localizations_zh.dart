@@ -107,6 +107,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get invalidVideoFile => '请选择有效的视频文件。';
 
   @override
+  String sharedVideoReadError(String button) {
+    return '无法读取分享的视频。请在应用中通过“$button”打开。';
+  }
+
+  @override
   String get fileLoadError => '无法读取视频。请将其复制到内部存储空间后重试。';
 
   @override
@@ -518,6 +523,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => '码率';
+
+  @override
+  String get audioTrackLabel => '音轨';
+
+  @override
+  String get audioTrackAll => '所有音轨';
+
+  @override
+  String get audioTrackDefault => '默认音轨';
+
+  @override
+  String get audioTrackInfoContent =>
+      '有些视频包含多条音轨，例如不同语言的音轨。请选择要保留的音轨。\n\n保留所有音轨会使文件变大，并且只有支持此功能的播放器才能切换音轨。\n\n预览时播放的可能是另一条音轨。';
 
   @override
   String get audioChannelsLabel => '音频声道';
@@ -1006,6 +1024,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get invalidVideoFile => '請選擇有效的影片檔案。';
 
   @override
+  String sharedVideoReadError(String button) {
+    return '無法讀取分享的影片。請在應用程式中透過「$button」開啟。';
+  }
+
+  @override
   String get fileLoadError => '無法讀取影片。請將影片複製到內部儲存空間後再試一次。';
 
   @override
@@ -1417,6 +1440,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get encodingModeBitrate => '位元率';
+
+  @override
+  String get audioTrackLabel => '音軌';
+
+  @override
+  String get audioTrackAll => '所有音軌';
+
+  @override
+  String get audioTrackDefault => '預設音軌';
+
+  @override
+  String get audioTrackInfoContent =>
+      '有些影片包含多條音軌，例如不同語言的音軌。請選擇要保留的音軌。\n\n保留所有音軌會使檔案變大，而且只有支援此功能的播放器才能切換音軌。\n\n預覽時播放的可能是另一條音軌。';
 
   @override
   String get audioChannelsLabel => '音訊聲道';

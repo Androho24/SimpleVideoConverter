@@ -107,6 +107,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get invalidVideoFile => '有効な動画ファイルを選択してください。';
 
   @override
+  String sharedVideoReadError(String button) {
+    return '共有された動画を読み込めませんでした。アプリの「$button」から開いてください。';
+  }
+
+  @override
   String get fileLoadError => '動画を読み込めませんでした。内部ストレージにコピーしてから、もう一度お試しください。';
 
   @override
@@ -520,6 +525,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'ビットレート';
+
+  @override
+  String get audioTrackLabel => '音声トラック';
+
+  @override
+  String get audioTrackAll => 'すべての音声トラック';
+
+  @override
+  String get audioTrackDefault => 'デフォルトのトラック';
+
+  @override
+  String get audioTrackInfoContent =>
+      '動画によっては、異なる言語など複数の音声トラックが含まれています。残すトラックを選択してください。\n\nすべての音声トラックを残すと、ファイルサイズが大きくなります。トラックの切り替えは、対応しているプレーヤーでのみ可能です。\n\nプレビューでは別の音声トラックが再生されることがあります。';
 
   @override
   String get audioChannelsLabel => 'オーディオチャンネル';

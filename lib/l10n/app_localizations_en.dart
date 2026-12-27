@@ -107,6 +107,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidVideoFile => 'Please select a valid video file.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'The shared video could not be read. Open it in the app using “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'The video could not be read. Copy it to the device\'s internal storage and try again.';
 
@@ -529,6 +534,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrate';
+
+  @override
+  String get audioTrackLabel => 'Audio track';
+
+  @override
+  String get audioTrackAll => 'All audio tracks';
+
+  @override
+  String get audioTrackDefault => 'Default track';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Some videos contain several audio tracks, for example in different languages. Choose which one to keep.\n\nIf you keep all audio tracks, the file gets larger. You can switch between them only in players that support this.\n\nThe preview may play a different audio track.';
 
   @override
   String get audioChannelsLabel => 'Audio channels';

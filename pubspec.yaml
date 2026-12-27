@@ -2,7 +2,7 @@ name: simple_video_converter
 description: "Simple Video Converter mit FFmpegKit (libx264/libx265)"
 publish_to: 'none'
 
-version: 2.4.1+37
+version: 2.5.0+38
 
 environment:
   sdk: ^3.10.0

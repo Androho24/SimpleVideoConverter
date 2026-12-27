@@ -107,6 +107,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get invalidVideoFile => 'Selectează un fișier video valid.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Videoclipul partajat nu a putut fi citit. Deschide-l în aplicație prin „$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Videoclipul nu a putut fi citit. Copiază-l în stocarea internă și încearcă din nou.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Rată de biți';
+
+  @override
+  String get audioTrackLabel => 'Pistă audio';
+
+  @override
+  String get audioTrackAll => 'Toate pistele audio';
+
+  @override
+  String get audioTrackDefault => 'Pista implicită';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Unele videoclipuri conțin mai multe piste audio, de exemplu în limbi diferite. Alege pe care să o păstrezi.\n\nDacă păstrezi toate pistele audio, fișierul devine mai mare. Poți comuta între ele doar în playerele care acceptă acest lucru.\n\nPrevizualizarea poate reda altă pistă audio.';
 
   @override
   String get audioChannelsLabel => 'Canale audio';

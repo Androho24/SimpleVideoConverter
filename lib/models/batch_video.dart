@@ -21,6 +21,14 @@ class BatchVideo {
     this.trashUri,
   });
 
+  /// Mit anderer Tonspur, siehe [VideoMetadata.withAudioTrack].
+  BatchVideo withAudioTrack(int? selection) => BatchVideo(
+    source: source,
+    displayName: displayName,
+    trashUri: trashUri,
+    metadata: metadata.withAudioTrack(selection),
+  );
+
   /// Name für Anzeige und Ausgabedatei.
   String get label => displayName ?? source.split('/').last;
 

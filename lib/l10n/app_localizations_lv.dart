@@ -107,6 +107,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get invalidVideoFile => 'Lūdzu, izvēlieties derīgu video failu.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Kopīgoto video neizdevās nolasīt. Atveriet to lietotnē, izmantojot „$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video neizdevās nolasīt. Nokopējiet to ierīces iekšējā atmiņā un mēģiniet vēlreiz.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitu ātrums';
+
+  @override
+  String get audioTrackLabel => 'Audio celiņš';
+
+  @override
+  String get audioTrackAll => 'Visi audio celiņi';
+
+  @override
+  String get audioTrackDefault => 'Noklusējuma celiņš';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Dažos video ir vairāki audio celiņi, piemēram, dažādās valodās. Izvēlieties, kuru paturēt.\n\nJa paturēsiet visus audio celiņus, fails būs lielāks. Pārslēgties starp tiem var tikai atskaņotājos, kas to atbalsta.\n\nPriekšskatījumā var tikt atskaņots cits audio celiņš.';
 
   @override
   String get audioChannelsLabel => 'Audio kanāli';

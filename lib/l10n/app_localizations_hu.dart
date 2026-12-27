@@ -107,6 +107,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get invalidVideoFile => 'Válassz érvényes videófájlt.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Nem sikerült beolvasni a megosztott videót. Nyisd meg az alkalmazásban a „$button” gombbal.';
+  }
+
+  @override
   String get fileLoadError =>
       'Nem sikerült beolvasni a videót. Másold a belső tárhelyre, és próbáld újra.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitráta';
+
+  @override
+  String get audioTrackLabel => 'Hangsáv';
+
+  @override
+  String get audioTrackAll => 'Összes hangsáv';
+
+  @override
+  String get audioTrackDefault => 'Alapértelmezett sáv';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Egyes videók több hangsávot tartalmaznak, például különböző nyelveken. Válaszd ki, melyik maradjon meg.\n\nHa az összes hangsávot megtartod, a fájl nagyobb lesz. Váltani csak olyan lejátszóban lehet közöttük, amely ezt támogatja.\n\nAz előnézet lehet, hogy másik hangsávot játszik le.';
 
   @override
   String get audioChannelsLabel => 'Hangcsatornák';

@@ -107,6 +107,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invalidVideoFile => 'Selecciona un archivo de vídeo válido.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'No se ha podido leer el vídeo compartido. Ábrelo en la aplicación con «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'No se ha podido leer el vídeo. Cópialo en el almacenamiento interno e inténtalo de nuevo.';
 
@@ -536,6 +541,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Velocidad de bits';
+
+  @override
+  String get audioTrackLabel => 'Pista de audio';
+
+  @override
+  String get audioTrackAll => 'Todas las pistas de audio';
+
+  @override
+  String get audioTrackDefault => 'Pista predeterminada';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Algunos vídeos contienen varias pistas de audio, por ejemplo en distintos idiomas. Elige cuál quieres conservar.\n\nSi conservas todas las pistas de audio, el archivo será más grande. Solo podrás cambiar de una a otra en reproductores que lo admitan.\n\nEs posible que la vista previa reproduzca otra pista de audio.';
 
   @override
   String get audioChannelsLabel => 'Canales de audio';
@@ -1049,6 +1067,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get invalidVideoFile => 'Selecciona un archivo de video válido.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'No se pudo leer el video compartido. Ábrelo en la aplicación con “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'No se pudo leer el video. Cópialo al almacenamiento interno y vuelve a intentarlo.';
 
@@ -1476,6 +1499,19 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get encodingModeBitrate => 'Tasa de bits';
+
+  @override
+  String get audioTrackLabel => 'Pista de audio';
+
+  @override
+  String get audioTrackAll => 'Todas las pistas de audio';
+
+  @override
+  String get audioTrackDefault => 'Pista predeterminada';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Algunos videos contienen varias pistas de audio, por ejemplo en distintos idiomas. Elige cuál quieres conservar.\n\nSi conservas todas las pistas de audio, el archivo será más grande. Solo podrás cambiar de una a otra en reproductores que lo admitan.\n\nEs posible que la vista previa reproduzca otra pista de audio.';
 
   @override
   String get audioChannelsLabel => 'Canales de audio';

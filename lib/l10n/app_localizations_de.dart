@@ -107,6 +107,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invalidVideoFile => 'Bitte eine gültige Videodatei auswählen.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Das geteilte Video konnte nicht gelesen werden. Öffne es in der App über „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Das Video konnte nicht gelesen werden. Kopiere es in den internen Speicher und versuche es erneut.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrate';
+
+  @override
+  String get audioTrackLabel => 'Tonspur';
+
+  @override
+  String get audioTrackAll => 'Alle Tonspuren';
+
+  @override
+  String get audioTrackDefault => 'Standardspur';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Manche Videos enthalten mehrere Tonspuren, zum Beispiel in verschiedenen Sprachen. Wähle, welche übernommen wird.\n\nWenn du alle Tonspuren übernimmst, wird die Datei größer. Umschalten lassen sie sich nur in Playern, die das unterstützen.\n\nDie Vorschau spielt eventuell eine andere Tonspur ab.';
 
   @override
   String get audioChannelsLabel => 'Audiokanäle';

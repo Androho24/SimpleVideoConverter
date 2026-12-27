@@ -36,6 +36,7 @@
   "modeNormal": "Normal",
   "modeExpert": "Ahli",
   "invalidVideoFile": "Silakan pilih file video yang valid.",
+  "sharedVideoReadError": "Video yang dibagikan tidak dapat dibaca. Buka video tersebut di aplikasi melalui “{button}”.",
   "fileLoadError": "Video tidak dapat dibaca. Salin ke penyimpanan internal, lalu coba lagi.",
   "errorDetails": "Detail",
   "previewNotAvailable": "Pratinjau tidak tersedia. Video tetap dapat dikonversi.",
@@ -175,6 +176,10 @@
   "encodingModeCrf": "Kualitas (CRF)",
   "encodingModeBitrate": "Bitrate",
 
+  "audioTrackLabel": "Trek audio",
+  "audioTrackAll": "Semua trek audio",
+  "audioTrackDefault": "Trek bawaan",
+  "audioTrackInfoContent": "Beberapa video berisi beberapa trek audio, misalnya dalam bahasa yang berbeda. Pilih trek yang ingin dipertahankan.\n\nJika semua trek audio dipertahankan, ukuran file menjadi lebih besar. Anda hanya dapat berpindah trek di pemutar yang mendukungnya.\n\nPratinjau mungkin memutar trek audio lain.",
   "audioChannelsLabel": "Saluran audio",
   "audioChannelsInfoContent": "Asli → pertahankan tata letak saluran sumber\nStereo → 2.0 (downmix jika diperlukan)\nMono → 1 saluran (file terkecil)\n5.1 → surround 6 saluran (hanya untuk sumber surround)\n\nDownmixing (mis. 5.1 → Stereo) didukung. Upmixing tidak ditawarkan.",
   "audioChannelOriginal": "Asli",

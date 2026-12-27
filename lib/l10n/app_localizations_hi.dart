@@ -107,6 +107,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get invalidVideoFile => 'कृपया एक मान्य वीडियो फ़ाइल चुनें।';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'शेयर किया गया वीडियो पढ़ा नहीं जा सका। इसे ऐप में “$button” से खोलें।';
+  }
+
+  @override
   String get fileLoadError =>
       'वीडियो पढ़ा नहीं जा सका। इसे डिवाइस के इंटरनल स्टोरेज में कॉपी करें और फिर से कोशिश करें।';
 
@@ -530,6 +535,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'बिटरेट';
+
+  @override
+  String get audioTrackLabel => 'ऑडियो ट्रैक';
+
+  @override
+  String get audioTrackAll => 'सभी ऑडियो ट्रैक';
+
+  @override
+  String get audioTrackDefault => 'डिफ़ॉल्ट ट्रैक';
+
+  @override
+  String get audioTrackInfoContent =>
+      'कुछ वीडियो में कई ऑडियो ट्रैक होते हैं, जैसे अलग-अलग भाषाओं में। चुनें कि कौन-सा रखना है।\n\nसभी ऑडियो ट्रैक रखने पर फ़ाइल बड़ी हो जाती है। इनके बीच केवल उन्हीं प्लेयर में स्विच किया जा सकता है जो इसका समर्थन करते हैं।\n\nपूर्वावलोकन में कोई दूसरा ऑडियो ट्रैक चल सकता है।';
 
   @override
   String get audioChannelsLabel => 'ऑडियो चैनल';

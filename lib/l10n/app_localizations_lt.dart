@@ -107,6 +107,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get invalidVideoFile => 'Pasirinkite tinkamą vaizdo įrašo failą.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Nepavyko nuskaityti bendrinto vaizdo įrašo. Atidarykite jį programėlėje naudodami „$button“.';
+  }
+
+  @override
   String get fileLoadError =>
       'Nepavyko nuskaityti vaizdo įrašo. Nukopijuokite jį į vidinę įrenginio atmintį ir bandykite dar kartą.';
 
@@ -532,6 +537,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitų sparta';
+
+  @override
+  String get audioTrackLabel => 'Garso takelis';
+
+  @override
+  String get audioTrackAll => 'Visi garso takeliai';
+
+  @override
+  String get audioTrackDefault => 'Numatytasis takelis';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Kai kuriuose vaizdo įrašuose yra keli garso takeliai, pavyzdžiui, skirtingomis kalbomis. Pasirinkite, kurį palikti.\n\nJei paliksite visus garso takelius, failas bus didesnis. Perjungti juos galima tik grotuvuose, kurie tai palaiko.\n\nPeržiūroje gali būti leidžiamas kitas garso takelis.';
 
   @override
   String get audioChannelsLabel => 'Garso kanalai';

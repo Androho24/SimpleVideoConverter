@@ -107,6 +107,11 @@ class AppLocalizationsAf extends AppLocalizations {
   String get invalidVideoFile => 'Kies asseblief \'n geldige videolêer.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Die gedeelde video kon nie gelees word nie. Maak dit in die app oop met “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Die video kon nie gelees word nie. Kopieer dit na die toestel se interne berging en probeer weer.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsAf extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bistempo';
+
+  @override
+  String get audioTrackLabel => 'Klanksnit';
+
+  @override
+  String get audioTrackAll => 'Alle klanksnitte';
+
+  @override
+  String get audioTrackDefault => 'Standaardsnit';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Sommige video\'s bevat verskeie klanksnitte, byvoorbeeld in verskillende tale. Kies watter een jy wil behou.\n\nAs jy alle klanksnitte behou, word die lêer groter. Jy kan net tussen hulle wissel in spelers wat dit ondersteun.\n\nDie voorskou speel dalk \'n ander klanksnit.';
 
   @override
   String get audioChannelsLabel => 'Klankkanale';

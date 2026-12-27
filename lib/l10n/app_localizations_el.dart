@@ -107,6 +107,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get invalidVideoFile => 'Επιλέξτε ένα έγκυρο αρχείο βίντεο.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Δεν ήταν δυνατή η ανάγνωση του κοινόχρηστου βίντεο. Ανοίξτε το στην εφαρμογή πατώντας «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'Δεν ήταν δυνατή η ανάγνωση του βίντεο. Αντιγράψτε το στον εσωτερικό χώρο αποθήκευσης και δοκιμάστε ξανά.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Ρυθμός bit';
+
+  @override
+  String get audioTrackLabel => 'Κομμάτι ήχου';
+
+  @override
+  String get audioTrackAll => 'Όλα τα κομμάτια ήχου';
+
+  @override
+  String get audioTrackDefault => 'Προεπιλεγμένο κομμάτι';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Ορισμένα βίντεο περιέχουν πολλά κομμάτια ήχου, για παράδειγμα σε διαφορετικές γλώσσες. Επιλέξτε ποιο θα διατηρηθεί.\n\nΑν διατηρήσετε όλα τα κομμάτια ήχου, το αρχείο γίνεται μεγαλύτερο. Η εναλλαγή μεταξύ τους είναι δυνατή μόνο σε προγράμματα αναπαραγωγής που την υποστηρίζουν.\n\nΗ προεπισκόπηση μπορεί να αναπαράγει άλλο κομμάτι ήχου.';
 
   @override
   String get audioChannelsLabel => 'Κανάλια ήχου';

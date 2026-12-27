@@ -108,6 +108,11 @@ class AppLocalizationsSq extends AppLocalizations {
       'Ju lutemi zgjidhni një skedar videoje të vlefshëm.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Videoja e ndarë nuk u lexua dot. Hapeni në aplikacion me «$button».';
+  }
+
+  @override
   String get fileLoadError =>
       'Videoja nuk u lexua dot. Kopjojeni në memorien e brendshme të pajisjes dhe provoni përsëri.';
 
@@ -533,6 +538,19 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Bitrata';
+
+  @override
+  String get audioTrackLabel => 'Gjurma audio';
+
+  @override
+  String get audioTrackAll => 'Të gjitha gjurmët audio';
+
+  @override
+  String get audioTrackDefault => 'Gjurma standarde';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Disa video përmbajnë disa gjurmë audio, për shembull në gjuhë të ndryshme. Zgjidhni cilën të ruani.\n\nNëse i ruani të gjitha gjurmët audio, skedari bëhet më i madh. Mund të kaloni nga njëra te tjetra vetëm në luajtës që e mbështesin këtë.\n\nParapamja mund të luajë një gjurmë tjetër audio.';
 
   @override
   String get audioChannelsLabel => 'Kanalet audio';

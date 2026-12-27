@@ -24,7 +24,7 @@ class ExpertSettingsAdapter {
   /// Neues Video ohne gewählte Voreinstellung: Auflösung und Seitenverhältnis
   /// beginnen bei „Original“, der Rest bleibt, soweit das Video ihn hergibt.
   static ExpertSettings forNewVideo(ExpertSettings s, VideoMetadata meta) =>
-      _fitAudio(
+      fitAudio(
         s.copyWith(
           resolutionPreset: 0,
           aspectRatio: ExpertSettings.aspectOriginal,
@@ -50,7 +50,7 @@ class ExpertSettingsAdapter {
       hardwareEncoder: template.hardwareEncoder && hardwareEncoderAvailable,
     );
     if (metadata == null) return settings;
-    return _fitAudio(
+    return fitAudio(
       _typedSizeFits(settings, metadata)
           ? settings
           : ConversionJobBuilder.resolveExpertSettings(settings, metadata),
@@ -109,7 +109,10 @@ class ExpertSettingsAdapter {
     return json;
   }
 
-  static ExpertSettings _fitAudio(ExpertSettings s, VideoMetadata meta) {
+  /// Nimmt Audio-Einstellungen zurück, die das Video nicht hergibt. Auch nach
+  /// dem Wechsel der Tonspur nötig: Die neue kann andere Kanäle und einen
+  /// anderen Codec haben.
+  static ExpertSettings fitAudio(ExpertSettings s, VideoMetadata meta) {
     var fitted = s;
     final channels = meta.audioChannels;
     // AC3 bietet die Oberfläche nur bei Surround-Quellen an.

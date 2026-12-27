@@ -8,6 +8,7 @@ import '../models/expert_settings.dart';
 import '../models/quality_option.dart';
 import '../models/video_metadata.dart';
 import 'ffmpeg_codec_options.dart';
+import 'media_format_compatibility.dart';
 import 'output_size_estimator.dart';
 import 'preferences_service.dart';
 import 'stream_copy.dart';
@@ -180,7 +181,16 @@ class ConversionJobBuilder {
     String? trackSubtitlePath,
     bool startsAtKeyframe = false,
   }) {
+    if (expertMode ? expert.audioOnly : normal.audioOnly) {
+      metadata = metadata.forAudioOnly;
+    }
     expert = StreamCopy.resolve(expert, metadata);
+    // Nur bei mehreren Tonspuren, siehe encodeStreamMap.
+    final audioMap = FfmpegCodecOptions.audioStreamMap(
+      metadata,
+      optional: false,
+    );
+    final audioOnlyMap = metadata.hasSeveralAudioTracks ? '$audioMap ' : '';
     final copiesFromKeyframe =
         expertMode && expert.copyVideo && startsAtKeyframe;
     if (copiesFromKeyframe) {
@@ -212,10 +222,11 @@ class ConversionJobBuilder {
         final encoderName = FfmpegCodecOptions.audioEncoder(expert.audioCodec);
         final channelOptAudio = expert.audioChannels > 0
             ? '-ac ${expert.audioChannels}'
-            : '';
+            : _opusLayout(expert, metadata);
         final audioArguments = expert.copyAudio
-            ? '-map 0:a:0 -c:a copy'
-            : '-c:a $encoderName -b:a ${expert.audioBitrate}k $channelOptAudio';
+            ? '$audioMap -c:a copy'
+            : '$audioOnlyMap-c:a $encoderName '
+                  '-b:a ${expert.audioBitrate}k $channelOptAudio';
         command = '$trimmedInput -vn $audioArguments -y "$outputPath"';
       } else {
         // ── Expert: Video konvertieren ────────────────────────────────────
@@ -256,17 +267,23 @@ class ConversionJobBuilder {
         final encoderName = FfmpegCodecOptions.audioEncoder(expert.audioCodec);
         final channelOpt = expert.audioChannels > 0
             ? '-ac ${expert.audioChannels}'
-            : '';
+            : _opusLayout(expert, metadata);
         final audioOpt = expert.audioBitrate == 0
             ? '-an'
             : expert.copyAudio
             ? '-c:a copy'
             : '-c:a $encoderName -b:a ${expert.audioBitrate}k $channelOpt';
         // Die Spur-Variante bringt ihre Zuordnung selbst mit.
-        final streamMap =
-            (expert.copyVideo || expert.copyAudio) && !subtitleAsTrack
-            ? '${FfmpegCodecOptions.copyStreamMap} '
-            : '';
+        final streamMap = subtitleAsTrack
+            ? ''
+            : expert.copyVideo || expert.copyAudio
+            ? '${FfmpegCodecOptions.copyStreamMap(metadata)} '
+            : _spaced(
+                FfmpegCodecOptions.encodeStreamMap(
+                  metadata,
+                  container: expert.container,
+                ),
+              );
         final hardware = usesHardwareEncoder(
           expertMode: true,
           expert: expert,
@@ -306,6 +323,7 @@ class ConversionJobBuilder {
                   endSec: endSec,
                   container: expert.container,
                   format: subtitle.format,
+                  audioMap: FfmpegCodecOptions.audioStreamMap(metadata),
                 )
               : FfmpegCodecOptions.trimmedInput(
                   input,
@@ -339,7 +357,7 @@ class ConversionJobBuilder {
       outputPath = '$outputDir/converted_$timestampMs.mp3';
       command =
           '$trimmedInput '
-          '-vn -c:a libmp3lame -b:a 192k -y "$outputPath"';
+          '-vn $audioOnlyMap-c:a libmp3lame -b:a 192k -y "$outputPath"';
     } else {
       // ── Normal: Video konvertieren ────────────────────────────────────
       final quality = normal.quality;
@@ -412,8 +430,11 @@ class ConversionJobBuilder {
       // Bewusst kein -r: die Bildrate der Quelle bleibt erhalten. Ein fester
       // Wert würde bei 30-fps-Material jeden Frame verdoppeln — mehr Rechenzeit
       // und größere Dateien ohne sichtbaren Gewinn.
+      final streamMap = _spaced(
+        FfmpegCodecOptions.encodeStreamMap(metadata, container: 'mp4'),
+      );
       command =
-          '$inputOpt $vfFilter '
+          '$inputOpt $streamMap$vfFilter '
           '-c:v $videoEncoder $codecTagOpt $encoderOpt $pixelFormatOpt '
           '$qualityOpt $audioOpt -y "$outputPath"';
     }
@@ -426,5 +447,19 @@ class ConversionJobBuilder {
       totalDurationMs: totalDurationMs,
       defaultFileName: '$convertedPrefix$baseName.$ext',
     );
+  }
+
+  static String _spaced(String argument) =>
+      argument.isEmpty ? '' : '$argument ';
+
+  /// Nur wo es nötig ist: Mono und Stereo nimmt libopus immer an.
+  static String _opusLayout(ExpertSettings expert, VideoMetadata metadata) {
+    final surround = metadata.keepsAllAudioTracks
+        ? metadata.audioTracks.any((track) => track.channels > 2)
+        : metadata.audioChannels > 2;
+    return surround &&
+            expert.audioCodec == MediaFormatCompatibility.audioCodecOpus
+        ? FfmpegCodecOptions.opusLayoutFilter
+        : '';
   }
 }

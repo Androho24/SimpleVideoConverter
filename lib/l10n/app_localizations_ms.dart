@@ -107,6 +107,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get invalidVideoFile => 'Sila pilih fail video yang sah.';
 
   @override
+  String sharedVideoReadError(String button) {
+    return 'Video yang dikongsi tidak dapat dibaca. Buka video itu dalam aplikasi melalui “$button”.';
+  }
+
+  @override
   String get fileLoadError =>
       'Video tidak dapat dibaca. Salin video ke storan dalaman dan cuba lagi.';
 
@@ -531,6 +536,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get encodingModeBitrate => 'Kadar bit';
+
+  @override
+  String get audioTrackLabel => 'Trek audio';
+
+  @override
+  String get audioTrackAll => 'Semua trek audio';
+
+  @override
+  String get audioTrackDefault => 'Trek lalai';
+
+  @override
+  String get audioTrackInfoContent =>
+      'Sesetengah video mengandungi beberapa trek audio, contohnya dalam bahasa berbeza. Pilih trek yang ingin dikekalkan.\n\nJika anda mengekalkan semua trek audio, fail menjadi lebih besar. Anda hanya boleh bertukar trek dalam pemain yang menyokongnya.\n\nPratonton mungkin memainkan trek audio lain.';
 
   @override
   String get audioChannelsLabel => 'Saluran audio';
