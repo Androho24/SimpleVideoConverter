@@ -174,4 +174,20 @@ void main() {
     );
     expect(error.problem, VideoLoadProblem.invalid);
   });
+
+  group('VideoLoader.frameRotation', () {
+    test('reads the display matrix of the first frame', () {
+      // Ausgabe von FFprobe auf Android für ein hochkant gefilmtes Video.
+      const json =
+          '{ "frames": [ { "side_data_list": [ { "rotation": 90 }, { } ] } ] }';
+      expect(VideoLoader.frameRotation(json), 90);
+      expect(VideoLoader.frameRotation(json.replaceAll('90', '-90')), 270);
+    });
+
+    test('is 0 without side data or output', () {
+      expect(VideoLoader.frameRotation('{ "frames": [ { } ] }'), 0);
+      expect(VideoLoader.frameRotation('{ "frames": [ ] }'), 0);
+      expect(VideoLoader.frameRotation(''), 0);
+    });
+  });
 }

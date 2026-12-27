@@ -251,11 +251,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → 무손실 (파일 크기가 매우 큼)\n18 → 눈으로 구분하기 어려운 화질 손실\n23 → 표준 (화질과 용량의 균형)\n28 → 눈에 띄는 화질 손실\n51 → 최저 화질\n\n권장: 18–28';
+      '18 → 눈으로 구분하기 어려운 화질 손실\n23 → 표준 (화질과 용량의 균형)\n28 → 눈에 띄는 화질 손실\n51 → 최저 화질\n\n권장: 18–28\n\nH.265: 28로 설정하면 H.264의 23보다 화질은 약간 낮지만 파일이 훨씬 작아집니다.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → 무손실 (파일 크기가 매우 큼)\n25 → 눈으로 구분하기 어려운 화질 손실\n30 → 표준 (화질과 용량의 균형)\n38 → 눈에 띄는 화질 손실\n63 → 최저 화질\n\n권장: 25–38\n\nVP9과 AV1은 0–63 척도를 사용합니다. 같은 값이라도 H.264/H.265와 화질이 다릅니다.';
+      '25 → 눈으로 구분하기 어려운 화질 손실\n30 → 표준 (화질과 용량의 균형)\n38 → 눈에 띄는 화질 손실\n63 → 최저 화질\n\n권장: 25–38\n\nVP9과 AV1은 0–63 척도를 사용합니다. 같은 값이라도 H.264/H.265와 화질이 다릅니다.';
 
   @override
   String get resolutionLabel => '해상도';
@@ -849,7 +849,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get presetName => '이름';
 
   @override
-  String get presetSaveHint => '자막 파일과 자르기 구간은 저장되지 않습니다.';
+  String get presetSaveHint => '자막 파일과 자르기 범위는 저장되지 않습니다.';
 
   @override
   String get presetNameTaken => '이미 사용 중인 이름입니다.';
@@ -876,5 +876,41 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return '‘$name’ 프리셋을 저장했습니다.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      '자막이 영상에 영구적으로 새겨집니다. 모든 플레이어에서 표시되며 나중에 끌 수 없습니다.\n\nSRT 및 ASS 파일을 지원합니다. 글자 크기, 위치, 켜고 끌 수 있는 자막은 전문가 모드에서 사용할 수 있습니다.';
+
+  @override
+  String get streamCopyLabel => '원본 (복사)';
+
+  @override
+  String get streamCopyInfoContent =>
+      '원본 (복사)은 다시 인코딩하지 않고 트랙을 그대로 유지합니다. 매우 빠르고 품질 손실이 없지만 파일도 작아지지 않습니다. 해당 코덱을 지원하지 않는 형식은 선택할 수 없습니다.';
+
+  @override
+  String get streamCopyVideoUse => '소리만 변환하고 화면은 그대로 두려는 경우에 유용합니다.';
+
+  @override
+  String get streamCopyAudioUse => '영상만 변환하고 소리는 그대로 두려는 경우에 권장합니다.';
+
+  @override
+  String get streamCopyVideoHint =>
+      '동영상이 변경 없이 복사됩니다. 화질, 해상도, 프레임 속도는 원본 그대로 유지됩니다.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return '복사한 동영상은 키프레임에서만 시작할 수 있습니다. 시작 위치: $time';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '동영상을 복사할 때 $format에는 자막을 넣을 수 없습니다. 다른 형식을 선택하거나 자막을 제거하세요.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return '복사할 수 없어 다시 인코딩되는 동영상: $count';
   }
 }

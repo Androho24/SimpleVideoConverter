@@ -250,11 +250,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → ロスレス（非常に大きなファイル）\n18 → 視覚的にはほぼロスレス\n23 → 標準（バランスが良い）\n28 → 画質の低下が目立つ\n51 → 最低品質\n\n推奨：18～28';
+      '18 → 視覚的にはほぼロスレス\n23 → 標準（バランスが良い）\n28 → 画質の低下が目立つ\n51 → 最低品質\n\n推奨：18～28\n\nH.265：28にすると、H.264の23より画質はやや下がりますが、ファイルは大幅に小さくなります。';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → ロスレス（非常に大きなファイル）\n25 → 視覚的にはほぼロスレス\n30 → 標準（バランスが良い）\n38 → 画質の低下が目立つ\n63 → 最低品質\n\n推奨：25～38\n\nVP9とAV1は0～63のスケールを使用します。同じ数値でもH.264/H.265とは品質が異なります。';
+      '25 → 視覚的にはほぼロスレス\n30 → 標準（バランスが良い）\n38 → 画質の低下が目立つ\n63 → 最低品質\n\n推奨：25～38\n\nVP9とAV1は0～63のスケールを使用します。同じ数値でもH.264/H.265とは品質が異なります。';
 
   @override
   String get resolutionLabel => '解像度';
@@ -845,7 +845,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get presetName => '名前';
 
   @override
-  String get presetSaveHint => '字幕ファイルとトリミング範囲は保存されません。';
+  String get presetSaveHint => '字幕ファイルとトリム範囲は保存されません。';
 
   @override
   String get presetNameTaken => 'この名前はすでに使われています。';
@@ -872,5 +872,40 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'プリセット「$name」を保存しました。';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      '字幕は映像に直接焼き込まれます。どのプレーヤーでも表示されますが、後からオフにすることはできません。\n\nSRTとASSファイルに対応しています。文字サイズ、位置、切替可能な字幕はエキスパートモードで利用できます。';
+
+  @override
+  String get streamCopyLabel => 'オリジナル（コピー）';
+
+  @override
+  String get streamCopyInfoContent =>
+      '「オリジナル（コピー）」は再エンコードせずにトラックをそのまま引き継ぎます。非常に高速で画質や音質も落ちませんが、ファイルも小さくなりません。このコーデックに対応しない形式は選択できません。';
+
+  @override
+  String get streamCopyVideoUse => '音声だけを変換し、映像はそのままにしたい場合に便利です。';
+
+  @override
+  String get streamCopyAudioUse => '映像だけを変換し、音声はそのままにしたい場合におすすめです。';
+
+  @override
+  String get streamCopyVideoHint => '動画はそのままコピーされます。画質、解像度、フレームレートは元の動画と同じです。';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'コピーした動画はキーフレームからしか開始できません。開始位置: $time';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '動画をコピーする場合、$formatには字幕を入れられません。別の形式を選ぶか、字幕を削除してください。';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'コピーできず再エンコードされる動画: $count';
   }
 }

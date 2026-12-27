@@ -10,6 +10,7 @@ import '../models/expert_settings.dart';
 import '../models/video_metadata.dart';
 import 'conversion_job_builder.dart';
 import 'media_format_compatibility.dart';
+import 'stream_copy.dart';
 import 'video_scale_service.dart';
 
 /// Überträgt Experteneinstellungen auf das geladene Video.
@@ -123,12 +124,6 @@ class ExpertSettingsAdapter {
         (fitted.audioChannels == 2 && channels == 1)) {
       fitted = fitted.copyWith(audioChannels: 0);
     }
-    return fitted.copyWith(
-      container: MediaFormatCompatibility.preferredContainer(
-        videoCodec: fitted.videoCodec,
-        audioCodec: fitted.audioCodec,
-        currentContainer: fitted.container,
-      ),
-    );
+    return StreamCopy.fit(fitted, [meta]);
   }
 }

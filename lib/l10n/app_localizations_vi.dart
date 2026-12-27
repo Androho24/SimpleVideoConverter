@@ -255,11 +255,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → không mất chất lượng (tệp rất lớn)\n18 → gần như không thấy suy giảm chất lượng\n23 → tiêu chuẩn (cân bằng tốt)\n28 → suy giảm chất lượng thấy rõ\n51 → chất lượng thấp nhất\n\nKhuyên dùng: 18–28';
+      '18 → gần như không thấy suy giảm chất lượng\n23 → tiêu chuẩn (cân bằng tốt)\n28 → suy giảm chất lượng thấy rõ\n51 → chất lượng thấp nhất\n\nKhuyên dùng: 18–28\n\nH.265: mức 28 cho tệp nhỏ hơn nhiều với chất lượng thấp hơn một chút so với H.264 ở mức 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → không mất chất lượng (tệp rất lớn)\n25 → gần như không thấy suy giảm chất lượng\n30 → tiêu chuẩn (cân bằng tốt)\n38 → suy giảm chất lượng thấy rõ\n63 → chất lượng thấp nhất\n\nKhuyên dùng: 25–38\n\nVP9 và AV1 dùng thang 0–63: cùng một giá trị sẽ cho chất lượng khác với H.264/H.265.';
+      '25 → gần như không thấy suy giảm chất lượng\n30 → tiêu chuẩn (cân bằng tốt)\n38 → suy giảm chất lượng thấy rõ\n63 → chất lượng thấp nhất\n\nKhuyên dùng: 25–38\n\nVP9 và AV1 dùng thang 0–63: cùng một giá trị sẽ cho chất lượng khác với H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Độ phân giải';
@@ -867,7 +867,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get presetName => 'Tên';
 
   @override
-  String get presetSaveHint => 'Tệp phụ đề và đoạn cắt không được lưu.';
+  String get presetSaveHint => 'Tệp phụ đề và phạm vi cắt không được lưu.';
 
   @override
   String get presetNameTaken => 'Tên này đã được dùng.';
@@ -894,5 +894,43 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Đã lưu cấu hình “$name”.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Phụ đề được gắn cố định vào hình ảnh. Phụ đề hiển thị trong mọi trình phát và không thể tắt sau này.\n\nHỗ trợ tệp SRT và ASS. Cỡ chữ, vị trí và phụ đề có thể bật/tắt có trong chế độ Chuyên gia.';
+
+  @override
+  String get streamCopyLabel => 'Gốc (sao chép)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Gốc (sao chép) giữ nguyên luồng, không mã hóa lại. Cách này rất nhanh và không giảm chất lượng, nhưng tệp cũng không nhỏ hơn. Các định dạng không hỗ trợ bộ mã hóa này sẽ bị vô hiệu hóa.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Hữu ích khi bạn chỉ muốn chuyển đổi âm thanh và giữ nguyên hình ảnh.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Nên dùng khi bạn chỉ muốn chuyển đổi video và giữ nguyên âm thanh.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video được sao chép nguyên vẹn. Chất lượng, độ phân giải và tốc độ khung hình giữ như bản gốc.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Video được sao chép chỉ có thể bắt đầu tại khung hình chính. Video sẽ bắt đầu tại $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format không thể chứa phụ đề khi video được sao chép. Hãy chọn định dạng khác hoặc xóa phụ đề.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Số video không thể sao chép và sẽ được mã hóa lại: $count';
   }
 }

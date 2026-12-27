@@ -260,11 +260,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → sans perte (fichier très volumineux)\n18 → pratiquement sans perte visuelle\n23 → standard (bon équilibre)\n28 → perte de qualité visible\n51 → qualité la plus basse\n\nRecommandation : 18–28';
+      '18 → pratiquement sans perte visuelle\n23 → standard (bon équilibre)\n28 → perte de qualité visible\n51 → qualité la plus basse\n\nRecommandation : 18–28\n\nH.265 : 28 donne des fichiers beaucoup plus petits, avec une qualité légèrement inférieure à celle de H.264 à 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → sans perte (fichier très volumineux)\n25 → pratiquement sans perte visuelle\n30 → standard (bon équilibre)\n38 → perte de qualité visible\n63 → qualité la plus basse\n\nRecommandation : 25–38\n\nVP9 et AV1 utilisent une échelle de 0 à 63 : le même chiffre correspond à une qualité différente qu’avec H.264/H.265.';
+      '25 → pratiquement sans perte visuelle\n30 → standard (bon équilibre)\n38 → perte de qualité visible\n63 → qualité la plus basse\n\nRecommandation : 25–38\n\nVP9 et AV1 utilisent une échelle de 0 à 63 : le même chiffre correspond à une qualité différente qu’avec H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Résolution';
@@ -877,7 +877,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Le fichier de sous-titres et la plage de découpe ne sont pas enregistrés.';
+      'Le fichier de sous-titres et la zone de découpe ne sont pas enregistrés.';
 
   @override
   String get presetNameTaken => 'Ce nom est déjà utilisé.';
@@ -904,5 +904,43 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Préréglage « $name » enregistré.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Les sous-titres sont incrustés définitivement dans l\'image. Ils sont visibles dans tous les lecteurs et ne peuvent plus être désactivés.\n\nFichiers SRT et ASS pris en charge. La taille du texte, la position et les sous-titres activables sont disponibles en mode Expert.';
+
+  @override
+  String get streamCopyLabel => 'Original (copier)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copier) conserve la piste telle quelle, sans réencodage. C\'est très rapide et sans perte de qualité, mais le fichier ne devient pas plus petit. Les formats incompatibles avec le codec sont désactivés.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Pratique si vous voulez convertir uniquement le son et garder l\'image inchangée.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recommandé si vous voulez convertir uniquement la vidéo et garder le son inchangé.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'La vidéo est copiée sans modification. La qualité, la résolution et la fréquence d\'images restent celles de l\'original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Une vidéo copiée ne peut commencer que sur une image clé. Elle commencera à $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format ne peut pas contenir de sous-titres lorsque la vidéo est copiée. Choisissez un autre format ou supprimez les sous-titres.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Vidéos impossibles à copier qui seront réencodées : $count';
   }
 }

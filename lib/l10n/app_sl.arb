@@ -77,8 +77,8 @@
   "convertButton": "Pretvori",
   "crfLabel": "Kakovost videa (CRF)",
   "crfInfoTitle": "CRF — kakovost videa",
-  "crfInfoContent": "0 → brez izgub (zelo velika datoteka)\n18 → skoraj brez vidnih izgub\n23 → standardno (dobro ravnovesje)\n28 → vidna izguba kakovosti\n51 → najnižja kakovost\n\nPriporočeno: 18–28",
-  "crfInfoContentWideScale": "0 → brez izgub (zelo velika datoteka)\n25 → skoraj brez vidnih izgub\n30 → standardno (dobro ravnovesje)\n38 → vidna izguba kakovosti\n63 → najnižja kakovost\n\nPriporočeno: 25–38\n\nVP9 in AV1 uporabljata lestvico 0–63: ista vrednost pomeni drugačno kakovost kot pri H.264/H.265.",
+  "crfInfoContent": "18 → skoraj brez vidnih izgub\n23 → standardno (dobro ravnovesje)\n28 → vidna izguba kakovosti\n51 → najnižja kakovost\n\nPriporočeno: 18–28\n\nH.265: vrednost 28 ustvari precej manjše datoteke z nekoliko nižjo kakovostjo kot H.264 pri 23.",
+  "crfInfoContentWideScale": "25 → skoraj brez vidnih izgub\n30 → standardno (dobro ravnovesje)\n38 → vidna izguba kakovosti\n63 → najnižja kakovost\n\nPriporočeno: 25–38\n\nVP9 in AV1 uporabljata lestvico 0–63: ista vrednost pomeni drugačno kakovost kot pri H.264/H.265.",
   "resolutionLabel": "Ločljivost",
   "resolutionInfoTitle": "Pogoste ločljivosti",
   "resolutionInfoContent": "3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — Full HD\n1280 ×  720 — HD\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\nNasvet: Pustite eno polje prazno = druga vrednost se izračuna sorazmerno.",
@@ -265,5 +265,14 @@
   "presetRename": "Preimenuj prednastavitev",
   "presetDelete": "Izbriši prednastavitev",
   "presetDeleteContent": "Želite izbrisati prednastavitev »{name}«?",
-  "presetSaved": "Prednastavitev »{name}« je shranjena."
+  "presetSaved": "Prednastavitev »{name}« je shranjena.",
+  "normalSubtitlesInfoContent": "Podnapisi se trajno izrišejo v sliko. Vidni so v vsakem predvajalniku in jih pozneje ni mogoče izklopiti.\n\nPodprte so datoteke SRT in ASS. Velikost besedila, položaj in preklopni podnapisi so na voljo v naprednem načinu.",
+  "streamCopyLabel": "Izvirnik (kopiraj)",
+  "streamCopyInfoContent": "Izvirnik (kopiraj) ohrani stezo takšno, kot je, brez ponovnega kodiranja. To je zelo hitro in brez izgube kakovosti, vendar datoteka tudi ni manjša. Formati, ki ne podpirajo kodeka, so onemogočeni.",
+  "streamCopyVideoUse": "Uporabno, če želite pretvoriti samo zvok, slika pa naj ostane nespremenjena.",
+  "streamCopyAudioUse": "Priporočljivo, če želite pretvoriti samo video, zvok pa naj ostane nespremenjen.",
+  "streamCopyVideoHint": "Videoposnetek se kopira nespremenjen. Kakovost, ločljivost in hitrost sličic ostanejo kot v izvirniku.",
+  "streamCopyStartHint": "Kopirani videoposnetek se lahko začne samo pri ključni sličici. Začel se bo pri {time}.",
+  "streamCopySubtitlesHint": "{format} pri kopiranju videoposnetka ne more vsebovati podnapisov. Izberite drug format ali odstranite podnapise.",
+  "streamCopyBatchHint": "Videoposnetki, ki jih ni mogoče kopirati in bodo znova kodirani: {count}"
 }

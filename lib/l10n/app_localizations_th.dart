@@ -254,11 +254,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → ไม่สูญเสียข้อมูล (ไฟล์ใหญ่มาก)\n18 → แทบไม่สูญเสียคุณภาพ\n23 → มาตรฐาน (สมดุลดี)\n28 → คุณภาพลดลงอย่างเห็นได้ชัด\n51 → คุณภาพต่ำสุด\n\nแนะนำ: 18–28';
+      '18 → แทบไม่สูญเสียคุณภาพ\n23 → มาตรฐาน (สมดุลดี)\n28 → คุณภาพลดลงอย่างเห็นได้ชัด\n51 → คุณภาพต่ำสุด\n\nแนะนำ: 18–28\n\nH.265: ค่า 28 ให้ไฟล์เล็กกว่ามาก แต่คุณภาพต่ำกว่า H.264 ที่ 23 เล็กน้อย';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → ไม่สูญเสียข้อมูล (ไฟล์ใหญ่มาก)\n25 → แทบไม่สูญเสียคุณภาพ\n30 → มาตรฐาน (สมดุลดี)\n38 → คุณภาพลดลงอย่างเห็นได้ชัด\n63 → คุณภาพต่ำสุด\n\nแนะนำ: 25–38\n\nVP9 และ AV1 ใช้สเกล 0–63 ตัวเลขเดียวกันจึงให้คุณภาพต่างจาก H.264/H.265';
+      '25 → แทบไม่สูญเสียคุณภาพ\n30 → มาตรฐาน (สมดุลดี)\n38 → คุณภาพลดลงอย่างเห็นได้ชัด\n63 → คุณภาพต่ำสุด\n\nแนะนำ: 25–38\n\nVP9 และ AV1 ใช้สเกล 0–63 ตัวเลขเดียวกันจึงให้คุณภาพต่างจาก H.264/H.265';
 
   @override
   String get resolutionLabel => 'ความละเอียด';
@@ -864,14 +864,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get presetName => 'ชื่อ';
 
   @override
-  String get presetSaveHint => 'ไฟล์คำบรรยายและช่วงที่ตัดจะไม่ถูกบันทึก';
+  String get presetSaveHint => 'ไฟล์คำบรรยายและช่วงการตัดจะไม่ถูกบันทึก';
 
   @override
   String get presetNameTaken => 'ชื่อนี้ถูกใช้แล้ว';
 
   @override
   String presetOverwriteContent(String name) {
-    return 'มี “$name” อยู่แล้ว ต้องการเขียนทับไหม';
+    return 'มี “$name” อยู่แล้ว ต้องการเขียนทับหรือไม่';
   }
 
   @override
@@ -885,11 +885,49 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String presetDeleteContent(String name) {
-    return 'ลบพรีเซ็ต “$name” ไหม';
+    return 'ลบพรีเซ็ต “$name” หรือไม่';
   }
 
   @override
   String presetSaved(String name) {
     return 'บันทึกพรีเซ็ต “$name” แล้ว';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'คำบรรยายจะถูกฝังลงในภาพอย่างถาวร มองเห็นได้ในทุกเครื่องเล่นและปิดภายหลังไม่ได้\n\nรองรับไฟล์ SRT และ ASS ขนาดข้อความ ตำแหน่ง และคำบรรยายแบบเปิด/ปิดได้มีอยู่ในโหมดขั้นสูง';
+
+  @override
+  String get streamCopyLabel => 'ต้นฉบับ (คัดลอก)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'ต้นฉบับ (คัดลอก) จะเก็บแทร็กไว้ตามเดิมโดยไม่เข้ารหัสใหม่ รวดเร็วมากและไม่เสียคุณภาพ แต่ไฟล์ก็จะไม่เล็กลง รูปแบบที่ไม่รองรับโคเดกจะถูกปิดใช้งาน';
+
+  @override
+  String get streamCopyVideoUse =>
+      'เหมาะเมื่อต้องการแปลงเฉพาะเสียงและคงภาพไว้ตามเดิม';
+
+  @override
+  String get streamCopyAudioUse =>
+      'แนะนำเมื่อต้องการแปลงเฉพาะวิดีโอและคงเสียงไว้ตามเดิม';
+
+  @override
+  String get streamCopyVideoHint =>
+      'วิดีโอจะถูกคัดลอกโดยไม่เปลี่ยนแปลง คุณภาพ ความละเอียด และอัตราเฟรมยังคงเหมือนต้นฉบับ';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'วิดีโอที่คัดลอกเริ่มได้เฉพาะที่คีย์เฟรมเท่านั้น โดยจะเริ่มที่ $time';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format ไม่สามารถใส่คำบรรยายได้เมื่อคัดลอกวิดีโอ โปรดเลือกรูปแบบอื่นหรือลบคำบรรยายออก';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'วิดีโอที่คัดลอกไม่ได้และจะถูกเข้ารหัสใหม่: $count';
   }
 }

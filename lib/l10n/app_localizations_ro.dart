@@ -257,11 +257,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → fără pierderi (fișier foarte mare)\n18 → aproape fără pierderi vizibile\n23 → standard (echilibru bun)\n28 → pierderi vizibile de calitate\n51 → cea mai scăzută calitate\n\nRecomandat: 18–28';
+      '18 → aproape fără pierderi vizibile\n23 → standard (echilibru bun)\n28 → pierderi vizibile de calitate\n51 → cea mai scăzută calitate\n\nRecomandat: 18–28\n\nH.265: 28 produce fișiere mult mai mici, cu o calitate puțin mai scăzută decât H.264 la 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → fără pierderi (fișier foarte mare)\n25 → aproape fără pierderi vizibile\n30 → standard (echilibru bun)\n38 → pierderi vizibile de calitate\n63 → cea mai scăzută calitate\n\nRecomandat: 25–38\n\nVP9 și AV1 folosesc o scară 0–63: aceeași valoare corespunde unei calități diferite față de H.264/H.265.';
+      '25 → aproape fără pierderi vizibile\n30 → standard (echilibru bun)\n38 → pierderi vizibile de calitate\n63 → cea mai scăzută calitate\n\nRecomandat: 25–38\n\nVP9 și AV1 folosesc o scară 0–63: aceeași valoare corespunde unei calități diferite față de H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Rezoluție';
@@ -875,14 +875,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Fișierul de subtitrare și intervalul de tăiere nu se salvează.';
+      'Fișierul de subtitrări și intervalul de decupare nu se salvează.';
 
   @override
   String get presetNameTaken => 'Acest nume este deja folosit.';
 
   @override
   String presetOverwriteContent(String name) {
-    return '„$name” există deja. Îl suprascrii?';
+    return 'Presetarea „$name” există deja. O suprascrii?';
   }
 
   @override
@@ -902,5 +902,43 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Presetarea „$name” a fost salvată.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Subtitrările sunt imprimate permanent în imagine. Sunt vizibile în orice player și nu mai pot fi dezactivate ulterior.\n\nAcceptă fișiere SRT și ASS. Dimensiunea textului, poziția și subtitrările opționale sunt disponibile în modul Expert.';
+
+  @override
+  String get streamCopyLabel => 'Original (copiere)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copiere) păstrează pista așa cum este, fără recodificare. Este foarte rapid și fără pierderi de calitate, dar nici fișierul nu devine mai mic. Formatele care nu acceptă codecul sunt dezactivate.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Util dacă vrei să convertești doar sunetul și să păstrezi imaginea neschimbată.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recomandat dacă vrei să convertești doar videoclipul și să păstrezi sunetul neschimbat.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Videoclipul este copiat fără modificări. Calitatea, rezoluția și rata de cadre rămân ca în original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Un videoclip copiat poate începe doar la un cadru-cheie. Va începe la $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format nu poate conține subtitrări când videoclipul este copiat. Alege alt format sau elimină subtitrările.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videoclipuri care nu pot fi copiate și vor fi recodificate: $count';
   }
 }

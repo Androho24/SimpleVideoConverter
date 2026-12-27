@@ -1,7 +1,11 @@
 // Copyright (C) 2026 Androho Software info@androho.com
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:ffmpeg_kit_flutter_new/ffprobe_kit.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../models/video_metadata.dart';
@@ -180,8 +184,12 @@ class VideoLoader {
     dynamic videoStream;
     try {
       videoStream = streams.firstWhere(
-        (s) => s.getType() == 'video',
-        orElse: () => streams.first,
+        (s) => s.getType() == 'video' && !_isCoverImage(s.getAllProperties()),
+        // Nur ein Coverbild oder gar kein Bild
+        orElse: () => streams.firstWhere(
+          (s) => s.getType() == 'video',
+          orElse: () => streams.first,
+        ),
       );
     } catch (_) {
       videoStream = streams.first;
@@ -206,15 +214,23 @@ class VideoLoader {
         ? rawHeight
         : int.tryParse(rawHeight?.toString() ?? '0') ?? 0;
     final videoProperties = videoStream?.getAllProperties();
-    final rotationDegrees = VideoScaleService.probeRotationDegrees(
+    var rotationDegrees = VideoScaleService.probeRotationDegrees(
       videoProperties,
     );
+    if (rotationDegrees == 0 && encodedWidth > 0) {
+      rotationDegrees = await _firstFrameRotation(source);
+    }
     final (displayWidth, displayHeight) = VideoScaleService.displayDimensions(
       encodedWidth: encodedWidth,
       encodedHeight: encodedHeight,
       rotationDegrees: rotationDegrees,
       displayAspectRatio: videoStream?.getDisplayAspectRatio(),
     );
+
+    final audioBitrate = _parseInt(audioStream?.getBitrate());
+    // MKV, WebM und MPEG-TS nennen oft nur die Bitrate der ganzen Datei.
+    final videoBitrate = _parseInt(videoStream?.getBitrate());
+    final fileBitrate = _parseInt(info?.getBitrate());
 
     final metadata = VideoMetadata(
       durationMs: (durationSec * 1000).toInt(),
@@ -225,7 +241,51 @@ class VideoLoader {
       hdrTransfer: VideoScaleService.hdrTransfer(
         videoProperties?['color_transfer'],
       ),
+      videoCodec: videoProperties?['codec_name']?.toString(),
+      audioCodec: audioStream?.getAllProperties()?['codec_name']?.toString(),
+      videoBitrateBps: videoBitrate > 0
+          ? videoBitrate
+          : max(0, fileBitrate - audioBitrate),
+      audioBitrateBps: audioBitrate,
+      isRotated: rotationDegrees % 360 != 0,
+      startTimeSec: double.tryParse(info?.getStartTime() ?? '') ?? 0,
     );
     return VideoProbe(metadata: metadata);
+  }
+
+  /// Drehung aus dem ersten Bild. Das FFprobe im FFmpegKit für Android lässt
+  /// `side_data_list` bei den Spuren weg, am Bild steht sie (gemessen mit
+  /// FFmpeg 8.1.2, H.264 und HEVC; am PC steht sie an beiden Stellen). Ohne sie
+  /// galten hochkant gefilmte Handyvideos als quer, und der Expertenmodus
+  /// quetschte sie in ein Querformat.
+  static Future<int> _firstFrameRotation(String source) async {
+    try {
+      final session = await FFprobeKit.execute(
+        '-v error -select_streams V:0 -read_intervals %+#1 '
+        '-show_entries frame_side_data=rotation -of json '
+        '${await VideoSource.ffmpegArgument(source)}',
+      );
+      return frameRotation(await session.getOutput() ?? '');
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  @visibleForTesting
+  static int frameRotation(String json) {
+    try {
+      final frames = (jsonDecode(json) as Map)['frames'] as List;
+      return VideoScaleService.probeRotationDegrees(frames.first as Map);
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  static int _parseInt(String? value) => int.tryParse(value ?? '') ?? 0;
+
+  /// Eingebettete Vorschaubilder sind für FFprobe Videospuren.
+  static bool _isCoverImage(Map<dynamic, dynamic>? properties) {
+    final disposition = properties?['disposition'];
+    return disposition is Map && disposition['attached_pic'] == 1;
   }
 }

@@ -83,8 +83,8 @@
    "crfLabel": "Kvalita videa (CRF)",
 
  "crfInfoTitle": "CRF — Kvalita videa",
-   "crfInfoContent": "0 → bezztrátové (velmi velký soubor)\n18 → vizuálně téměř bezztrátové\n23 → standardní (dobrá rovnováha)\n28 → viditelné ztráty kvality\n51 → nejnižší kvalita\n\nDoporučení: 18–28",
-   "crfInfoContentWideScale": "0 → bezztrátové (velmi velký soubor)\n25 → vizuálně téměř bezztrátové\n30 → standardní (dobrá rovnováha)\n38 → viditelné ztráty kvality\n63 → nejnižší kvalita\n\nDoporučení: 25–38\n\nVP9 a AV1 používají škálu 0–63: stejné číslo znamená jinou kvalitu než u H.264/H.265.",
+   "crfInfoContent": "18 → vizuálně téměř bezztrátové\n23 → standardní (dobrá rovnováha)\n28 → viditelné ztráty kvality\n51 → nejnižší kvalita\n\nDoporučení: 18–28\n\nH.265: hodnota 28 dává mnohem menší soubory s o něco nižší kvalitou než H.264 s hodnotou 23.",
+   "crfInfoContentWideScale": "25 → vizuálně téměř bezztrátové\n30 → standardní (dobrá rovnováha)\n38 → viditelné ztráty kvality\n63 → nejnižší kvalita\n\nDoporučení: 25–38\n\nVP9 a AV1 používají škálu 0–63: stejné číslo znamená jinou kvalitu než u H.264/H.265.",
 
  "resolutionLabel": "Rozlišení",
    "resolutionInfoTitle": "Běžná rozlišení",
@@ -292,12 +292,21 @@
   "presetNew": "Nová předvolba",
   "presetSave": "Uložit předvolbu",
   "presetName": "Název",
-  "presetSaveHint": "Soubor s titulky a rozsah střihu se neukládají.",
+  "presetSaveHint": "Soubor s titulky a oblast oříznutí se neukládají.",
   "presetNameTaken": "Tento název se už používá.",
   "presetOverwriteContent": "„{name}“ už existuje. Přepsat?",
   "presetOverwrite": "Přepsat",
   "presetRename": "Přejmenovat předvolbu",
   "presetDelete": "Smazat předvolbu",
   "presetDeleteContent": "Smazat předvolbu „{name}“?",
-  "presetSaved": "Předvolba „{name}“ byla uložena."
+  "presetSaved": "Předvolba „{name}“ byla uložena.",
+  "normalSubtitlesInfoContent": "Titulky se natrvalo vykreslí do obrazu. Jsou vidět v každém přehrávači a později je nelze vypnout.\n\nPodporuje soubory SRT a ASS. Velikost textu, pozici a volitelné titulky najdete v režimu pro pokročilé.",
+  "streamCopyLabel": "Originál (kopírovat)",
+  "streamCopyInfoContent": "Originál (kopírovat) zachová stopu beze změny a bez nového kódování. Je to velmi rychlé a bez ztráty kvality, soubor se ale ani nezmenší. Formáty, které kodek nepodporují, jsou zakázány.",
+  "streamCopyVideoUse": "Hodí se, když chcete převést jen zvuk a obraz má zůstat beze změny.",
+  "streamCopyAudioUse": "Doporučeno, když chcete převést jen video a zvuk má zůstat beze změny.",
+  "streamCopyVideoHint": "Video se zkopíruje beze změny. Kvalita, rozlišení a snímková frekvence zůstanou jako v originálu.",
+  "streamCopyStartHint": "Zkopírované video může začínat jen na klíčovém snímku. Začne v čase {time}.",
+  "streamCopySubtitlesHint": "{format} nemůže při kopírování videa obsahovat titulky. Zvolte jiný formát nebo titulky odeberte.",
+  "streamCopyBatchHint": "Videa, která nelze zkopírovat a budou znovu zakódována: {count}"
 }

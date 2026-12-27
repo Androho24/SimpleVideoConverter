@@ -82,8 +82,8 @@
   "crfLabel": "Qualidade do vídeo (CRF)",
 
 "crfInfoTitle": "CRF — Qualidade do vídeo",
-  "crfInfoContent": "0 → sem perdas (arquivo muito grande)\n18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas visíveis de qualidade\n51 → qualidade mais baixa\n\nRecomendação: 18–28",
-  "crfInfoContentWideScale": "0 → sem perdas (arquivo muito grande)\n25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas visíveis de qualidade\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.",
+  "crfInfoContent": "18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas visíveis de qualidade\n51 → qualidade mais baixa\n\nRecomendação: 18–28\n\nH.265: 28 gera arquivos muito menores com qualidade um pouco inferior à do H.264 em 23.",
+  "crfInfoContentWideScale": "25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas visíveis de qualidade\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.",
 
 "resolutionLabel": "Resolução",
   "resolutionInfoTitle": "Resoluções comuns",
@@ -289,12 +289,21 @@
   "presetNew": "Nova predefinição",
   "presetSave": "Salvar predefinição",
   "presetName": "Nome",
-  "presetSaveHint": "O arquivo de legendas e o intervalo de corte não são salvos.",
+  "presetSaveHint": "O arquivo de legendas e a área de corte não são salvos.",
   "presetNameTaken": "Este nome já está em uso.",
   "presetOverwriteContent": "“{name}” já existe. Substituir?",
   "presetOverwrite": "Substituir",
   "presetRename": "Renomear predefinição",
   "presetDelete": "Excluir predefinição",
   "presetDeleteContent": "Excluir a predefinição “{name}”?",
-  "presetSaved": "Predefinição “{name}” salva."
+  "presetSaved": "Predefinição “{name}” salva.",
+  "normalSubtitlesInfoContent": "As legendas são gravadas permanentemente na imagem. Elas aparecem em qualquer player e não podem ser desativadas depois.\n\nCompatível com arquivos SRT e ASS. O tamanho do texto, a posição e as legendas ativáveis estão disponíveis no modo Avançado.",
+  "streamCopyLabel": "Original (copiar)",
+  "streamCopyInfoContent": "Original (copiar) mantém a faixa como está, sem recodificar. É muito rápido e sem perda de qualidade, mas o arquivo também não fica menor. Os formatos que não aceitam o codec ficam desativados.",
+  "streamCopyVideoUse": "Útil se você quiser converter apenas o som e manter a imagem inalterada.",
+  "streamCopyAudioUse": "Recomendado se você quiser converter apenas o vídeo e manter o som inalterado.",
+  "streamCopyVideoHint": "O vídeo é copiado sem alterações. A qualidade, a resolução e a taxa de quadros continuam como no original.",
+  "streamCopyStartHint": "Um vídeo copiado só pode começar em um quadro-chave. Ele vai começar em {time}.",
+  "streamCopySubtitlesHint": "{format} não aceita legendas quando o vídeo é copiado. Escolha outro formato ou remova as legendas.",
+  "streamCopyBatchHint": "Vídeos que não podem ser copiados e serão recodificados: {count}"
 }

@@ -46,6 +46,8 @@ const _everything = ExpertSettings(
   container: 'mkv',
   audioOnly: true,
   hardwareEncoder: true,
+  copyVideo: true,
+  copyAudio: true,
   subtitleMode: SubtitleMode.track,
   subtitleTextSize: SubtitleTextSize.large,
   subtitlePosition: SubtitlePosition.top,
@@ -145,7 +147,10 @@ void main() {
         'H.265 · MKV · 1080p',
       );
       expect(ExpertPreset.suggestName(const ExpertSettings()), 'H.264 · MP4');
-      expect(ExpertPreset.suggestName(_everything), 'Opus · 192 kbps');
+      expect(
+        ExpertPreset.suggestName(_everything.copyWith(copyAudio: false)),
+        'Opus · 192 kbps',
+      );
     });
   });
 

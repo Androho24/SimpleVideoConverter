@@ -85,8 +85,8 @@
   "crfLabel": "Kualitas Video (CRF)",
 
   "crfInfoTitle": "CRF — Kualitas Video",
-  "crfInfoContent": "0 → tanpa kehilangan kualitas (file sangat besar)\n18 → hampir tanpa kehilangan kualitas secara visual\n23 → Standar (keseimbangan yang baik)\n28 → penurunan kualitas yang terlihat\n51 → kualitas terendah\n\nRekomendasi: 18–28",
-  "crfInfoContentWideScale": "0 → tanpa kehilangan kualitas (file sangat besar)\n25 → hampir tanpa kehilangan kualitas secara visual\n30 → Standar (keseimbangan yang baik)\n38 → penurunan kualitas yang terlihat\n63 → kualitas terendah\n\nRekomendasi: 25–38\n\nVP9 dan AV1 memakai skala 0–63: angka yang sama berarti kualitas berbeda dibandingkan H.264/H.265.",
+  "crfInfoContent": "18 → hampir tanpa kehilangan kualitas secara visual\n23 → Standar (keseimbangan yang baik)\n28 → penurunan kualitas yang terlihat\n51 → kualitas terendah\n\nRekomendasi: 18–28\n\nH.265: 28 menghasilkan file jauh lebih kecil dengan kualitas sedikit lebih rendah daripada H.264 pada 23.",
+  "crfInfoContentWideScale": "25 → hampir tanpa kehilangan kualitas secara visual\n30 → Standar (keseimbangan yang baik)\n38 → penurunan kualitas yang terlihat\n63 → kualitas terendah\n\nRekomendasi: 25–38\n\nVP9 dan AV1 memakai skala 0–63: angka yang sama berarti kualitas berbeda dibandingkan H.264/H.265.",
 
   "resolutionLabel": "Resolusi",
   "resolutionInfoTitle": "Resolusi Umum",
@@ -291,12 +291,21 @@
   "presetNew": "Preset baru",
   "presetSave": "Simpan preset",
   "presetName": "Nama",
-  "presetSaveHint": "File subtitle dan rentang potong tidak disimpan.",
+  "presetSaveHint": "File subtitle dan area pemotongan tidak disimpan.",
   "presetNameTaken": "Nama ini sudah digunakan.",
   "presetOverwriteContent": "“{name}” sudah ada. Timpa?",
   "presetOverwrite": "Timpa",
   "presetRename": "Ganti nama preset",
   "presetDelete": "Hapus preset",
   "presetDeleteContent": "Hapus preset “{name}”?",
-  "presetSaved": "Preset “{name}” disimpan."
+  "presetSaved": "Preset “{name}” disimpan.",
+  "normalSubtitlesInfoContent": "Subtitle digambar secara permanen ke dalam gambar. Subtitle terlihat di setiap pemutar dan tidak dapat dimatikan nanti.\n\nMendukung file SRT dan ASS. Ukuran teks, posisi, dan subtitle yang dapat diaktifkan atau dinonaktifkan tersedia di Mode Ahli.",
+  "streamCopyLabel": "Asli (salin)",
+  "streamCopyInfoContent": "Asli (salin) mempertahankan trek apa adanya tanpa encoding ulang. Prosesnya sangat cepat dan tanpa penurunan kualitas, tetapi ukuran file juga tidak mengecil. Format yang tidak mendukung codec dinonaktifkan.",
+  "streamCopyVideoUse": "Berguna jika Anda hanya ingin mengonversi suara dan membiarkan gambar tetap sama.",
+  "streamCopyAudioUse": "Disarankan jika Anda hanya ingin mengonversi video dan membiarkan suara tetap sama.",
+  "streamCopyVideoHint": "Video disalin tanpa perubahan. Kualitas, resolusi, dan frame rate tetap seperti aslinya.",
+  "streamCopyStartHint": "Video yang disalin hanya bisa dimulai pada keyframe. Video akan dimulai pada {time}.",
+  "streamCopySubtitlesHint": "{format} tidak bisa memuat subtitle saat video disalin. Pilih format lain atau hapus subtitle.",
+  "streamCopyBatchHint": "Video yang tidak bisa disalin dan akan di-encode ulang: {count}"
 }

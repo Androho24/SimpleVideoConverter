@@ -257,11 +257,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → brez izgub (zelo velika datoteka)\n18 → skoraj brez vidnih izgub\n23 → standardno (dobro ravnovesje)\n28 → vidna izguba kakovosti\n51 → najnižja kakovost\n\nPriporočeno: 18–28';
+      '18 → skoraj brez vidnih izgub\n23 → standardno (dobro ravnovesje)\n28 → vidna izguba kakovosti\n51 → najnižja kakovost\n\nPriporočeno: 18–28\n\nH.265: vrednost 28 ustvari precej manjše datoteke z nekoliko nižjo kakovostjo kot H.264 pri 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → brez izgub (zelo velika datoteka)\n25 → skoraj brez vidnih izgub\n30 → standardno (dobro ravnovesje)\n38 → vidna izguba kakovosti\n63 → najnižja kakovost\n\nPriporočeno: 25–38\n\nVP9 in AV1 uporabljata lestvico 0–63: ista vrednost pomeni drugačno kakovost kot pri H.264/H.265.';
+      '25 → skoraj brez vidnih izgub\n30 → standardno (dobro ravnovesje)\n38 → vidna izguba kakovosti\n63 → najnižja kakovost\n\nPriporočeno: 25–38\n\nVP9 in AV1 uporabljata lestvico 0–63: ista vrednost pomeni drugačno kakovost kot pri H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Ločljivost';
@@ -902,5 +902,43 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Prednastavitev »$name« je shranjena.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Podnapisi se trajno izrišejo v sliko. Vidni so v vsakem predvajalniku in jih pozneje ni mogoče izklopiti.\n\nPodprte so datoteke SRT in ASS. Velikost besedila, položaj in preklopni podnapisi so na voljo v naprednem načinu.';
+
+  @override
+  String get streamCopyLabel => 'Izvirnik (kopiraj)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Izvirnik (kopiraj) ohrani stezo takšno, kot je, brez ponovnega kodiranja. To je zelo hitro in brez izgube kakovosti, vendar datoteka tudi ni manjša. Formati, ki ne podpirajo kodeka, so onemogočeni.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Uporabno, če želite pretvoriti samo zvok, slika pa naj ostane nespremenjena.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Priporočljivo, če želite pretvoriti samo video, zvok pa naj ostane nespremenjen.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Videoposnetek se kopira nespremenjen. Kakovost, ločljivost in hitrost sličic ostanejo kot v izvirniku.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Kopirani videoposnetek se lahko začne samo pri ključni sličici. Začel se bo pri $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format pri kopiranju videoposnetka ne more vsebovati podnapisov. Izberite drug format ali odstranite podnapise.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videoposnetki, ki jih ni mogoče kopirati in bodo znova kodirani: $count';
   }
 }

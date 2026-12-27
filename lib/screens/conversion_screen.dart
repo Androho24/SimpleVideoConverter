@@ -16,6 +16,7 @@ import 'package:gal/gal.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import '../l10n/app_localizations.dart';
+import '../services/conversion_job_builder.dart';
 import '../services/conversion_service_manager.dart';
 import '../services/ffmpeg_log.dart';
 import '../services/gallery_service.dart';
@@ -43,6 +44,9 @@ class ConversionScreen extends StatefulWidget {
 
   /// Länge der Ausgabe, beim Trimmen also des Ausschnitts.
   final double totalDurationMs;
+
+  /// Größenschätzung von vor dem Start, 0 wenn unbekannt.
+  final int estimatedSizeBytes;
   final String defaultFileName;
 
   const ConversionScreen({
@@ -53,6 +57,7 @@ class ConversionScreen extends StatefulWidget {
     this.onOriginalTrashed,
     required this.outputPath,
     required this.totalDurationMs,
+    this.estimatedSizeBytes = 0,
     required this.defaultFileName,
   });
 
@@ -88,11 +93,9 @@ class _ConversionScreenState extends State<ConversionScreen>
   bool _originalTrashed = false;
   late String _currentOutputPath;
 
-  static const _audioExtensions = {'mp3', 'm4a', 'opus', 'aac', 'ogg'};
-
   bool get _isAudioOutput {
     final ext = widget.defaultFileName.split('.').last.toLowerCase();
-    return _audioExtensions.contains(ext);
+    return ConversionJob.audioExtensions.contains(ext);
   }
 
   @override
@@ -176,14 +179,19 @@ class _ConversionScreenState extends State<ConversionScreen>
 
     // Ausgabegröße, solange sie wächst mit hochgerechneter Endgröße. Die
     // Schätzung vor dem Start kann den Inhalt nicht kennen, die Hochrechnung
-    // aus der laufenden Datei schon.
-    if (_outputSizeBytes > 0) {
-      final projected = _isDone
-          ? null
-          : OutputSizeEstimator.projectedFinalBytes(
-              currentBytes: _outputSizeBytes,
-              progress: _progress,
-            );
+    // aus der laufenden Datei schon. Bis die belastbar ist, steht nur die
+    // Schätzung da: Die gemeldete Größe wäre am Anfang fast 0.
+    final projected = _isDone
+        ? null
+        : OutputSizeEstimator.projectedFinalBytes(
+            currentBytes: _outputSizeBytes,
+            progress: _progress,
+          );
+    if (!_isDone &&
+        projected == null &&
+        widget.estimatedSizeBytes > _outputSizeBytes) {
+      parts.add('~${_formatBytes(widget.estimatedSizeBytes)}');
+    } else if (_outputSizeBytes > 0) {
       parts.add(
         projected == null || projected <= _outputSizeBytes
             ? _formatBytes(_outputSizeBytes)

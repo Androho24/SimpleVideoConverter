@@ -258,11 +258,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → bezstratne (bardzo duży plik)\n18 → wizualnie niemal bezstratne\n23 → standardowe (dobra równowaga)\n28 → widoczna utrata jakości\n51 → najniższa jakość\n\nZalecenie: 18–28';
+      '18 → wizualnie niemal bezstratne\n23 → standardowe (dobra równowaga)\n28 → widoczna utrata jakości\n51 → najniższa jakość\n\nZalecenie: 18–28\n\nH.265: wartość 28 daje znacznie mniejsze pliki przy nieco niższej jakości niż H.264 z wartością 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → bezstratne (bardzo duży plik)\n25 → wizualnie niemal bezstratne\n30 → standardowe (dobra równowaga)\n38 → widoczna utrata jakości\n63 → najniższa jakość\n\nZalecenie: 25–38\n\nVP9 i AV1 używają skali 0–63: ta sama liczba oznacza inną jakość niż przy H.264/H.265.';
+      '25 → wizualnie niemal bezstratne\n30 → standardowe (dobra równowaga)\n38 → widoczna utrata jakości\n63 → najniższa jakość\n\nZalecenie: 25–38\n\nVP9 i AV1 używają skali 0–63: ta sama liczba oznacza inną jakość niż przy H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Rozdzielczość';
@@ -866,14 +866,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get presetNew => 'Nowy zestaw ustawień';
 
   @override
-  String get presetSave => 'Zapisz ustawienia';
+  String get presetSave => 'Zapisz zestaw ustawień';
 
   @override
   String get presetName => 'Nazwa';
 
   @override
   String get presetSaveHint =>
-      'Plik napisów i zakres przycinania nie są zapisywane.';
+      'Plik napisów i obszar przycinania nie są zapisywane.';
 
   @override
   String get presetNameTaken => 'Ta nazwa jest już używana.';
@@ -900,5 +900,43 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Zapisano zestaw „$name”.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Napisy są na stałe nanoszone na obraz. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć.\n\nObsługuje pliki SRT i ASS. Rozmiar tekstu, pozycja i napisy opcjonalne są dostępne w trybie eksperckim.';
+
+  @override
+  String get streamCopyLabel => 'Oryginał (kopiuj)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Oryginał (kopiuj) zachowuje ścieżkę bez zmian i bez ponownego kodowania. Działa bardzo szybko i bez utraty jakości, ale plik nie staje się mniejszy. Formaty, które nie obsługują kodeka, są wyłączone.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Przydatne, gdy chcesz przekonwertować tylko dźwięk, a obraz pozostawić bez zmian.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Zalecane, gdy chcesz przekonwertować tylko wideo, a dźwięk pozostawić bez zmian.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Wideo jest kopiowane bez zmian. Jakość, rozdzielczość i liczba klatek na sekundę pozostają jak w oryginale.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Skopiowane wideo może zaczynać się tylko od klatki kluczowej. Rozpocznie się od $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format nie może zawierać napisów, gdy wideo jest kopiowane. Wybierz inny format lub usuń napisy.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Filmy, których nie można skopiować i które zostaną ponownie zakodowane: $count';
   }
 }

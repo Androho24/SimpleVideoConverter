@@ -6,6 +6,7 @@ import 'dart:math';
 import '../models/expert_settings.dart';
 import '../models/quality_option.dart';
 import '../models/video_metadata.dart';
+import 'stream_copy.dart';
 import 'video_quality_scale.dart';
 import 'video_scale_service.dart';
 
@@ -83,11 +84,22 @@ class OutputSizeEstimator {
     required VideoMetadata metadata,
     required ExpertSettings settings,
   }) {
+    settings = StreamCopy.resolve(settings, metadata);
+    final audioBitrateKbps = settings.copyAudio
+        ? _sourceAudioKbps(metadata)
+        : settings.audioBitrate;
     if (settings.audioOnly) {
       return _megabytesFromBitrates(
         durationSeconds: durationSeconds,
         videoBitrateBps: 0,
-        audioBitrateKbps: settings.audioBitrate,
+        audioBitrateKbps: audioBitrateKbps,
+      );
+    }
+    if (settings.copyVideo) {
+      return _megabytesFromBitrates(
+        durationSeconds: durationSeconds,
+        videoBitrateBps: metadata.videoBitrateBps.toDouble(),
+        audioBitrateKbps: audioBitrateKbps,
       );
     }
 
@@ -106,9 +118,13 @@ class OutputSizeEstimator {
     return _megabytesFromBitrates(
       durationSeconds: durationSeconds,
       videoBitrateBps: videoBitrateBps,
-      audioBitrateKbps: settings.audioBitrate,
+      audioBitrateKbps: audioBitrateKbps,
     );
   }
+
+  /// MKV und WebM nennen oft keine Bitrate je Spur.
+  static int _sourceAudioKbps(VideoMetadata metadata) =>
+      metadata.audioBitrateBps > 0 ? metadata.audioBitrateBps ~/ 1000 : 128;
 
   static (int, int) expertOutputDimensions(
     VideoMetadata metadata,
@@ -182,19 +198,26 @@ class OutputSizeEstimator {
   }
 
   /// Hochrechnung der Endgröße während der Konvertierung aus der bisherigen
-  /// Ausgabe und dem Fortschritt 0.0–1.0. Null, solange zu wenig encodiert ist:
-  /// Am Anfang hält der Encoder Frames im Lookahead zurück, die Datei hinkt
-  /// dann dem Fortschritt hinterher.
+  /// Ausgabe und dem Fortschritt 0.0–1.0. Null, solange zu wenig geschrieben
+  /// ist: FFmpeg schreibt in Blöcken von [_writeBlockBytes] und meldet davor
+  /// fast 0 Byte (gemessen 2026-12-27; bei H.265 CRF 28 noch bei 11 %
+  /// Fortschritt). Der Aufrufer zeigt so lange die Schätzung von vor dem Start.
   static int? projectedFinalBytes({
     required int currentBytes,
     required double progress,
   }) {
-    if (currentBytes <= 0 || progress < _minProjectionProgress) return null;
+    if (currentBytes <= 0) return null;
     if (progress >= 1.0) return currentBytes;
-    return (currentBytes / progress).round();
+    if (progress < _minProjectionProgress ||
+        currentBytes < 2 * _writeBlockBytes) {
+      return null;
+    }
+    // Im Mittel wartet noch ein halber Block im Puffer.
+    return ((currentBytes + _writeBlockBytes / 2) / progress).round();
   }
 
   static const _minProjectionProgress = 0.05;
+  static const _writeBlockBytes = 256 * 1024;
 
   static double _megabytesFromBitrates({
     required double durationSeconds,

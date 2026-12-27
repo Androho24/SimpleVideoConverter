@@ -43,6 +43,11 @@ class ExpertSettings {
   /// `FfmpegCodecOptions.usesHardwareEncoder`.
   final bool hardwareEncoder;
 
+  /// Spur ohne Neukodierung übernehmen („Original (kopieren)“). [videoCodec]
+  /// und [audioCodec] bleiben daneben stehen, siehe `StreamCopy`.
+  final bool copyVideo;
+  final bool copyAudio;
+
   /// Gewählte Untertiteldatei, null = keine Untertitel (Standard).
   final BurnInSubtitle? burnInSubtitle;
 
@@ -52,10 +57,20 @@ class ExpertSettings {
 
   /// AVI und MPEG-TS können keine Textspur tragen, dort gilt immer „fest“. Die
   /// Wahl selbst bleibt stehen und greift wieder, sobald das Format es erlaubt.
-  SubtitleMode get effectiveSubtitleMode =>
-      MediaFormatCompatibility.supportsSubtitleTrack(container)
+  /// In ein kopiertes Bild lässt sich umgekehrt nichts einbrennen.
+  SubtitleMode get effectiveSubtitleMode => copyVideo
+      ? SubtitleMode.track
+      : MediaFormatCompatibility.supportsSubtitleTrack(container)
       ? subtitleMode
       : SubtitleMode.burnIn;
+
+  /// Untertitel und Kopieren schließen sich in AVI und MPEG-TS aus: Als Spur
+  /// passen sie nicht hinein, einbrennen geht nicht.
+  bool get subtitleBlockedByCopy =>
+      copyVideo &&
+      !audioOnly &&
+      burnInSubtitle != null &&
+      !MediaFormatCompatibility.supportsSubtitleTrack(container);
 
   /// Darstellung für SRT-Dateien. Bleibt beim Wechsel der Datei erhalten.
   final SubtitleTextSize subtitleTextSize;
@@ -79,6 +94,8 @@ class ExpertSettings {
     this.container = 'mp4',
     this.audioOnly = false,
     this.hardwareEncoder = false,
+    this.copyVideo = false,
+    this.copyAudio = false,
     this.burnInSubtitle,
     this.subtitleMode = SubtitleMode.burnIn,
     this.subtitleTextSize = SubtitleTextSize.medium,
@@ -103,6 +120,8 @@ class ExpertSettings {
     String? container,
     bool? audioOnly,
     bool? hardwareEncoder,
+    bool? copyVideo,
+    bool? copyAudio,
     BurnInSubtitle? burnInSubtitle,
     bool clearBurnInSubtitle = false,
     SubtitleMode? subtitleMode,
@@ -127,6 +146,8 @@ class ExpertSettings {
       container: container ?? this.container,
       audioOnly: audioOnly ?? this.audioOnly,
       hardwareEncoder: hardwareEncoder ?? this.hardwareEncoder,
+      copyVideo: copyVideo ?? this.copyVideo,
+      copyAudio: copyAudio ?? this.copyAudio,
       burnInSubtitle: clearBurnInSubtitle
           ? null
           : burnInSubtitle ?? this.burnInSubtitle,

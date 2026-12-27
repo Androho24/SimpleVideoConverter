@@ -257,11 +257,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → tapsfri (svært stor fil)\n18 → nesten uten synlig kvalitetstap\n23 → standard (god balanse)\n28 → synlig kvalitetstap\n51 → laveste kvalitet\n\nAnbefalt: 18–28';
+      '18 → nesten uten synlig kvalitetstap\n23 → standard (god balanse)\n28 → synlig kvalitetstap\n51 → laveste kvalitet\n\nAnbefalt: 18–28\n\nH.265: 28 gir mye mindre filer med litt lavere kvalitet enn H.264 ved 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → tapsfri (svært stor fil)\n25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala fra 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.';
+      '25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala fra 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Oppløsning';
@@ -900,5 +900,43 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Forhåndsinnstillingen «$name» er lagret.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Undertekstene tegnes permanent inn i bildet. De vises i alle avspillere og kan ikke slås av senere.\n\nStøtter SRT- og ASS-filer. Tekststørrelse, plassering og undertekster som kan slås av og på, finnes i Ekspertmodus.';
+
+  @override
+  String get streamCopyLabel => 'Original (kopier)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (kopier) beholder sporet som det er, uten ny koding. Det går svært raskt og uten kvalitetstap, men filen blir heller ikke mindre. Formater som ikke støtter kodeken, er deaktivert.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Nyttig hvis bare lyden skal konverteres og bildet skal være uendret.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Anbefales hvis bare videoen skal konverteres og lyden skal være uendret.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Videoen kopieres uendret. Kvalitet, oppløsning og bildefrekvens forblir som i originalen.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'En kopiert video kan bare starte ved et nøkkelbilde. Den starter ved $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format kan ikke inneholde undertekster når videoen kopieres. Velg et annet format eller fjern undertekstene.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videoer som ikke kan kopieres og vil bli kodet på nytt: $count';
   }
 }

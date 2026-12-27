@@ -77,8 +77,8 @@
   "convertButton": "Muunna",
   "crfLabel": "Videon laatu (CRF)",
   "crfInfoTitle": "CRF — Videon laatu",
-  "crfInfoContent": "0 → häviötön (erittäin suuri tiedosto)\n18 → silmämääräisesti lähes häviötön\n23 → vakio (hyvä tasapaino)\n28 → näkyvää laadun heikkenemistä\n51 → heikoin laatu\n\nSuositus: 18–28",
-  "crfInfoContentWideScale": "0 → häviötön (erittäin suuri tiedosto)\n25 → silmämääräisesti lähes häviötön\n30 → vakio (hyvä tasapaino)\n38 → näkyvää laadun heikkenemistä\n63 → heikoin laatu\n\nSuositus: 25–38\n\nVP9 ja AV1 käyttävät asteikkoa 0–63: sama arvo vastaa eri laatua kuin H.264/H.265-koodekeilla.",
+  "crfInfoContent": "18 → silmämääräisesti lähes häviötön\n23 → vakio (hyvä tasapaino)\n28 → näkyvää laadun heikkenemistä\n51 → heikoin laatu\n\nSuositus: 18–28\n\nH.265: arvo 28 tuottaa paljon pienempiä tiedostoja hieman heikommalla laadulla kuin H.264 arvolla 23.",
+  "crfInfoContentWideScale": "25 → silmämääräisesti lähes häviötön\n30 → vakio (hyvä tasapaino)\n38 → näkyvää laadun heikkenemistä\n63 → heikoin laatu\n\nSuositus: 25–38\n\nVP9 ja AV1 käyttävät asteikkoa 0–63: sama arvo vastaa eri laatua kuin H.264/H.265-koodekeilla.",
   "resolutionLabel": "Tarkkuus",
   "resolutionInfoTitle": "Yleiset tarkkuudet",
   "resolutionInfoContent": "3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — Full HD\n1280 ×  720 — HD\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\nVinkki: Jätä toinen kenttä tyhjäksi = sen arvo lasketaan kuvasuhteen mukaan.",
@@ -265,5 +265,14 @@
   "presetRename": "Nimeä esiasetus uudelleen",
   "presetDelete": "Poista esiasetus",
   "presetDeleteContent": "Poistetaanko esiasetus ”{name}”?",
-  "presetSaved": "Esiasetus ”{name}” tallennettu."
+  "presetSaved": "Esiasetus ”{name}” tallennettu.",
+  "normalSubtitlesInfoContent": "Tekstitykset piirretään pysyvästi kuvaan. Ne näkyvät kaikissa soittimissa, eikä niitä voi myöhemmin poistaa käytöstä.\n\nTukee SRT- ja ASS-tiedostoja. Tekstin koko, sijainti ja valittavat tekstitykset ovat asiantuntijatilassa.",
+  "streamCopyLabel": "Alkuperäinen (kopioi)",
+  "streamCopyInfoContent": "Alkuperäinen (kopioi) säilyttää raidan sellaisenaan ilman uudelleenkoodausta. Se on erittäin nopeaa eikä laatu heikkene, mutta tiedosto ei myöskään pienene. Muodot, jotka eivät tue koodekkia, ovat poissa käytöstä.",
+  "streamCopyVideoUse": "Kätevä, kun haluat muuntaa vain äänen ja pitää kuvan ennallaan.",
+  "streamCopyAudioUse": "Suositellaan, kun haluat muuntaa vain videon ja pitää äänen ennallaan.",
+  "streamCopyVideoHint": "Video kopioidaan muuttamattomana. Laatu, tarkkuus ja kuvanopeus säilyvät alkuperäisinä.",
+  "streamCopyStartHint": "Kopioitu video voi alkaa vain avainkuvasta. Se alkaa kohdasta {time}.",
+  "streamCopySubtitlesHint": "{format} ei voi sisältää tekstityksiä, kun video kopioidaan. Valitse toinen muoto tai poista tekstitykset.",
+  "streamCopyBatchHint": "Videot, joita ei voi kopioida ja jotka koodataan uudelleen: {count}"
 }

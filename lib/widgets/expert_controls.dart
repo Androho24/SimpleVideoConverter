@@ -9,10 +9,12 @@ import '../l10n/app_localizations.dart';
 import '../models/burn_in_subtitle.dart';
 import '../models/expert_settings.dart';
 import '../models/video_metadata.dart';
+import '../services/batch_planner.dart';
 import '../services/conversion_job_builder.dart';
 import '../services/ffmpeg_codec_options.dart';
 import '../services/media_format_compatibility.dart';
 import '../services/output_size_estimator.dart';
+import '../services/stream_copy.dart';
 import '../services/video_quality_scale.dart';
 import '../services/video_scale_service.dart';
 import 'target_bitrate_dialog.dart';
@@ -305,7 +307,7 @@ class _ExpertControlsState extends State<ExpertControls> {
       DropdownMenu<int>(
         key: ValueKey('expert_resolution_preset_${s.resolutionPreset}'),
         expandedInsets: EdgeInsets.zero,
-        enabled: !widget.isConverting && widget.metadata != null,
+        enabled: !_videoLocked && widget.metadata != null,
         requestFocusOnTap: false,
         initialSelection: s.resolutionPreset,
         label: Text(l.resolutionPresetLabel),
@@ -338,7 +340,7 @@ class _ExpertControlsState extends State<ExpertControls> {
       DropdownMenu<String>(
         key: ValueKey('expert_aspect_ratio_${s.aspectRatio}'),
         expandedInsets: EdgeInsets.zero,
-        enabled: !widget.isConverting && widget.metadata != null,
+        enabled: !_videoLocked && widget.metadata != null,
         requestFocusOnTap: false,
         initialSelection: s.aspectRatio,
         label: Text(l.aspectRatioLabel),
@@ -399,9 +401,7 @@ class _ExpertControlsState extends State<ExpertControls> {
       width: 40,
       child: IconButton(
         icon: Icon(_aspectLocked ? Icons.link : Icons.link_off, size: 20),
-        onPressed: (meta != null && !widget.isConverting)
-            ? _toggleAspectLock
-            : null,
+        onPressed: (meta != null && !_videoLocked) ? _toggleAspectLock : null,
         tooltip: _aspectLocked ? l.aspectLocked : l.aspectUnlocked,
         padding: EdgeInsets.zero,
       ),
@@ -447,14 +447,28 @@ class _ExpertControlsState extends State<ExpertControls> {
     ];
   }
 
-  ExpertSettings _withCompatibleContainer(ExpertSettings settings) {
-    final container = MediaFormatCompatibility.preferredContainer(
-      videoCodec: settings.videoCodec,
-      audioCodec: settings.audioCodec,
-      currentContainer: settings.container,
-    );
-    return settings.copyWith(container: container);
-  }
+  /// Die Videos, deren Spuren kopiert würden.
+  List<VideoMetadata> get _sources => widget.batchMetadata.isNotEmpty
+      ? widget.batchMetadata
+      : [?widget.metadata];
+
+  /// Beim Kopieren gibt es an der Spur nichts einzustellen. Die Felder bleiben
+  /// gesperrt stehen, statt zu verschwinden: Die Codec-Auswahl liegt weiter
+  /// unten und würde beim Antippen sonst nach oben wegspringen.
+  bool get _videoLocked => widget.isConverting || widget.settings.copyVideo;
+  bool get _audioLocked => widget.isConverting || widget.settings.copyAudio;
+
+  bool _canCopyVideo(ExpertSettings s) =>
+      s.copyVideo ||
+      (_sources.isNotEmpty &&
+          StreamCopy.fit(s.copyWith(copyVideo: true), _sources).copyVideo);
+
+  /// Kopiert das Video schon, zählt auch, ob beide in ein Format passen.
+  bool _canCopyAudio(ExpertSettings s) =>
+      s.copyAudio ||
+      (s.audioBitrate != 0 &&
+          _sources.isNotEmpty &&
+          StreamCopy.fit(s.copyWith(copyAudio: true), _sources).copyAudio);
 
   /// Der Hardware-Schalter gehört zu H.265. Wechselt der Codec, fällt er weg,
   /// damit er bei einer späteren Rückkehr zu H.265 nicht unbemerkt noch an ist.
@@ -465,7 +479,7 @@ class _ExpertControlsState extends State<ExpertControls> {
 
   void _emitCodecChange(ExpertSettings updated) {
     final compatible = _withValidHardwareEncoder(
-      _withCompatibleContainer(updated),
+      StreamCopy.fit(updated, _sources),
     );
     widget.onChanged(compatible);
     if (!updated.audioOnly &&
@@ -484,6 +498,9 @@ class _ExpertControlsState extends State<ExpertControls> {
         );
     }
   }
+
+  int _reencodedCount(ExpertSettings s) =>
+      BatchPlanner.reencodedCount(widget.batchMetadata, s);
 
   String _videoCodecLabel(AppLocalizations l, String codec) => switch (codec) {
     MediaFormatCompatibility.videoCodecXvid => l.xvidLegacyLabel,
@@ -533,24 +550,28 @@ class _ExpertControlsState extends State<ExpertControls> {
     required bool enabled,
     required VoidCallback onSelected,
     bool muted = false,
-  }) => ChoiceChip(
-    key: key,
-    label: Text(label),
-    selected: selected,
-    onSelected: enabled ? (_) => onSelected() : null,
-    labelStyle: muted
-        ? TextStyle(color: Theme.of(context).disabledColor)
-        : null,
-    backgroundColor: muted
-        ? Theme.of(context).disabledColor.withAlpha(20)
-        : null,
-    side: muted
-        ? BorderSide(color: Theme.of(context).disabledColor.withAlpha(90))
-        : null,
-  );
+  }) {
+    // Gesperrte Chips blendet Flutter selbst aus. „Blass, aber wählbar“ darüber
+    // gäbe ihnen einen kräftigeren Rahmen als den wählbaren.
+    final dimmed = muted && enabled;
+    final disabledColor = Theme.of(context).disabledColor;
+    return ChoiceChip(
+      key: key,
+      label: Text(label),
+      selected: selected,
+      onSelected: enabled ? (_) => onSelected() : null,
+      labelStyle: dimmed ? TextStyle(color: disabledColor) : null,
+      backgroundColor: dimmed ? disabledColor.withAlpha(20) : null,
+      side: dimmed ? BorderSide(color: disabledColor.withAlpha(90)) : null,
+    );
+  }
 
   void _selectContainer(MediaContainerOption container) {
     final s = widget.settings;
+    if (s.copyVideo || s.copyAudio) {
+      widget.onChanged(StreamCopy.withEncodableCodecs(s, container.id));
+      return;
+    }
     final currentlyCompatible = MediaFormatCompatibility.supports(
       container: container.id,
       videoCodec: s.videoCodec,
@@ -567,26 +588,13 @@ class _ExpertControlsState extends State<ExpertControls> {
     final audioCodec = container.audioCodecs.contains(s.audioCodec)
         ? s.audioCodec
         : MediaFormatCompatibility.defaultAudioCodecFor(container.id);
-    final audioBitrate = switch (audioCodec) {
-      MediaFormatCompatibility.audioCodecAc3 => 384,
-      MediaFormatCompatibility.audioCodecOpus when s.audioBitrate > 192 => 192,
-      _ => s.audioBitrate.clamp(0, 320),
-    };
-    final audioChannels =
-        audioCodec == MediaFormatCompatibility.audioCodecMp3 &&
-            s.audioChannels == 6
-        ? 0
-        : s.audioChannels;
 
     widget.onChanged(
       _withValidHardwareEncoder(
-        s.copyWith(
-          container: container.id,
-          videoCodec: videoCodec,
-          audioCodec: audioCodec,
-          audioBitrate: audioBitrate,
-          audioChannels: audioChannels,
-        ),
+        StreamCopy.withAudioCodec(
+          s,
+          audioCodec,
+        ).copyWith(container: container.id, videoCodec: videoCodec),
       ),
     );
   }
@@ -654,7 +662,7 @@ class _ExpertControlsState extends State<ExpertControls> {
     );
   }
 
-  Widget _hardwareHint(ThemeData theme, String text, Key key) => Text(
+  Widget _hintText(ThemeData theme, String text, Key key) => Text(
     text,
     key: key,
     style: theme.textTheme.bodySmall?.copyWith(
@@ -688,7 +696,12 @@ class _ExpertControlsState extends State<ExpertControls> {
       children: [
         Row(
           children: [
-            Text(l.burnInSubtitlesLabel, style: theme.textTheme.labelMedium),
+            Flexible(
+              child: Text(
+                l.burnInSubtitlesLabel,
+                style: theme.textTheme.labelMedium,
+              ),
+            ),
             const SizedBox(width: 2),
             _infoButton(
               context,
@@ -739,6 +752,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               ButtonSegment(
                 value: SubtitleMode.burnIn,
                 label: Text(l.subtitleModeBurnIn),
+                enabled: !s.copyVideo,
               ),
               ButtonSegment(
                 value: SubtitleMode.track,
@@ -753,6 +767,18 @@ class _ExpertControlsState extends State<ExpertControls> {
                 ? null
                 : (sel) =>
                       widget.onChanged(s.copyWith(subtitleMode: sel.first)),
+          ),
+        ],
+        if (s.subtitleBlockedByCopy) ...[
+          const SizedBox(height: 6),
+          Text(
+            l.streamCopySubtitlesHint(
+              MediaFormatCompatibility.labelFor(s.container),
+            ),
+            key: const ValueKey('expert_copy_subtitle_hint'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
           ),
         ],
         // ASS bringt seine Gestaltung selbst mit, sie bleibt unangetastet. Eine
@@ -839,6 +865,7 @@ class _ExpertControlsState extends State<ExpertControls> {
     final labelStyle = theme.textTheme.labelMedium;
     final showHardwareSwitch =
         widget.hardwareHevcAvailable &&
+        !s.copyVideo &&
         s.videoCodec == MediaFormatCompatibility.videoCodecH265;
 
     return Column(
@@ -846,6 +873,14 @@ class _ExpertControlsState extends State<ExpertControls> {
       children: [
         // ── CRF / Bitrate-Toggle, Auflösung, FPS — nur im Video-Modus ──────
         if (!s.audioOnly) ...[
+          if (s.copyVideo) ...[
+            _hintText(
+              theme,
+              l.streamCopyVideoHint,
+              const ValueKey('expert_copy_video_hint'),
+            ),
+            const SizedBox(height: 12),
+          ],
           // ── Encoding-Modus-Toggle ────────────────────────────────────────
           Text(l.encodingModeLabel, style: labelStyle),
           const SizedBox(height: 4),
@@ -859,7 +894,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               ),
             ],
             selected: {s.bitrateMode},
-            onSelectionChanged: widget.isConverting
+            onSelectionChanged: _videoLocked
                 ? null
                 : (sel) => _selectBitrateMode(sel.first),
           ),
@@ -873,7 +908,7 @@ class _ExpertControlsState extends State<ExpertControls> {
                   child: DropdownMenu<int>(
                     key: ValueKey(s.crf),
                     expandedInsets: EdgeInsets.zero,
-                    enabled: !widget.isConverting,
+                    enabled: !_videoLocked,
                     menuHeight: 400,
                     initialSelection: s.crf,
                     label: Text(l.crfLabel),
@@ -921,7 +956,7 @@ class _ExpertControlsState extends State<ExpertControls> {
                   child: DropdownMenu<int>(
                     key: const ValueKey('expert_target_bitrate_menu'),
                     expandedInsets: EdgeInsets.zero,
-                    enabled: !widget.isConverting,
+                    enabled: !_videoLocked,
                     controller: _targetBitrateController,
                     // Kein Tippen im Feld: eigene Werte laufen über den
                     // Stift-Button daneben. Das Feld ist reine Auswahl.
@@ -964,9 +999,7 @@ class _ExpertControlsState extends State<ExpertControls> {
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   tooltip: l.targetBitrateEditTooltip,
-                  onPressed: widget.isConverting
-                      ? null
-                      : () => _editTargetBitrate(s),
+                  onPressed: _videoLocked ? null : () => _editTargetBitrate(s),
                 ),
                 const SizedBox(width: 4),
                 _infoButton(
@@ -982,7 +1015,7 @@ class _ExpertControlsState extends State<ExpertControls> {
           // ── Auflösung ───────────────────────────────────────────────────────
           Row(
             children: [
-              Text(l.resolutionLabel, style: labelStyle),
+              Flexible(child: Text(l.resolutionLabel, style: labelStyle)),
               const SizedBox(width: 2),
               _infoButton(
                 context,
@@ -1004,7 +1037,7 @@ class _ExpertControlsState extends State<ExpertControls> {
             children: [
               Expanded(
                 child: TextField(
-                  enabled: !widget.isConverting,
+                  enabled: !_videoLocked,
                   controller: _widthController,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -1022,7 +1055,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               _buildLockButton(l),
               Expanded(
                 child: TextField(
-                  enabled: !widget.isConverting,
+                  enabled: !_videoLocked,
                   controller: _heightController,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -1045,7 +1078,7 @@ class _ExpertControlsState extends State<ExpertControls> {
           if (_showFitMode(s)) ...[
             Row(
               children: [
-                Text(l.fitModeLabel, style: labelStyle),
+                Flexible(child: Text(l.fitModeLabel, style: labelStyle)),
                 const SizedBox(width: 2),
                 _infoButton(context, l.fitModeLabel, l.fitModeInfoContent),
               ],
@@ -1069,7 +1102,7 @@ class _ExpertControlsState extends State<ExpertControls> {
                 ),
               ],
               selected: {s.fitMode},
-              onSelectionChanged: widget.isConverting
+              onSelectionChanged: _videoLocked
                   ? null
                   : (sel) => _selectFitMode(sel.first),
             ),
@@ -1079,7 +1112,7 @@ class _ExpertControlsState extends State<ExpertControls> {
           // ── FPS ─────────────────────────────────────────────────────────────
           Row(
             children: [
-              Text(l.fpsLabel, style: labelStyle),
+              Flexible(child: Text(l.fpsLabel, style: labelStyle)),
               const SizedBox(width: 2),
               _infoButton(context, l.fpsInfoTitle, l.fpsInfoContent),
             ],
@@ -1095,7 +1128,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               ButtonSegment(value: 60, label: Text('60')),
             ],
             selected: {s.fps},
-            onSelectionChanged: widget.isConverting
+            onSelectionChanged: _videoLocked
                 ? null
                 : (sel) => widget.onChanged(s.copyWith(fps: sel.first)),
           ),
@@ -1105,9 +1138,13 @@ class _ExpertControlsState extends State<ExpertControls> {
         // ── Audio-Codec ───────────────────────────────────────────────────────
         Row(
           children: [
-            Text(l.audioCodecLabel, style: labelStyle),
+            Flexible(child: Text(l.audioCodecLabel, style: labelStyle)),
             const SizedBox(width: 2),
-            _infoButton(context, l.audioCodecLabel, l.audioCodecInfoContent),
+            _infoButton(
+              context,
+              l.audioCodecLabel,
+              '${l.audioCodecInfoContent}\n\n${l.streamCopyInfoContent}\n${l.streamCopyAudioUse}',
+            ),
           ],
         ),
         const SizedBox(height: 4),
@@ -1126,32 +1163,23 @@ class _ExpertControlsState extends State<ExpertControls> {
               _choiceChip(
                 key: ValueKey('expert_audio_codec_$codec'),
                 label: MediaFormatCompatibility.audioCodecLabel(codec),
-                selected: s.audioCodec == codec,
+                selected: !s.copyAudio && s.audioCodec == codec,
                 enabled: !widget.isConverting && s.audioBitrate != 0,
-                onSelected: () {
-                  final int newBitrate;
-                  if (codec == MediaFormatCompatibility.audioCodecAc3) {
-                    newBitrate = 384;
-                  } else if (codec == MediaFormatCompatibility.audioCodecOpus &&
-                      s.audioBitrate > 192) {
-                    newBitrate = 192;
-                  } else {
-                    newBitrate = s.audioBitrate.clamp(0, 320);
-                  }
-                  final newChannels =
-                      codec == MediaFormatCompatibility.audioCodecMp3 &&
-                          s.audioChannels == 6
-                      ? 0
-                      : s.audioChannels;
-                  _emitCodecChange(
-                    s.copyWith(
-                      audioCodec: codec,
-                      audioBitrate: newBitrate,
-                      audioChannels: newChannels,
-                    ),
-                  );
-                },
+                onSelected: () => _emitCodecChange(
+                  StreamCopy.withAudioCodec(
+                    s,
+                    codec,
+                  ).copyWith(copyAudio: false),
+                ),
               ),
+            // Zuletzt, weil im Alltag meist ein Codec gewählt wird.
+            _choiceChip(
+              key: const ValueKey('expert_audio_copy'),
+              label: l.streamCopyLabel,
+              selected: s.copyAudio,
+              enabled: !widget.isConverting && _canCopyAudio(s),
+              onSelected: () => _emitCodecChange(s.copyWith(copyAudio: true)),
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -1163,7 +1191,7 @@ class _ExpertControlsState extends State<ExpertControls> {
               child: DropdownMenu<int>(
                 key: ValueKey('${s.audioBitrate}_${s.audioCodec}'),
                 expandedInsets: EdgeInsets.zero,
-                enabled: !widget.isConverting,
+                enabled: !_audioLocked,
                 initialSelection: s.audioBitrate,
                 label: Text(l.audioBitrateLabel),
                 inputDecorationTheme: InputDecorationTheme(
@@ -1198,7 +1226,7 @@ class _ExpertControlsState extends State<ExpertControls> {
         if (s.audioBitrate != 0) ...[
           Row(
             children: [
-              Text(l.audioChannelsLabel, style: labelStyle),
+              Flexible(child: Text(l.audioChannelsLabel, style: labelStyle)),
               const SizedBox(width: 2),
               _infoButton(
                 context,
@@ -1212,7 +1240,7 @@ class _ExpertControlsState extends State<ExpertControls> {
             showSelectedIcon: false,
             segments: _channelSegments(s, l),
             selected: {s.audioChannels},
-            onSelectionChanged: widget.isConverting
+            onSelectionChanged: _audioLocked
                 ? null
                 : (sel) =>
                       widget.onChanged(s.copyWith(audioChannels: sel.first)),
@@ -1224,12 +1252,12 @@ class _ExpertControlsState extends State<ExpertControls> {
         if (!s.audioOnly) ...[
           Row(
             children: [
-              Text(l.videoCodecTitle, style: labelStyle),
+              Flexible(child: Text(l.videoCodecTitle, style: labelStyle)),
               const SizedBox(width: 2),
               _infoButton(
                 context,
                 l.videoCodecTitle,
-                l.expertVideoCodecInfoContent,
+                '${l.expertVideoCodecInfoContent}\n\n${l.streamCopyInfoContent}\n${l.streamCopyVideoUse}',
               ),
             ],
           ),
@@ -1248,10 +1276,11 @@ class _ExpertControlsState extends State<ExpertControls> {
                 _choiceChip(
                   key: ValueKey('expert_video_codec_$codec'),
                   label: _videoCodecLabel(l, codec),
-                  selected: s.videoCodec == codec,
+                  selected: !s.copyVideo && s.videoCodec == codec,
                   enabled: !widget.isConverting,
                   onSelected: () => _emitCodecChange(
                     s.copyWith(
+                      copyVideo: false,
                       videoCodec: codec,
                       crf: VideoQualityScale.convertCrf(
                         s.crf,
@@ -1261,6 +1290,13 @@ class _ExpertControlsState extends State<ExpertControls> {
                     ),
                   ),
                 ),
+              _choiceChip(
+                key: const ValueKey('expert_video_copy'),
+                label: l.streamCopyLabel,
+                selected: s.copyVideo,
+                enabled: !widget.isConverting && _canCopyVideo(s),
+                onSelected: () => _emitCodecChange(s.copyWith(copyVideo: true)),
+              ),
             ],
           ),
           if (showHardwareSwitch) ...[
@@ -1288,14 +1324,14 @@ class _ExpertControlsState extends State<ExpertControls> {
             // Ergebnis. Der Schalter bleibt an und greift wieder, sobald
             // Quelle und Format passen.
             if (s.hardwareEncoder && (widget.metadata?.isHdr ?? false))
-              _hardwareHint(
+              _hintText(
                 theme,
                 l.hwEncoderHdrHint,
                 const ValueKey('expert_hardware_encoder_hdr_hint'),
               ),
             if (s.hardwareEncoder &&
                 !FfmpegCodecOptions.supportsHardwareContainer(s.container))
-              _hardwareHint(
+              _hintText(
                 theme,
                 l.hwEncoderContainerHint(
                   MediaFormatCompatibility.labelFor(s.container),
@@ -1317,7 +1353,7 @@ class _ExpertControlsState extends State<ExpertControls> {
 
           Row(
             children: [
-              Text(l.outputFormatLabel, style: labelStyle),
+              Flexible(child: Text(l.outputFormatLabel, style: labelStyle)),
               const SizedBox(width: 2),
               _infoButton(
                 context,
@@ -1334,16 +1370,20 @@ class _ExpertControlsState extends State<ExpertControls> {
               for (final container in MediaFormatCompatibility.containers)
                 Builder(
                   builder: (context) {
-                    final compatible = MediaFormatCompatibility.supports(
-                      container: container.id,
-                      videoCodec: s.videoCodec,
-                      audioCodec: s.audioCodec,
+                    final compatible = StreamCopy.supports(
+                      container.id,
+                      s,
+                      _sources,
                     );
                     return _choiceChip(
                       key: ValueKey('expert_container_${container.id}'),
                       label: container.label,
                       selected: s.container == container.id,
-                      enabled: !widget.isConverting,
+                      // Eine kopierte Spur lässt sich nicht anpassen, ein
+                      // neu kodierter Codec wechselt dagegen mit.
+                      enabled:
+                          !widget.isConverting &&
+                          StreamCopy.accepts(container.id, s, _sources),
                       muted: !compatible,
                       onSelected: () => _selectContainer(container),
                     );
@@ -1354,14 +1394,18 @@ class _ExpertControlsState extends State<ExpertControls> {
           const SizedBox(height: 6),
           Builder(
             builder: (context) {
-              final compatible = MediaFormatCompatibility.compatibleContainers(
-                videoCodec: s.videoCodec,
-                audioCodec: s.audioCodec,
-              ).map((option) => option.label).join(', ');
+              final compatible = MediaFormatCompatibility.containers
+                  .where((c) => StreamCopy.supports(c.id, s, _sources))
+                  .map((option) => option.label)
+                  .join(', ');
               return Text(
                 l.compatibleFormatsHint(
-                  _videoCodecLabel(l, s.videoCodec),
-                  MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
+                  s.copyVideo
+                      ? StreamCopy.sourceCodecLabel(widget.metadata?.videoCodec)
+                      : _videoCodecLabel(l, s.videoCodec),
+                  s.copyAudio
+                      ? StreamCopy.sourceCodecLabel(widget.metadata?.audioCodec)
+                      : MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
                   compatible,
                 ),
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -1370,6 +1414,16 @@ class _ExpertControlsState extends State<ExpertControls> {
               );
             },
           ),
+          if (_reencodedCount(s) case final count when count > 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              l.streamCopyBatchHint(count),
+              key: const ValueKey('expert_copy_batch_hint'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
           // ── Untertitel einbrennen ───────────────────────────────────────────
           if (widget.showSubtitles) ...[
             const SizedBox(height: 12),

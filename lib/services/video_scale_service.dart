@@ -106,9 +106,17 @@ class VideoScaleService {
   /// FFmpeg derive an even long side without stretching. `min` prevents
   /// upscaling, and the explicit truncation also keeps a smaller odd source
   /// dimension compatible with yuv420p encoders.
-  static String standardFilter(int targetShortSide, {String? hdrTransfer}) {
+  static String standardFilter(
+    int targetShortSide, {
+    String? hdrTransfer,
+    String? subtitleFilter,
+  }) {
     final graph = targetShortSide <= 0 ? '' : standardGraph(targetShortSide);
-    return filterArgument(graph, hdrTransfer: hdrTransfer);
+    return filterArgument(
+      graph,
+      hdrTransfer: hdrTransfer,
+      subtitleFilter: subtitleFilter,
+    );
   }
 
   /// Nur der Scale-Graph aus [standardFilter], ohne `-vf`-Präfix.

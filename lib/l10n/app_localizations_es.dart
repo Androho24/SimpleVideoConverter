@@ -260,11 +260,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → sin pérdidas (archivo muy grande)\n18 → prácticamente sin pérdidas visuales\n23 → Estándar (buen equilibrio)\n28 → Pérdida de calidad visible\n51 → Calidad más baja\n\nRecomendación: 18–28';
+      '18 → prácticamente sin pérdidas visuales\n23 → estándar (buen equilibrio)\n28 → pérdida de calidad visible\n51 → calidad más baja\n\nRecomendación: 18–28\n\nH.265: con 28 se obtienen archivos mucho más pequeños y una calidad algo menor que con H.264 a 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → sin pérdidas (archivo muy grande)\n25 → prácticamente sin pérdidas visuales\n30 → estándar (buen equilibrio)\n38 → pérdida de calidad visible\n63 → calidad más baja\n\nRecomendación: 25–38\n\nVP9 y AV1 usan una escala de 0–63: el mismo valor corresponde a una calidad distinta que con H.264/H.265.';
+      '25 → prácticamente sin pérdidas visuales\n30 → estándar (buen equilibrio)\n38 → pérdida de calidad visible\n63 → calidad más baja\n\nRecomendación: 25–38\n\nVP9 y AV1 usan una escala de 0–63: el mismo valor corresponde a una calidad distinta que con H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolución';
@@ -859,26 +859,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get welcomeStart => 'Empezar';
 
   @override
-  String get presetLabel => 'Ajuste guardado';
+  String get presetLabel => 'Preajuste';
 
   @override
   String get presetDefault => 'Predeterminado';
 
   @override
-  String get presetModified => 'Ajuste guardado (modificado)';
+  String get presetModified => 'Preajuste (modificado)';
 
   @override
-  String get presetNew => 'Nuevo ajuste';
+  String get presetNew => 'Nuevo preajuste';
 
   @override
-  String get presetSave => 'Guardar ajuste';
+  String get presetSave => 'Guardar preajuste';
 
   @override
   String get presetName => 'Nombre';
 
   @override
   String get presetSaveHint =>
-      'El archivo de subtítulos y el rango de recorte no se guardan.';
+      'El archivo de subtítulos y el área de recorte no se guardan.';
 
   @override
   String get presetNameTaken => 'Este nombre ya está en uso.';
@@ -892,19 +892,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String get presetOverwrite => 'Sobrescribir';
 
   @override
-  String get presetRename => 'Cambiar nombre del ajuste';
+  String get presetRename => 'Cambiar nombre del preajuste';
 
   @override
-  String get presetDelete => 'Eliminar ajuste';
+  String get presetDelete => 'Eliminar preajuste';
 
   @override
   String presetDeleteContent(String name) {
-    return '¿Eliminar el ajuste «$name»?';
+    return '¿Eliminar el preajuste «$name»?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'Ajuste «$name» guardado.';
+    return 'Preajuste «$name» guardado.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Los subtítulos se incrustan de forma permanente en la imagen. Se ven en cualquier reproductor y no se pueden desactivar después.\n\nAdmite archivos SRT y ASS. El tamaño del texto, la posición y los subtítulos activables están en el modo experto.';
+
+  @override
+  String get streamCopyLabel => 'Original (copiar)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copiar) conserva la pista tal cual, sin volver a codificarla. Es muy rápido y no pierde calidad, pero el archivo tampoco se reduce. Los formatos que no admiten el códec están desactivados.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Útil si solo quieres convertir el sonido y dejar la imagen sin cambios.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recomendado si solo quieres convertir el vídeo y dejar el sonido sin cambios.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'El vídeo se copia sin cambios. La calidad, la resolución y los fotogramas por segundo quedan como en el original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Un vídeo copiado solo puede empezar en un fotograma clave. Empezará en $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format no admite subtítulos cuando se copia el vídeo. Elige otro formato o quita los subtítulos.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Vídeos que no se pueden copiar y se volverán a codificar: $count';
   }
 }
 
@@ -1163,11 +1201,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get crfInfoContent =>
-      '0 → sin pérdida de calidad (archivo muy grande)\n18 → casi sin pérdida de calidad visible\n23 → estándar (buen equilibrio)\n28 → pérdida de calidad visible\n51 → calidad mínima\n\nRecomendado: 18–28';
+      '18 → casi sin pérdida de calidad visible\n23 → estándar (buen equilibrio)\n28 → pérdida de calidad visible\n51 → calidad mínima\n\nRecomendado: 18–28\n\nH.265: con 28 se obtienen archivos mucho más pequeños y una calidad un poco menor que con H.264 en 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → sin pérdida de calidad (archivo muy grande)\n25 → casi sin pérdida de calidad visible\n30 → estándar (buen equilibrio)\n38 → pérdida de calidad visible\n63 → calidad mínima\n\nRecomendado: 25–38\n\nVP9 y AV1 usan una escala de 0–63: un mismo valor corresponde a una calidad distinta que en H.264/H.265.';
+      '25 → casi sin pérdida de calidad visible\n30 → estándar (buen equilibrio)\n38 → pérdida de calidad visible\n63 → calidad mínima\n\nRecomendado: 25–38\n\nVP9 y AV1 usan una escala de 0–63: un mismo valor corresponde a una calidad distinta que en H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolución';
@@ -1761,26 +1799,26 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get welcomeStart => 'Comenzar';
 
   @override
-  String get presetLabel => 'Ajuste guardado';
+  String get presetLabel => 'Preajuste';
 
   @override
   String get presetDefault => 'Predeterminado';
 
   @override
-  String get presetModified => 'Ajuste guardado (modificado)';
+  String get presetModified => 'Preajuste (modificado)';
 
   @override
-  String get presetNew => 'Nuevo ajuste';
+  String get presetNew => 'Nuevo preajuste';
 
   @override
-  String get presetSave => 'Guardar ajuste';
+  String get presetSave => 'Guardar preajuste';
 
   @override
   String get presetName => 'Nombre';
 
   @override
   String get presetSaveHint =>
-      'El archivo de subtítulos y el rango de recorte no se guardan.';
+      'El archivo de subtítulos y el intervalo de recorte no se guardan.';
 
   @override
   String get presetNameTaken => 'Este nombre ya está en uso.';
@@ -1794,18 +1832,56 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get presetOverwrite => 'Sobrescribir';
 
   @override
-  String get presetRename => 'Cambiar nombre del ajuste';
+  String get presetRename => 'Cambiar nombre del preajuste';
 
   @override
-  String get presetDelete => 'Eliminar ajuste';
+  String get presetDelete => 'Eliminar preajuste';
 
   @override
   String presetDeleteContent(String name) {
-    return '¿Eliminar el ajuste “$name”?';
+    return '¿Eliminar el preajuste “$name”?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'Ajuste “$name” guardado.';
+    return 'Preajuste “$name” guardado.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Los subtítulos se incrustan de forma permanente en la imagen. Se ven en cualquier reproductor y no se pueden desactivar después.\n\nAdmite archivos SRT y ASS. El tamaño del texto, la posición y los subtítulos activables están en el modo experto.';
+
+  @override
+  String get streamCopyLabel => 'Original (copiar)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copiar) conserva la pista tal cual, sin volver a codificarla. Es muy rápido y no pierde calidad, pero el archivo tampoco se reduce. Los formatos que no admiten el códec están desactivados.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Útil si solo quieres convertir el sonido y dejar la imagen sin cambios.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recomendado si solo quieres convertir el video y dejar el sonido sin cambios.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'El video se copia sin cambios. La calidad, la resolución y los cuadros por segundo quedan como en el original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Un video copiado solo puede comenzar en un cuadro clave. Comenzará en $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format no admite subtítulos cuando se copia el video. Elige otro formato o quita los subtítulos.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videos que no se pueden copiar y se volverán a codificar: $count';
   }
 }

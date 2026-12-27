@@ -248,11 +248,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → 无损（文件非常大）\n18 → 视觉上接近无损\n23 → 标准（较为均衡）\n28 → 画质有明显损失\n51 → 最低画质\n\n建议：18–28';
+      '18 → 视觉上接近无损\n23 → 标准（较为均衡）\n28 → 画质有明显损失\n51 → 最低画质\n\n建议：18–28\n\nH.265：设为 28 时，文件小得多，画质略低于 H.264 的 23。';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → 无损（文件非常大）\n25 → 视觉上接近无损\n30 → 标准（较为均衡）\n38 → 画质有明显损失\n63 → 最低画质\n\n建议：25–38\n\nVP9 和 AV1 使用 0–63 的范围：同一数值对应的画质与 H.264/H.265 不同。';
+      '25 → 视觉上接近无损\n30 → 标准（较为均衡）\n38 → 画质有明显损失\n63 → 最低画质\n\n建议：25–38\n\nVP9 和 AV1 使用 0–63 的范围：同一数值对应的画质与 H.264/H.265 不同。';
 
   @override
   String get resolutionLabel => '分辨率';
@@ -866,6 +866,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String presetSaved(String name) {
     return '已保存预设“$name”。';
   }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      '字幕会永久绘制到画面中。它们在任何播放器中都可见，之后无法关闭。\n\n支持 SRT 和 ASS 文件。字号、位置和可开关字幕可在专家模式中使用。';
+
+  @override
+  String get streamCopyLabel => '原始（复制）';
+
+  @override
+  String get streamCopyInfoContent =>
+      '“原始（复制）”会原样保留轨道，不重新编码。速度非常快且没有质量损失，但文件也不会变小。不支持该编解码器的格式会被禁用。';
+
+  @override
+  String get streamCopyVideoUse => '适合只想转换声音、保持画面不变的情况。';
+
+  @override
+  String get streamCopyAudioUse => '建议在只想转换视频、保持声音不变时使用。';
+
+  @override
+  String get streamCopyVideoHint => '视频将原样复制。画质、分辨率和帧率与原始视频保持一致。';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return '复制的视频只能从关键帧开始。将从 $time 开始。';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '复制视频时，$format 无法包含字幕。请选择其他格式或移除字幕。';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return '无法复制、将重新编码的视频：$count';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1112,11 +1147,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get crfInfoContent =>
-      '0 → 無損（檔案極大）\n18 → 視覺上幾乎無損\n23 → 標準（畫質與檔案大小均衡）\n28 → 畫質明顯下降\n51 → 最低畫質\n\n建議：18–28';
+      '18 → 視覺上幾乎無損\n23 → 標準（畫質與檔案大小均衡）\n28 → 畫質明顯下降\n51 → 最低畫質\n\n建議：18–28\n\nH.265：設為 28 時，檔案小得多，畫質略低於 H.264 的 23。';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → 無損（檔案極大）\n25 → 視覺上幾乎無損\n30 → 標準（畫質與檔案大小均衡）\n38 → 畫質明顯下降\n63 → 最低畫質\n\n建議：25–38\n\nVP9 和 AV1 使用 0–63 的刻度：相同數值所對應的畫質與 H.264/H.265 不同。';
+      '25 → 視覺上幾乎無損\n30 → 標準（畫質與檔案大小均衡）\n38 → 畫質明顯下降\n63 → 最低畫質\n\n建議：25–38\n\nVP9 和 AV1 使用 0–63 的刻度：相同數值所對應的畫質與 H.264/H.265 不同。';
 
   @override
   String get resolutionLabel => '解析度';
@@ -1702,7 +1737,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get presetName => '名稱';
 
   @override
-  String get presetSaveHint => '字幕檔和剪輯範圍不會儲存。';
+  String get presetSaveHint => '字幕檔和修剪範圍不會儲存。';
 
   @override
   String get presetNameTaken => '這個名稱已在使用中。';
@@ -1729,5 +1764,40 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String presetSaved(String name) {
     return '已儲存預設組合「$name」。';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      '字幕會永久繪製到畫面中。在任何播放器中都能顯示，之後無法關閉。\n\n支援 SRT 和 ASS 檔案。文字大小、位置和可開關字幕可在專家模式中使用。';
+
+  @override
+  String get streamCopyLabel => '原始（複製）';
+
+  @override
+  String get streamCopyInfoContent =>
+      '「原始（複製）」會原樣保留軌道，不重新編碼。速度非常快且沒有品質損失，但檔案也不會變小。不支援該編解碼器的格式會停用。';
+
+  @override
+  String get streamCopyVideoUse => '適合只想轉換聲音、保持畫面不變的情況。';
+
+  @override
+  String get streamCopyAudioUse => '建議在只想轉換影片、保持聲音不變時使用。';
+
+  @override
+  String get streamCopyVideoHint => '影片將原樣複製。畫質、解析度和影格率與原始影片保持一致。';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return '複製的影片只能從關鍵影格開始。將從 $time 開始。';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '複製影片時，$format 無法包含字幕。請選擇其他格式或移除字幕。';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return '無法複製、將重新編碼的影片：$count';
   }
 }

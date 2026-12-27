@@ -85,8 +85,8 @@
   "crfLabel": "Qualità video (CRF)",
   
 "crfInfoTitle": "CRF — Qualità video",
-  "crfInfoContent": "0 → senza perdita di dati (file molto grande)\n18 → visivamente quasi senza perdita di dati\n23 → Standard (buon equilibrio)\n28 → perdita di qualità visibile\n51 → qualità più bassa\n\nRaccomandazione: 18–28",
-  "crfInfoContentWideScale": "0 → senza perdita di dati (file molto grande)\n25 → visivamente quasi senza perdita di dati\n30 → Standard (buon equilibrio)\n38 → perdita di qualità visibile\n63 → qualità più bassa\n\nRaccomandazione: 25–38\n\nVP9 e AV1 usano una scala 0–63: lo stesso numero indica una qualità diversa rispetto a H.264/H.265.",
+  "crfInfoContent": "18 → visivamente quasi senza perdita di dati\n23 → Standard (buon equilibrio)\n28 → perdita di qualità visibile\n51 → qualità più bassa\n\nRaccomandazione: 18–28\n\nH.265: 28 produce file molto più piccoli con una qualità leggermente inferiore a quella di H.264 a 23.",
+  "crfInfoContentWideScale": "25 → visivamente quasi senza perdita di dati\n30 → Standard (buon equilibrio)\n38 → perdita di qualità visibile\n63 → qualità più bassa\n\nRaccomandazione: 25–38\n\nVP9 e AV1 usano una scala 0–63: lo stesso numero indica una qualità diversa rispetto a H.264/H.265.",
   
 "resolutionLabel": "Risoluzione",
   "resolutionInfoTitle": "Risoluzioni comuni",
@@ -291,12 +291,21 @@
   "presetNew": "Nuovo preset",
   "presetSave": "Salva preset",
   "presetName": "Nome",
-  "presetSaveHint": "Il file dei sottotitoli e l'intervallo di taglio non vengono salvati.",
+  "presetSaveHint": "Il file dei sottotitoli e l'area di ritaglio non vengono salvati.",
   "presetNameTaken": "Questo nome è già in uso.",
-  "presetOverwriteContent": "“{name}” esiste già. Sovrascriverlo?",
+  "presetOverwriteContent": "«{name}» esiste già. Sovrascriverlo?",
   "presetOverwrite": "Sovrascrivi",
   "presetRename": "Rinomina preset",
   "presetDelete": "Elimina preset",
-  "presetDeleteContent": "Eliminare il preset “{name}”?",
-  "presetSaved": "Preset “{name}” salvato."
+  "presetDeleteContent": "Eliminare il preset «{name}»?",
+  "presetSaved": "Preset «{name}» salvato.",
+  "normalSubtitlesInfoContent": "I sottotitoli vengono impressi in modo permanente nell'immagine. Sono visibili in ogni lettore e non si possono più disattivare.\n\nSupporta file SRT e ASS. Dimensione del testo, posizione e sottotitoli attivabili sono disponibili in modalità Esperto.",
+  "streamCopyLabel": "Originale (copia)",
+  "streamCopyInfoContent": "Originale (copia) mantiene la traccia così com'è, senza ricodifica. È molto veloce e senza perdita di qualità, ma il file non diventa più piccolo. I formati che non supportano il codec sono disattivati.",
+  "streamCopyVideoUse": "Utile se vuoi convertire solo il suono e lasciare invariata l'immagine.",
+  "streamCopyAudioUse": "Consigliato se vuoi convertire solo il video e lasciare invariato il suono.",
+  "streamCopyVideoHint": "Il video viene copiato senza modifiche. Qualità, risoluzione e frequenza dei fotogrammi restano come nell'originale.",
+  "streamCopyStartHint": "Un video copiato può iniziare solo da un fotogramma chiave. Inizierà a {time}.",
+  "streamCopySubtitlesHint": "{format} non può contenere sottotitoli quando il video viene copiato. Scegli un altro formato o rimuovi i sottotitoli.",
+  "streamCopyBatchHint": "Video che non si possono copiare e verranno ricodificati: {count}"
 }

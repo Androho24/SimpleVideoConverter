@@ -16,6 +16,7 @@ void main() {
     double start = 0.25,
     double end = 0.75,
     Future<int?> Function()? readPositionMs,
+    int? copyStartMs,
     Locale locale = const Locale('en'),
     double width = 360,
   }) async {
@@ -39,6 +40,7 @@ void main() {
               isConverting: false,
               metadata: metadata,
               readPositionMs: readPositionMs,
+              copyStartMs: copyStartMs,
               onChanged: changes.add,
             ),
           ),
@@ -52,6 +54,17 @@ void main() {
     await pumpSlider(tester);
     expect(find.text('Start: 0:15.0'), findsOneWidget);
     expect(find.text('End: 0:45.0'), findsOneWidget);
+  });
+
+  testWidgets('shows the keyframe a copied video starts at', (tester) async {
+    const hint = ValueKey('trim_copy_start_hint');
+    await pumpSlider(tester, copyStartMs: 10010);
+    expect(find.byKey(hint), findsOneWidget);
+    expect(find.textContaining('0:10.0'), findsOneWidget);
+
+    // Der Start liegt schon auf dem Keyframe.
+    await pumpSlider(tester, copyStartMs: 14990);
+    expect(find.byKey(hint), findsNothing);
   });
 
   testWidgets('uses the decimal comma in German', (tester) async {

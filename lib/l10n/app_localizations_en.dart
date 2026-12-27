@@ -256,11 +256,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → lossless (very large file)\n18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28';
+      '18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28\n\nH.265: 28 gives much smaller files at slightly lower quality than H.264 at 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → lossless (very large file)\n25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.';
+      '25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolution';
@@ -899,5 +899,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Preset “$name” saved.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'The subtitles are drawn permanently into the picture. They are visible in every player and cannot be turned off later.\n\nSupports SRT and ASS files. Text size, position and switchable subtitles are available in Expert mode.';
+
+  @override
+  String get streamCopyLabel => 'Original (copy)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copy) keeps the track as it is, without re-encoding. This is very fast and loses no quality, but the file does not get smaller either. Formats that cannot hold the codec are disabled.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Useful if you only want to convert the sound and leave the picture unchanged.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recommended if you only want to convert the video and leave the sound unchanged.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'The video is copied unchanged. Quality, resolution and frame rate stay as in the original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'A copied video can only start at a keyframe. It will start at $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format cannot hold subtitles when the video is copied. Choose another format or remove the subtitles.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videos that cannot be copied and will be re-encoded: $count';
   }
 }

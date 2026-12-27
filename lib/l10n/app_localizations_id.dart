@@ -258,11 +258,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → tanpa kehilangan kualitas (file sangat besar)\n18 → hampir tanpa kehilangan kualitas secara visual\n23 → Standar (keseimbangan yang baik)\n28 → penurunan kualitas yang terlihat\n51 → kualitas terendah\n\nRekomendasi: 18–28';
+      '18 → hampir tanpa kehilangan kualitas secara visual\n23 → Standar (keseimbangan yang baik)\n28 → penurunan kualitas yang terlihat\n51 → kualitas terendah\n\nRekomendasi: 18–28\n\nH.265: 28 menghasilkan file jauh lebih kecil dengan kualitas sedikit lebih rendah daripada H.264 pada 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → tanpa kehilangan kualitas (file sangat besar)\n25 → hampir tanpa kehilangan kualitas secara visual\n30 → Standar (keseimbangan yang baik)\n38 → penurunan kualitas yang terlihat\n63 → kualitas terendah\n\nRekomendasi: 25–38\n\nVP9 dan AV1 memakai skala 0–63: angka yang sama berarti kualitas berbeda dibandingkan H.264/H.265.';
+      '25 → hampir tanpa kehilangan kualitas secara visual\n30 → Standar (keseimbangan yang baik)\n38 → penurunan kualitas yang terlihat\n63 → kualitas terendah\n\nRekomendasi: 25–38\n\nVP9 dan AV1 memakai skala 0–63: angka yang sama berarti kualitas berbeda dibandingkan H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolusi';
@@ -872,7 +872,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'File subtitle dan rentang potong tidak disimpan.';
+      'File subtitle dan area pemotongan tidak disimpan.';
 
   @override
   String get presetNameTaken => 'Nama ini sudah digunakan.';
@@ -899,5 +899,43 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Preset “$name” disimpan.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Subtitle digambar secara permanen ke dalam gambar. Subtitle terlihat di setiap pemutar dan tidak dapat dimatikan nanti.\n\nMendukung file SRT dan ASS. Ukuran teks, posisi, dan subtitle yang dapat diaktifkan atau dinonaktifkan tersedia di Mode Ahli.';
+
+  @override
+  String get streamCopyLabel => 'Asli (salin)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Asli (salin) mempertahankan trek apa adanya tanpa encoding ulang. Prosesnya sangat cepat dan tanpa penurunan kualitas, tetapi ukuran file juga tidak mengecil. Format yang tidak mendukung codec dinonaktifkan.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Berguna jika Anda hanya ingin mengonversi suara dan membiarkan gambar tetap sama.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Disarankan jika Anda hanya ingin mengonversi video dan membiarkan suara tetap sama.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video disalin tanpa perubahan. Kualitas, resolusi, dan frame rate tetap seperti aslinya.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Video yang disalin hanya bisa dimulai pada keyframe. Video akan dimulai pada $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format tidak bisa memuat subtitle saat video disalin. Pilih format lain atau hapus subtitle.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Video yang tidak bisa disalin dan akan di-encode ulang: $count';
   }
 }

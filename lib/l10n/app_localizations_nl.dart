@@ -258,11 +258,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → verliesvrij (zeer groot bestand)\n18 → visueel vrijwel verliesvrij\n23 → Standaard (goede balans)\n28 → zichtbare kwaliteitsverlies\n51 → laagste kwaliteit\n\nAanbeveling: 18–28';
+      '18 → visueel vrijwel verliesvrij\n23 → standaard (goede balans)\n28 → zichtbaar kwaliteitsverlies\n51 → laagste kwaliteit\n\nAanbeveling: 18–28\n\nH.265: 28 geeft veel kleinere bestanden met iets lagere kwaliteit dan H.264 bij 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → verliesvrij (zeer groot bestand)\n25 → visueel vrijwel verliesvrij\n30 → standaard (goede balans)\n38 → zichtbaar kwaliteitsverlies\n63 → laagste kwaliteit\n\nAanbeveling: 25–38\n\nVP9 en AV1 gebruiken een schaal van 0–63: dezelfde waarde komt overeen met een andere kwaliteit dan bij H.264/H.265.';
+      '25 → visueel vrijwel verliesvrij\n30 → standaard (goede balans)\n38 → zichtbaar kwaliteitsverlies\n63 → laagste kwaliteit\n\nAanbeveling: 25–38\n\nVP9 en AV1 gebruiken een schaal van 0–63: dezelfde waarde komt overeen met een andere kwaliteit dan bij H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolutie';
@@ -874,14 +874,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Het ondertitelbestand en het bijsnijdbereik worden niet opgeslagen.';
+      'Het ondertitelbestand en het trimgebied worden niet opgeslagen.';
 
   @override
   String get presetNameTaken => 'Deze naam is al in gebruik.';
 
   @override
   String presetOverwriteContent(String name) {
-    return '‘$name’ bestaat al. Overschrijven?';
+    return '“$name” bestaat al. Overschrijven?';
   }
 
   @override
@@ -895,11 +895,49 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String presetDeleteContent(String name) {
-    return 'Voorinstelling ‘$name’ verwijderen?';
+    return 'Voorinstelling “$name” verwijderen?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'Voorinstelling ‘$name’ opgeslagen.';
+    return 'Voorinstelling “$name” opgeslagen.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'De ondertitels worden vast in het beeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgezet.\n\nOndersteunt SRT- en ASS-bestanden. Tekstgrootte, positie en inschakelbare ondertitels vind je in de Expertmodus.';
+
+  @override
+  String get streamCopyLabel => 'Origineel (kopiëren)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Origineel (kopiëren) neemt het spoor ongewijzigd over, zonder opnieuw te coderen. Dat gaat heel snel en zonder kwaliteitsverlies, maar het bestand wordt ook niet kleiner. Formaten die de codec niet ondersteunen, zijn uitgeschakeld.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Handig als je alleen het geluid wilt converteren en het beeld ongewijzigd wilt laten.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Aanbevolen als je alleen de video wilt converteren en het geluid ongewijzigd wilt laten.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'De video wordt ongewijzigd gekopieerd. Kwaliteit, resolutie en beeldsnelheid blijven zoals in het origineel.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Een gekopieerde video kan alleen bij een keyframe beginnen. Hij begint bij $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format kan geen ondertitels bevatten als de video wordt gekopieerd. Kies een ander formaat of verwijder de ondertitels.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Video\'s die niet gekopieerd kunnen worden en opnieuw worden gecodeerd: $count';
   }
 }

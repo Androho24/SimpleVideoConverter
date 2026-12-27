@@ -6,6 +6,7 @@ import '../models/expert_settings.dart';
 import '../models/video_metadata.dart';
 import 'conversion_job_builder.dart';
 import 'output_size_estimator.dart';
+import 'stream_copy.dart';
 import 'video_scale_service.dart';
 
 /// Reine Hilfsfunktionen für die Batch-Konvertierung vor dem Start.
@@ -20,7 +21,9 @@ class BatchPlanner {
   /// Kleinere Videos behalten ihre Größe, weil nie hochskaliert wird. Kanäle
   /// vom Video mit den meisten (5.1 bleibt wählbar und fällt bei Stereo-Videos
   /// auf „Original“ zurück, siehe `ConversionJobBuilder.resolveExpertSettings`),
-  /// HDR, sobald eines HDR ist, Dauer als Summe.
+  /// HDR, sobald eines HDR ist, Dauer als Summe. Codecs vom ersten Video, das
+  /// sich kopieren lässt: „Original (kopieren)“ bleibt wählbar, die übrigen
+  /// werden neu kodiert ([reencodedCount]).
   static VideoMetadata representativeMetadata(List<BatchVideo> videos) {
     assert(videos.isNotEmpty);
     var largest = videos.first.metadata;
@@ -28,6 +31,9 @@ class BatchPlanner {
     var durationMs = 0;
     var hasAudio = false;
     String? hdrTransfer;
+    final metas = [for (final video in videos) video.metadata];
+    final copyVideo = metas.where(StreamCopy.isVideoCopyable).firstOrNull;
+    final copyAudio = metas.where(StreamCopy.isAudioCopyable).firstOrNull;
     for (final video in videos) {
       final meta = video.metadata;
       if (VideoScaleService.sourceShortSide(meta.width, meta.height) >
@@ -46,7 +52,21 @@ class BatchPlanner {
       audioChannels: channels,
       hasAudio: hasAudio,
       hdrTransfer: hdrTransfer,
+      videoCodec: copyVideo?.videoCodec,
+      isRotated: copyVideo?.isRotated ?? false,
+      audioCodec: copyAudio?.audioCodec,
     );
+  }
+
+  /// Wie viele Videos trotz „Original (kopieren)“ neu kodiert werden, weil das
+  /// gewählte Format eine ihrer Spuren nicht aufnimmt.
+  static int reencodedCount(List<VideoMetadata> metas, ExpertSettings expert) {
+    final wantsAudio = expert.copyAudio && expert.audioBitrate != 0;
+    return metas.where((meta) {
+      final resolved = StreamCopy.resolve(expert, meta);
+      return (expert.copyVideo && !expert.audioOnly && !resolved.copyVideo) ||
+          (wantsAudio && meta.hasAudio && !resolved.copyAudio);
+    }).length;
   }
 
   static int totalDurationMs(List<BatchVideo> videos) =>
@@ -107,6 +127,7 @@ class BatchPlanner {
         'ogg' => 'audio/ogg',
         'ac3' => 'audio/ac3',
         'aac' => 'audio/aac',
+        'flac' => 'audio/flac',
         _ => 'application/octet-stream',
       };
 

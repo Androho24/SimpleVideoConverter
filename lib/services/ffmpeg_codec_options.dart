@@ -180,8 +180,8 @@ class FfmpegCodecOptions {
   /// vor `-i`).
   ///
   /// So springt FFmpeg direkt zum Keyframe vor dem Start, statt alles davor
-  /// zu dekodieren und zu verwerfen. Weil die App immer neu kodiert, bleibt
-  /// der Schnitt trotzdem bildgenau. `-to` vor `-i` ist weiter eine Zeit in
+  /// zu dekodieren und zu verwerfen. Beim Neukodieren bleibt der Schnitt
+  /// trotzdem bildgenau (zum Kopieren siehe [copyVideoArguments]). `-to` vor `-i` ist weiter eine Zeit in
   /// der Quelle, keine Dauer. Gegen FFmpeg 8 gemessen (Bildschirmaufnahme
   /// 2424×1080 VFR, Ausschnitt 40,5–44 s): 0,6 s statt 3,5 s, die ersten 196
   /// Bilder bitgleich mit dem alten Weg, das Ende ±1 Bild.
@@ -200,6 +200,35 @@ class FfmpegCodecOptions {
   }) => seekBeforeInput
       ? '-ss $startSec -to $endSec -i $input'
       : '-i $input -ss $startSec -to $endSec';
+
+  /// Spuren beim Kopieren: genau das Video und die erste Tonspur, deren Codecs
+  /// geprüft sind (`StreamCopy`). FFmpegs eigene Wahl nähme die Tonspur mit
+  /// den meisten Kanälen und in MKV eine Untertitelspur dazu.
+  static const copyStreamMap = '-map 0:V:0 -map 0:a:0?';
+
+  /// Videoargumente zum Kopieren. [sourceCodec] ist FFprobes Name.
+  ///
+  /// [atKeyframe]: Der Start liegt auf einem Keyframe (`KeyframeFinder`).
+  /// FFmpeg springt trotzdem gern einen Keyframe zu weit zurück, bei MKV mit
+  /// B-Frames etwa. `-copypriorss 0` verwirft diesen Vorlauf. Ohne bekannten
+  /// Keyframe darf es nicht stehen: Dann fehlte alles bis zum nächsten.
+  ///
+  /// `hvc1` wie beim Kodieren, sonst spielen Apple-Geräte ein aus MKV
+  /// kopiertes H.265-Video nicht ab.
+  static String copyVideoArguments({
+    required String? sourceCodec,
+    required String container,
+    required bool atKeyframe,
+  }) => [
+    '-c:v copy',
+    if (sourceCodec == 'hevc' && (container == 'mp4' || container == 'mov'))
+      '-tag:v hvc1',
+    if (atKeyframe) '-copypriorss 0',
+  ].join(' ');
+
+  /// Rückt den Start knapp vor den Keyframe: Seine Zeit ist gerundet, und
+  /// schon eine Mikrosekunde danach begänne die Kopie erst beim nächsten.
+  static const keyframeMarginSec = 0.001;
 
   /// Eingaben und Zuordnung für eine zuschaltbare Untertitelspur.
   ///

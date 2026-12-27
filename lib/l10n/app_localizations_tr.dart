@@ -259,11 +259,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → kayıpsız (çok büyük dosya)\n18 → görsel olarak neredeyse kayıpsız\n23 → Standart (iyi denge)\n28 → gözle görülür kalite kaybı\n51 → en düşük kalite\n\nÖneri: 18–28';
+      '18 → görsel olarak neredeyse kayıpsız\n23 → Standart (iyi denge)\n28 → gözle görülür kalite kaybı\n51 → en düşük kalite\n\nÖneri: 18–28\n\nH.265: 28 değeri, 23 değerindeki H.264\'e göre biraz daha düşük kaliteyle çok daha küçük dosyalar verir.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → kayıpsız (çok büyük dosya)\n25 → görsel olarak neredeyse kayıpsız\n30 → Standart (iyi denge)\n38 → gözle görülür kalite kaybı\n63 → en düşük kalite\n\nÖneri: 25–38\n\nVP9 ve AV1 0–63 ölçeğini kullanır: aynı sayı H.264/H.265’tekinden farklı bir kalite anlamına gelir.';
+      '25 → görsel olarak neredeyse kayıpsız\n30 → Standart (iyi denge)\n38 → gözle görülür kalite kaybı\n63 → en düşük kalite\n\nÖneri: 25–38\n\nVP9 ve AV1 0–63 ölçeğini kullanır: aynı sayı H.264/H.265’tekinden farklı bir kalite anlamına gelir.';
 
   @override
   String get resolutionLabel => 'Çözünürlük';
@@ -873,7 +873,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get presetName => 'Ad';
 
   @override
-  String get presetSaveHint => 'Altyazı dosyası ve kırpma aralığı kaydedilmez.';
+  String get presetSaveHint => 'Altyazı dosyası ve kırpma alanı kaydedilmez.';
 
   @override
   String get presetNameTaken => 'Bu ad zaten kullanılıyor.';
@@ -900,5 +900,43 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return '“$name” ön ayarı kaydedildi.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Altyazılar görüntüye kalıcı olarak işlenir. Her oynatıcıda görünür ve sonradan kapatılamaz.\n\nSRT ve ASS dosyalarını destekler. Metin boyutu, konum ve açılıp kapatılabilen altyazılar Uzman modunda bulunur.';
+
+  @override
+  String get streamCopyLabel => 'Orijinal (kopyala)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Orijinal (kopyala), parçayı yeniden kodlamadan olduğu gibi korur. Çok hızlıdır ve kalite kaybı olmaz, ancak dosya da küçülmez. Kodeği desteklemeyen biçimler devre dışıdır.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Yalnızca sesi dönüştürüp görüntüyü olduğu gibi bırakmak istediğinizde kullanışlıdır.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Yalnızca videoyu dönüştürüp sesi olduğu gibi bırakmak istediğinizde önerilir.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video değiştirilmeden kopyalanır. Kalite, çözünürlük ve kare hızı orijinaldeki gibi kalır.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Kopyalanan bir video yalnızca bir anahtar karede başlayabilir. Başlangıç: $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return 'Video kopyalanırken $format altyazı içeremez. Başka bir biçim seçin veya altyazıları kaldırın.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Kopyalanamayan ve yeniden kodlanacak videolar: $count';
   }
 }

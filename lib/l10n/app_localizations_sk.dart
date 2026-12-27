@@ -258,11 +258,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → bezstratová (veľmi veľký súbor)\n18 → vizuálne takmer bezstratová\n23 → štandardná (dobrý kompromis)\n28 → viditeľná strata kvality\n51 → najnižšia kvalita\n\nOdporúčané: 18–28';
+      '18 → vizuálne takmer bezstratová\n23 → štandardná (dobrý kompromis)\n28 → viditeľná strata kvality\n51 → najnižšia kvalita\n\nOdporúčané: 18–28\n\nH.265: hodnota 28 dáva oveľa menšie súbory s o niečo nižšou kvalitou než H.264 s hodnotou 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → bezstratová (veľmi veľký súbor)\n25 → vizuálne takmer bezstratová\n30 → štandardná (dobrý kompromis)\n38 → viditeľná strata kvality\n63 → najnižšia kvalita\n\nOdporúčané: 25–38\n\nVP9 a AV1 používajú stupnicu 0–63: rovnaká hodnota zodpovedá inej kvalite než pri H.264/H.265.';
+      '25 → vizuálne takmer bezstratová\n30 → štandardná (dobrý kompromis)\n38 → viditeľná strata kvality\n63 → najnižšia kvalita\n\nOdporúčané: 25–38\n\nVP9 a AV1 používajú stupnicu 0–63: rovnaká hodnota zodpovedá inej kvalite než pri H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Rozlíšenie';
@@ -873,7 +873,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Súbor s titulkami a rozsah strihu sa neukladajú.';
+      'Súbor s titulkami a rozsah orezania sa neukladajú.';
 
   @override
   String get presetNameTaken => 'Tento názov sa už používa.';
@@ -900,5 +900,43 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Predvoľba „$name“ bola uložená.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Titulky sa natrvalo vykreslia do obrazu. Sú viditeľné v každom prehrávači a neskôr sa nedajú vypnúť.\n\nPodporuje súbory SRT a ASS. Veľkosť textu, umiestnenie a prepínateľné titulky nájdete v expertnom režime.';
+
+  @override
+  String get streamCopyLabel => 'Originál (kopírovať)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Originál (kopírovať) zachová stopu bez zmeny a bez nového kódovania. Je to veľmi rýchle a bez straty kvality, súbor sa však ani nezmenší. Formáty, ktoré kodek nepodporujú, sú zakázané.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Hodí sa, keď chcete skonvertovať len zvuk a obraz má zostať bez zmeny.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Odporúča sa, keď chcete skonvertovať len video a zvuk má zostať bez zmeny.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video sa skopíruje bez zmeny. Kvalita, rozlíšenie a snímková frekvencia zostanú ako v origináli.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Skopírované video môže začínať iba na kľúčovej snímke. Začne v čase $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format nemôže pri kopírovaní videa obsahovať titulky. Vyberte iný formát alebo titulky odstráňte.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videá, ktoré sa nedajú skopírovať a budú znova zakódované: $count';
   }
 }

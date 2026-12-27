@@ -258,11 +258,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → sem perdas (ficheiro muito grande)\n18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas de qualidade visíveis\n51 → qualidade mais baixa\n\nRecomendação: 18–28';
+      '18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas de qualidade visíveis\n51 → qualidade mais baixa\n\nRecomendação: 18–28\n\nH.265: 28 produz ficheiros muito mais pequenos com qualidade ligeiramente inferior à do H.264 a 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → sem perdas (ficheiro muito grande)\n25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas de qualidade visíveis\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.';
+      '25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas de qualidade visíveis\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolução';
@@ -875,14 +875,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'O ficheiro de legendas e o intervalo de corte não são guardados.';
+      'O ficheiro de legendas e a área de corte não são guardados.';
 
   @override
   String get presetNameTaken => 'Este nome já está a ser utilizado.';
 
   @override
   String presetOverwriteContent(String name) {
-    return '“$name” já existe. Substituir?';
+    return '«$name» já existe. Substituir?';
   }
 
   @override
@@ -896,12 +896,50 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String presetDeleteContent(String name) {
-    return 'Eliminar a predefinição “$name”?';
+    return 'Eliminar a predefinição «$name»?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'Predefinição “$name” guardada.';
+    return 'Predefinição «$name» guardada.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'As legendas são gravadas permanentemente na imagem. São visíveis em qualquer leitor e não podem ser desativadas depois.\n\nSuporta ficheiros SRT e ASS. O tamanho do texto, a posição e as legendas ativáveis estão disponíveis no modo Especialista.';
+
+  @override
+  String get streamCopyLabel => 'Original (copiar)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copiar) mantém a faixa tal como está, sem a recodificar. É muito rápido e sem perda de qualidade, mas o ficheiro também não fica mais pequeno. Os formatos que não suportam o codec estão desativados.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Útil se quiser converter apenas o som e manter a imagem inalterada.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recomendado se quiser converter apenas o vídeo e manter o som inalterado.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'O vídeo é copiado sem alterações. A qualidade, a resolução e a taxa de fotogramas mantêm-se como no original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Um vídeo copiado só pode começar num fotograma-chave. Vai começar em $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format não pode conter legendas quando o vídeo é copiado. Escolha outro formato ou remova as legendas.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Vídeos que não podem ser copiados e serão recodificados: $count';
   }
 }
 
@@ -1159,11 +1197,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get crfInfoContent =>
-      '0 → sem perdas (arquivo muito grande)\n18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas visíveis de qualidade\n51 → qualidade mais baixa\n\nRecomendação: 18–28';
+      '18 → visualmente quase sem perdas\n23 → Padrão (bom equilíbrio)\n28 → perdas visíveis de qualidade\n51 → qualidade mais baixa\n\nRecomendação: 18–28\n\nH.265: 28 gera arquivos muito menores com qualidade um pouco inferior à do H.264 em 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → sem perdas (arquivo muito grande)\n25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas visíveis de qualidade\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.';
+      '25 → visualmente quase sem perdas\n30 → Padrão (bom equilíbrio)\n38 → perdas visíveis de qualidade\n63 → qualidade mais baixa\n\nRecomendação: 25–38\n\nO VP9 e o AV1 usam uma escala de 0–63: o mesmo número significa uma qualidade diferente da do H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolução';
@@ -1774,7 +1812,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get presetSaveHint =>
-      'O arquivo de legendas e o intervalo de corte não são salvos.';
+      'O arquivo de legendas e a área de corte não são salvos.';
 
   @override
   String get presetNameTaken => 'Este nome já está em uso.';
@@ -1801,5 +1839,43 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String presetSaved(String name) {
     return 'Predefinição “$name” salva.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'As legendas são gravadas permanentemente na imagem. Elas aparecem em qualquer player e não podem ser desativadas depois.\n\nCompatível com arquivos SRT e ASS. O tamanho do texto, a posição e as legendas ativáveis estão disponíveis no modo Avançado.';
+
+  @override
+  String get streamCopyLabel => 'Original (copiar)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (copiar) mantém a faixa como está, sem recodificar. É muito rápido e sem perda de qualidade, mas o arquivo também não fica menor. Os formatos que não aceitam o codec ficam desativados.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Útil se você quiser converter apenas o som e manter a imagem inalterada.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Recomendado se você quiser converter apenas o vídeo e manter o som inalterado.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'O vídeo é copiado sem alterações. A qualidade, a resolução e a taxa de quadros continuam como no original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Um vídeo copiado só pode começar em um quadro-chave. Ele vai começar em $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format não aceita legendas quando o vídeo é copiado. Escolha outro formato ou remova as legendas.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Vídeos que não podem ser copiados e serão recodificados: $count';
   }
 }

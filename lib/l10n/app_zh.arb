@@ -77,8 +77,8 @@
   "convertButton": "转换",
   "crfLabel": "视频画质（CRF）",
   "crfInfoTitle": "CRF — 视频画质",
-  "crfInfoContent": "0 → 无损（文件非常大）\n18 → 视觉上接近无损\n23 → 标准（较为均衡）\n28 → 画质有明显损失\n51 → 最低画质\n\n建议：18–28",
-  "crfInfoContentWideScale": "0 → 无损（文件非常大）\n25 → 视觉上接近无损\n30 → 标准（较为均衡）\n38 → 画质有明显损失\n63 → 最低画质\n\n建议：25–38\n\nVP9 和 AV1 使用 0–63 的范围：同一数值对应的画质与 H.264/H.265 不同。",
+  "crfInfoContent": "18 → 视觉上接近无损\n23 → 标准（较为均衡）\n28 → 画质有明显损失\n51 → 最低画质\n\n建议：18–28\n\nH.265：设为 28 时，文件小得多，画质略低于 H.264 的 23。",
+  "crfInfoContentWideScale": "25 → 视觉上接近无损\n30 → 标准（较为均衡）\n38 → 画质有明显损失\n63 → 最低画质\n\n建议：25–38\n\nVP9 和 AV1 使用 0–63 的范围：同一数值对应的画质与 H.264/H.265 不同。",
   "resolutionLabel": "分辨率",
   "resolutionInfoTitle": "常用分辨率",
   "resolutionInfoContent": "3840 × 2160 — 4K 超高清（UHD）\n2560 × 1440 — 2K QHD\n1920 × 1080 — 全高清（Full HD）\n1280 ×  720 — 高清（HD）\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\n提示：将其中一项留空 = 自动按比例计算该项数值。",
@@ -265,5 +265,14 @@
   "presetRename": "重命名预设",
   "presetDelete": "删除预设",
   "presetDeleteContent": "要删除预设“{name}”吗？",
-  "presetSaved": "已保存预设“{name}”。"
+  "presetSaved": "已保存预设“{name}”。",
+  "normalSubtitlesInfoContent": "字幕会永久绘制到画面中。它们在任何播放器中都可见，之后无法关闭。\n\n支持 SRT 和 ASS 文件。字号、位置和可开关字幕可在专家模式中使用。",
+  "streamCopyLabel": "原始（复制）",
+  "streamCopyInfoContent": "“原始（复制）”会原样保留轨道，不重新编码。速度非常快且没有质量损失，但文件也不会变小。不支持该编解码器的格式会被禁用。",
+  "streamCopyVideoUse": "适合只想转换声音、保持画面不变的情况。",
+  "streamCopyAudioUse": "建议在只想转换视频、保持声音不变时使用。",
+  "streamCopyVideoHint": "视频将原样复制。画质、分辨率和帧率与原始视频保持一致。",
+  "streamCopyStartHint": "复制的视频只能从关键帧开始。将从 {time} 开始。",
+  "streamCopySubtitlesHint": "复制视频时，{format} 无法包含字幕。请选择其他格式或移除字幕。",
+  "streamCopyBatchHint": "无法复制、将重新编码的视频：{count}"
 }

@@ -258,11 +258,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → verlustfrei (sehr große Datei)\n18 → visuell nahezu verlustfrei\n23 → Standard (gute Balance)\n28 → sichtbare Qualitätseinbußen\n51 → niedrigste Qualität\n\nEmpfehlung: 18–28';
+      '18 → visuell nahezu verlustfrei\n23 → Standard (gute Balance)\n28 → sichtbare Qualitätseinbußen\n51 → niedrigste Qualität\n\nEmpfehlung: 18–28\n\nH.265: 28 ergibt deutlich kleinere Dateien bei etwas geringerer Qualität als H.264 mit 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → verlustfrei (sehr große Datei)\n25 → visuell nahezu verlustfrei\n30 → Standard (gute Balance)\n38 → sichtbare Qualitätseinbußen\n63 → niedrigste Qualität\n\nEmpfehlung: 25–38\n\nVP9 und AV1 nutzen eine 0–63-Skala: Derselbe Wert entspricht einer anderen Qualität als bei H.264/H.265.';
+      '25 → visuell nahezu verlustfrei\n30 → Standard (gute Balance)\n38 → sichtbare Qualitätseinbußen\n63 → niedrigste Qualität\n\nEmpfehlung: 25–38\n\nVP9 und AV1 nutzen eine 0–63-Skala: Derselbe Wert entspricht einer anderen Qualität als bei H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Auflösung';
@@ -901,5 +901,43 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Voreinstellung „$name“ gespeichert.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Die Untertitel werden fest ins Bild gezeichnet. Sie sind in jedem Player sichtbar und lassen sich später nicht mehr ausschalten.\n\nUnterstützt SRT- und ASS-Dateien. Textgröße, Position und zuschaltbare Untertitel gibt es im Expert-Modus.';
+
+  @override
+  String get streamCopyLabel => 'Original (kopieren)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (kopieren) übernimmt die Spur, ohne sie neu zu kodieren. Das geht sehr schnell und ohne Qualitätsverlust, die Datei wird aber auch nicht kleiner. Formate, die den Codec nicht aufnehmen können, sind gesperrt.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Praktisch, wenn nur der Ton konvertiert werden und das Bild unverändert bleiben soll.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Empfohlen, wenn nur das Video konvertiert werden und der Ton unverändert bleiben soll.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Das Video wird unverändert kopiert. Qualität, Auflösung und Bildrate bleiben wie im Original.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Ein kopiertes Video kann nur an einem Keyframe beginnen. Es startet bei $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format kann beim Kopieren des Videos keine Untertitel aufnehmen. Wähle ein anderes Format oder entferne die Untertitel.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videos, die sich nicht kopieren lassen und neu kodiert werden: $count';
   }
 }

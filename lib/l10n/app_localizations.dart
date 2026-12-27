@@ -624,13 +624,13 @@ abstract class AppLocalizations {
   /// Inhalt des CRF-Info-Dialogs
   ///
   /// In en, this message translates to:
-  /// **'0 → lossless (very large file)\n18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28'**
+  /// **'18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28\n\nH.265: 28 gives much smaller files at slightly lower quality than H.264 at 23.'**
   String get crfInfoContent;
 
   /// CRF-Erklärung für die 0–63-Skala von VP9 und AV1
   ///
   /// In en, this message translates to:
-  /// **'0 → lossless (very large file)\n25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.'**
+  /// **'25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.'**
   String get crfInfoContentWideScale;
 
   /// Label für die Breite/Höhe-Felder
@@ -1758,6 +1758,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preset “{name}” saved.'**
   String presetSaved(String name);
+
+  /// Info-Dialog zu Untertiteln im Normal-Modus
+  ///
+  /// In en, this message translates to:
+  /// **'The subtitles are drawn permanently into the picture. They are visible in every player and cannot be turned off later.\n\nSupports SRT and ASS files. Text size, position and switchable subtitles are available in Expert mode.'**
+  String get normalSubtitlesInfoContent;
+
+  /// Chip in der Codec-Auswahl: Spur ohne Neukodierung übernehmen. Kurz halten.
+  ///
+  /// In en, this message translates to:
+  /// **'Original (copy)'**
+  String get streamCopyLabel;
+
+  /// Absatz im Info-Dialog zu Video- und Audio-Codec; nennt den Chip aus streamCopyLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Original (copy) keeps the track as it is, without re-encoding. This is very fast and loses no quality, but the file does not get smaller either. Formats that cannot hold the codec are disabled.'**
+  String get streamCopyInfoContent;
+
+  /// Letzter Satz zu streamCopyInfoContent im Info-Dialog zum Video-Codec; nicht wie der Schalter „Nur Audio“ formulieren, der das Bild weglässt
+  ///
+  /// In en, this message translates to:
+  /// **'Useful if you only want to convert the sound and leave the picture unchanged.'**
+  String get streamCopyVideoUse;
+
+  /// Letzter Satz zu streamCopyInfoContent im Info-Dialog zum Audio-Codec
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended if you only want to convert the video and leave the sound unchanged.'**
+  String get streamCopyAudioUse;
+
+  /// Hinweis über den gesperrten Videoeinstellungen beim Kopieren
+  ///
+  /// In en, this message translates to:
+  /// **'The video is copied unchanged. Quality, resolution and frame rate stay as in the original.'**
+  String get streamCopyVideoHint;
+
+  /// Unter dem Trim-Regler: tatsächlicher Start beim Kopieren
+  ///
+  /// In en, this message translates to:
+  /// **'A copied video can only start at a keyframe. It will start at {time}.'**
+  String streamCopyStartHint(String time);
+
+  /// Untertitel gewählt, aber das Format kann beim Kopieren keine aufnehmen
+  ///
+  /// In en, this message translates to:
+  /// **'{format} cannot hold subtitles when the video is copied. Choose another format or remove the subtitles.'**
+  String streamCopySubtitlesHint(String format);
+
+  /// Anzahl der Videos im Batch, die neu kodiert werden. Zahl am Ende, damit keine Pluralform nötig ist.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos that cannot be copied and will be re-encoded: {count}'**
+  String streamCopyBatchHint(int count);
 }
 
 class _AppLocalizationsDelegate

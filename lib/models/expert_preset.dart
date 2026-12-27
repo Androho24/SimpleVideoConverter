@@ -50,9 +50,16 @@ class ExpertPreset {
   static String suggestName(ExpertSettings s) {
     if (s.audioOnly) {
       return [
-        MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
-        '${s.audioBitrate} kbps',
+        if (s.copyAudio)
+          'Original'
+        else ...[
+          MediaFormatCompatibility.audioCodecLabel(s.audioCodec),
+          '${s.audioBitrate} kbps',
+        ],
       ].join(' · ');
+    }
+    if (s.copyVideo) {
+      return 'Original · ${MediaFormatCompatibility.labelFor(s.container)}';
     }
     final shortSide = s.resolutionPreset == ExpertSettings.customResolution
         ? min(s.width, s.height)
@@ -106,6 +113,8 @@ class ExpertPreset {
     'container': s.container,
     'audioOnly': s.audioOnly,
     'hardwareEncoder': s.hardwareEncoder,
+    'copyVideo': s.copyVideo,
+    'copyAudio': s.copyAudio,
     'subtitleMode': s.subtitleMode.name,
     'subtitleTextSize': s.subtitleTextSize.name,
     'subtitlePosition': s.subtitlePosition.name,
@@ -141,6 +150,8 @@ class ExpertPreset {
         (c) => c.audioCodecs.contains(v),
       ),
     );
+    final copyVideo = read('copyVideo', d.copyVideo);
+    final copyAudio = read('copyAudio', d.copyAudio);
     final hardwareEncoder =
         read('hardwareEncoder', d.hardwareEncoder) &&
         videoCodec == MediaFormatCompatibility.videoCodecH265;
@@ -191,13 +202,23 @@ class ExpertPreset {
         d.audioChannels,
         const {0, 1, 2, 6}.contains,
       ),
-      container: MediaFormatCompatibility.preferredContainer(
-        videoCodec: videoCodec,
-        audioCodec: audioCodec,
-        currentContainer: read('container', d.container),
-      ),
+      // Beim Kopieren entscheidet der Codec des Videos über das Format, nicht
+      // der gespeicherte. Das prüft StreamCopy.fit, sobald ein Video da ist.
+      container: copyVideo || copyAudio
+          ? read(
+              'container',
+              d.container,
+              (v) => MediaFormatCompatibility.optionFor(v) != null,
+            )
+          : MediaFormatCompatibility.preferredContainer(
+              videoCodec: videoCodec,
+              audioCodec: audioCodec,
+              currentContainer: read('container', d.container),
+            ),
       audioOnly: read('audioOnly', d.audioOnly),
       hardwareEncoder: hardwareEncoder,
+      copyVideo: copyVideo,
+      copyAudio: copyAudio,
       subtitleMode: readEnum(
         'subtitleMode',
         SubtitleMode.values,

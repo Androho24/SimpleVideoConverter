@@ -257,11 +257,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → बिना हानि के (बहुत बड़ी फ़ाइल)\n18 → लगभग बिना हानि के\n23 → मानक (अच्छा संतुलन)\n28 → गुणवत्ता में स्पष्ट कमी\n51 → सबसे कम गुणवत्ता\n\nअनुशंसा: 18–28';
+      '18 → लगभग बिना हानि के\n23 → मानक (अच्छा संतुलन)\n28 → गुणवत्ता में स्पष्ट कमी\n51 → सबसे कम गुणवत्ता\n\nअनुशंसा: 18–28\n\nH.265: 28 पर फ़ाइलें काफ़ी छोटी होती हैं, लेकिन गुणवत्ता 23 वाले H.264 से थोड़ी कम होती है।';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → बिना हानि के (बहुत बड़ी फ़ाइल)\n25 → लगभग बिना हानि के\n30 → मानक (अच्छा संतुलन)\n38 → गुणवत्ता में स्पष्ट कमी\n63 → सबसे कम गुणवत्ता\n\nअनुशंसा: 25–38\n\nVP9 और AV1 0–63 पैमाने का उपयोग करते हैं: वही संख्या H.264/H.265 की तुलना में अलग गुणवत्ता दर्शाती है।';
+      '25 → लगभग बिना हानि के\n30 → मानक (अच्छा संतुलन)\n38 → गुणवत्ता में स्पष्ट कमी\n63 → सबसे कम गुणवत्ता\n\nअनुशंसा: 25–38\n\nVP9 और AV1 0–63 पैमाने का उपयोग करते हैं: वही संख्या H.264/H.265 की तुलना में अलग गुणवत्ता दर्शाती है।';
 
   @override
   String get resolutionLabel => 'रिज़ॉल्यूशन';
@@ -870,18 +870,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get presetName => 'नाम';
 
   @override
-  String get presetSaveHint => 'सबटाइटल फ़ाइल और ट्रिम रेंज सेव नहीं होती हैं।';
+  String get presetSaveHint =>
+      'सबटाइटल फ़ाइल और ट्रिम क्षेत्र सेव नहीं होते हैं।';
 
   @override
   String get presetNameTaken => 'यह नाम पहले से इस्तेमाल में है।';
 
   @override
   String presetOverwriteContent(String name) {
-    return '“$name” पहले से मौजूद है। क्या इसे बदलना है?';
+    return '“$name” पहले से मौजूद है। क्या इसे ओवरराइट करें?';
   }
 
   @override
-  String get presetOverwrite => 'बदलें';
+  String get presetOverwrite => 'ओवरराइट करें';
 
   @override
   String get presetRename => 'प्रीसेट का नाम बदलें';
@@ -897,5 +898,43 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'प्रीसेट “$name” सेव हो गया।';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'सबटाइटल स्थायी रूप से तस्वीर में जोड़ दिए जाते हैं। वे हर प्लेयर में दिखते हैं और बाद में बंद नहीं किए जा सकते।\n\nSRT और ASS फ़ाइलें समर्थित हैं। टेक्स्ट का आकार, स्थिति और चालू-बंद किए जा सकने वाले सबटाइटल विशेषज्ञ मोड में उपलब्ध हैं।';
+
+  @override
+  String get streamCopyLabel => 'मूल (कॉपी)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'मूल (कॉपी) ट्रैक को दोबारा एन्कोड किए बिना ज्यों का त्यों रखता है। यह बहुत तेज़ है और गुणवत्ता नहीं घटती, लेकिन फ़ाइल भी छोटी नहीं होती। जो फ़ॉर्मैट इस कोडेक का समर्थन नहीं करते, वे बंद रहते हैं।';
+
+  @override
+  String get streamCopyVideoUse =>
+      'तब उपयोगी, जब आप केवल ध्वनि कन्वर्ट करना चाहते हैं और चित्र को वैसा ही रखना चाहते हैं।';
+
+  @override
+  String get streamCopyAudioUse =>
+      'तब अनुशंसित, जब आप केवल वीडियो कन्वर्ट करना चाहते हैं और ध्वनि को वैसा ही रखना चाहते हैं।';
+
+  @override
+  String get streamCopyVideoHint =>
+      'वीडियो बिना बदलाव के कॉपी किया जाता है। गुणवत्ता, रिज़ॉल्यूशन और फ़्रेम रेट मूल जैसे ही रहते हैं।';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'कॉपी किया गया वीडियो केवल कीफ़्रेम से शुरू हो सकता है। यह $time से शुरू होगा।';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return 'वीडियो कॉपी करते समय $format में सबटाइटल नहीं रखे जा सकते। कोई दूसरा फ़ॉर्मैट चुनें या सबटाइटल हटाएँ।';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'वे वीडियो जो कॉपी नहीं हो सकते और दोबारा एन्कोड होंगे: $count';
   }
 }

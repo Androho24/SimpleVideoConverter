@@ -258,11 +258,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → bez gubitaka (vrlo velika datoteka)\n18 → gotovo bez vidljivih gubitaka\n23 → standardno (dobar omjer kvalitete i veličine)\n28 → vidljiv gubitak kvalitete\n51 → najniža kvaliteta\n\nPreporučeno: 18–28';
+      '18 → gotovo bez vidljivih gubitaka\n23 → standardno (dobar omjer kvalitete i veličine)\n28 → vidljiv gubitak kvalitete\n51 → najniža kvaliteta\n\nPreporučeno: 18–28\n\nH.265: 28 daje znatno manje datoteke uz nešto nižu kvalitetu nego H.264 s 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → bez gubitaka (vrlo velika datoteka)\n25 → gotovo bez vidljivih gubitaka\n30 → standardno (dobar omjer kvalitete i veličine)\n38 → vidljiv gubitak kvalitete\n63 → najniža kvaliteta\n\nPreporučeno: 25–38\n\nVP9 i AV1 koriste ljestvicu 0–63: ista vrijednost označava drukčiju kvalitetu nego kod H.264/H.265.';
+      '25 → gotovo bez vidljivih gubitaka\n30 → standardno (dobar omjer kvalitete i veličine)\n38 → vidljiv gubitak kvalitete\n63 → najniža kvaliteta\n\nPreporučeno: 25–38\n\nVP9 i AV1 koriste ljestvicu 0–63: ista vrijednost označava drukčiju kvalitetu nego kod H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Razlučivost';
@@ -876,7 +876,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Datoteka s titlovima i raspon rezanja ne spremaju se.';
+      'Datoteka s titlovima i raspon obrezivanja ne spremaju se.';
 
   @override
   String get presetNameTaken => 'Taj se naziv već koristi.';
@@ -903,5 +903,43 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Predložak „$name” spremljen je.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Titlovi se trajno ugrađuju u sliku. Vidljivi su u svakom reproduktoru i kasnije se ne mogu isključiti.\n\nPodržane su SRT i ASS datoteke. Veličina teksta, položaj i titlovi koji se mogu uključiti ili isključiti dostupni su u stručnom načinu rada.';
+
+  @override
+  String get streamCopyLabel => 'Izvornik (kopiraj)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Izvornik (kopiraj) zadržava zapis kakav jest, bez ponovnog kodiranja. Vrlo je brzo i bez gubitka kvalitete, ali datoteka neće biti manja. Formati koji ne podržavaju kodek onemogućeni su.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Korisno ako želite pretvoriti samo zvuk, a sliku ostaviti nepromijenjenu.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Preporučuje se ako želite pretvoriti samo video, a zvuk ostaviti nepromijenjen.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video se kopira bez promjena. Kvaliteta, razlučivost i broj sličica u sekundi ostaju kao u izvorniku.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Kopirani video može početi samo na ključnoj sličici. Počet će na $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format ne može sadržavati titlove kada se video kopira. Odaberite drugi format ili uklonite titlove.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videozapisi koji se ne mogu kopirati i bit će ponovno kodirani: $count';
   }
 }

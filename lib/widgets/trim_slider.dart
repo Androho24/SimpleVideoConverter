@@ -23,6 +23,10 @@ class TrimSlider extends StatelessWidget {
   /// sind „Start hier“/„Ende hier“ ausgeblendet.
   final Future<int?> Function()? readPositionMs;
 
+  /// Tatsächlicher Start in ms, wenn das Video kopiert wird: der Keyframe vor
+  /// [trimStart]. Null, wenn genau geschnitten wird.
+  final int? copyStartMs;
+
   const TrimSlider({
     super.key,
     required this.trimStart,
@@ -31,6 +35,7 @@ class TrimSlider extends StatelessWidget {
     required this.metadata,
     required this.onChanged,
     this.readPositionMs,
+    this.copyStartMs,
   });
 
   TrimRange get _range => TrimRange(trimStart, trimEnd);
@@ -73,6 +78,11 @@ class TrimSlider extends StatelessWidget {
         TrimRange.format(ms, durationMs: duration, decimalSeparator: separator);
     final enabled = !isConverting && duration > TrimRange.minLengthMs;
     final canReadPosition = readPositionMs != null;
+    final copyStart = copyStartMs;
+    // Unter einem Feinschritt zeigen beide Angaben dieselbe Zeit.
+    final showsCopyStart =
+        copyStart != null &&
+        _range.startMs(duration) - copyStart >= TrimRange.nudgeStepMs;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,6 +131,17 @@ class TrimSlider extends StatelessWidget {
             ),
           ],
         ),
+        if (showsCopyStart)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              l.streamCopyStartHint(format(copyStart)),
+              key: const ValueKey('trim_copy_start_hint'),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
       ],
     );
   }

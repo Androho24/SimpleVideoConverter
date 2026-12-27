@@ -258,11 +258,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → tabsfri (meget stor fil)\n18 → visuelt næsten tabsfri\n23 → standard (god balance)\n28 → synligt kvalitetstab\n51 → laveste kvalitet\n\nAnbefalet: 18–28';
+      '18 → visuelt næsten tabsfri\n23 → standard (god balance)\n28 → synligt kvalitetstab\n51 → laveste kvalitet\n\nAnbefalet: 18–28\n\nH.265: 28 giver meget mindre filer med lidt lavere kvalitet end H.264 ved 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → tabsfri (meget stor fil)\n25 → visuelt næsten tabsfri\n30 → standard (god balance)\n38 → synligt kvalitetstab\n63 → laveste kvalitet\n\nAnbefalet: 25–38\n\nVP9 og AV1 bruger en skala fra 0–63: Den samme værdi svarer til en anden kvalitet end med H.264/H.265.';
+      '25 → visuelt næsten tabsfri\n30 → standard (god balance)\n38 → synligt kvalitetstab\n63 → laveste kvalitet\n\nAnbefalet: 25–38\n\nVP9 og AV1 bruger en skala fra 0–63: Den samme værdi svarer til en anden kvalitet end med H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Opløsning';
@@ -873,7 +873,8 @@ class AppLocalizationsDa extends AppLocalizations {
   String get presetName => 'Navn';
 
   @override
-  String get presetSaveHint => 'Undertekstfilen og trimområdet gemmes ikke.';
+  String get presetSaveHint =>
+      'Undertekstfilen og trimningsområdet gemmes ikke.';
 
   @override
   String get presetNameTaken => 'Navnet er allerede i brug.';
@@ -900,5 +901,43 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Forudindstillingen “$name” er gemt.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Underteksterne tegnes fast ind i billedet. De kan ses i alle afspillere og kan ikke slås fra senere.\n\nUnderstøtter SRT- og ASS-filer. Tekststørrelse, placering og undertekster, der kan slås til og fra, findes i Eksperttilstand.';
+
+  @override
+  String get streamCopyLabel => 'Original (kopiér)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Original (kopiér) beholder sporet, som det er, uden ny kodning. Det går meget hurtigt og uden kvalitetstab, men filen bliver heller ikke mindre. Formater, der ikke understøtter codecen, er deaktiveret.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Praktisk, hvis kun lyden skal konverteres, og billedet skal forblive uændret.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Anbefales, hvis kun videoen skal konverteres, og lyden skal forblive uændret.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Videoen kopieres uændret. Kvalitet, opløsning og billedhastighed forbliver som i originalen.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'En kopieret video kan kun begynde ved et nøglebillede. Den starter ved $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format kan ikke indeholde undertekster, når videoen kopieres. Vælg et andet format, eller fjern underteksterne.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videoer, der ikke kan kopieres og vil blive kodet på ny: $count';
   }
 }

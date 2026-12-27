@@ -257,11 +257,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → tanpa kehilangan kualiti (fail sangat besar)\n18 → hampir tiada kehilangan kualiti secara visual\n23 → standard (seimbang)\n28 → kehilangan kualiti yang ketara\n51 → kualiti paling rendah\n\nDisyorkan: 18–28';
+      '18 → hampir tiada kehilangan kualiti secara visual\n23 → standard (seimbang)\n28 → kehilangan kualiti yang ketara\n51 → kualiti paling rendah\n\nDisyorkan: 18–28\n\nH.265: 28 menghasilkan fail yang jauh lebih kecil dengan kualiti sedikit lebih rendah daripada H.264 pada 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → tanpa kehilangan kualiti (fail sangat besar)\n25 → hampir tiada kehilangan kualiti secara visual\n30 → standard (seimbang)\n38 → kehilangan kualiti yang ketara\n63 → kualiti paling rendah\n\nDisyorkan: 25–38\n\nVP9 dan AV1 menggunakan skala 0–63: nilai yang sama mewakili kualiti yang berbeza berbanding H.264/H.265.';
+      '25 → hampir tiada kehilangan kualiti secara visual\n30 → standard (seimbang)\n38 → kehilangan kualiti yang ketara\n63 → kualiti paling rendah\n\nDisyorkan: 25–38\n\nVP9 dan AV1 menggunakan skala 0–63: nilai yang sama mewakili kualiti yang berbeza berbanding H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolusi';
@@ -853,26 +853,26 @@ class AppLocalizationsMs extends AppLocalizations {
   String get welcomeStart => 'Mari mulakan';
 
   @override
-  String get presetLabel => 'Praset';
+  String get presetLabel => 'Pratetap';
 
   @override
   String get presetDefault => 'Lalai';
 
   @override
-  String get presetModified => 'Praset (diubah)';
+  String get presetModified => 'Pratetap (diubah)';
 
   @override
-  String get presetNew => 'Praset baharu';
+  String get presetNew => 'Pratetap baharu';
 
   @override
-  String get presetSave => 'Simpan praset';
+  String get presetSave => 'Simpan pratetap';
 
   @override
   String get presetName => 'Nama';
 
   @override
   String get presetSaveHint =>
-      'Fail sari kata dan julat potongan tidak disimpan.';
+      'Fail sari kata dan julat pangkasan tidak disimpan.';
 
   @override
   String get presetNameTaken => 'Nama ini sudah digunakan.';
@@ -886,18 +886,56 @@ class AppLocalizationsMs extends AppLocalizations {
   String get presetOverwrite => 'Tulis ganti';
 
   @override
-  String get presetRename => 'Namakan semula praset';
+  String get presetRename => 'Namakan semula pratetap';
 
   @override
-  String get presetDelete => 'Padam praset';
+  String get presetDelete => 'Padam pratetap';
 
   @override
   String presetDeleteContent(String name) {
-    return 'Padam praset “$name”?';
+    return 'Padam pratetap “$name”?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'Praset “$name” disimpan.';
+    return 'Pratetap “$name” disimpan.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Sari kata diterapkan secara kekal pada gambar. Ia kelihatan dalam setiap pemain dan tidak boleh dimatikan kemudian.\n\nMenyokong fail SRT dan ASS. Saiz teks, kedudukan dan sari kata yang boleh dihidupkan atau dimatikan tersedia dalam Mod Pakar.';
+
+  @override
+  String get streamCopyLabel => 'Asal (salin)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Asal (salin) mengekalkan trek seadanya tanpa pengekodan semula. Ia sangat pantas dan tanpa kehilangan kualiti, tetapi fail juga tidak menjadi lebih kecil. Format yang tidak menyokong kodek dinyahaktifkan.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Berguna jika anda hanya mahu menukar bunyi dan mengekalkan gambar.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Disyorkan jika anda hanya mahu menukar video dan mengekalkan bunyi.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video disalin tanpa perubahan. Kualiti, resolusi dan kadar bingkai kekal seperti asal.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Video yang disalin hanya boleh bermula pada bingkai utama. Ia akan bermula pada $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format tidak boleh memuatkan sari kata apabila video disalin. Pilih format lain atau alih keluar sari kata.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Video yang tidak boleh disalin dan akan dikodkan semula: $count';
   }
 }

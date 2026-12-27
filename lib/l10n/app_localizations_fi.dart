@@ -257,11 +257,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → häviötön (erittäin suuri tiedosto)\n18 → silmämääräisesti lähes häviötön\n23 → vakio (hyvä tasapaino)\n28 → näkyvää laadun heikkenemistä\n51 → heikoin laatu\n\nSuositus: 18–28';
+      '18 → silmämääräisesti lähes häviötön\n23 → vakio (hyvä tasapaino)\n28 → näkyvää laadun heikkenemistä\n51 → heikoin laatu\n\nSuositus: 18–28\n\nH.265: arvo 28 tuottaa paljon pienempiä tiedostoja hieman heikommalla laadulla kuin H.264 arvolla 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → häviötön (erittäin suuri tiedosto)\n25 → silmämääräisesti lähes häviötön\n30 → vakio (hyvä tasapaino)\n38 → näkyvää laadun heikkenemistä\n63 → heikoin laatu\n\nSuositus: 25–38\n\nVP9 ja AV1 käyttävät asteikkoa 0–63: sama arvo vastaa eri laatua kuin H.264/H.265-koodekeilla.';
+      '25 → silmämääräisesti lähes häviötön\n30 → vakio (hyvä tasapaino)\n38 → näkyvää laadun heikkenemistä\n63 → heikoin laatu\n\nSuositus: 25–38\n\nVP9 ja AV1 käyttävät asteikkoa 0–63: sama arvo vastaa eri laatua kuin H.264/H.265-koodekeilla.';
 
   @override
   String get resolutionLabel => 'Tarkkuus';
@@ -900,5 +900,43 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Esiasetus ”$name” tallennettu.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Tekstitykset piirretään pysyvästi kuvaan. Ne näkyvät kaikissa soittimissa, eikä niitä voi myöhemmin poistaa käytöstä.\n\nTukee SRT- ja ASS-tiedostoja. Tekstin koko, sijainti ja valittavat tekstitykset ovat asiantuntijatilassa.';
+
+  @override
+  String get streamCopyLabel => 'Alkuperäinen (kopioi)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Alkuperäinen (kopioi) säilyttää raidan sellaisenaan ilman uudelleenkoodausta. Se on erittäin nopeaa eikä laatu heikkene, mutta tiedosto ei myöskään pienene. Muodot, jotka eivät tue koodekkia, ovat poissa käytöstä.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Kätevä, kun haluat muuntaa vain äänen ja pitää kuvan ennallaan.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Suositellaan, kun haluat muuntaa vain videon ja pitää äänen ennallaan.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Video kopioidaan muuttamattomana. Laatu, tarkkuus ja kuvanopeus säilyvät alkuperäisinä.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Kopioitu video voi alkaa vain avainkuvasta. Se alkaa kohdasta $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return '$format ei voi sisältää tekstityksiä, kun video kopioidaan. Valitse toinen muoto tai poista tekstitykset.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Videot, joita ei voi kopioida ja jotka koodataan uudelleen: $count';
   }
 }

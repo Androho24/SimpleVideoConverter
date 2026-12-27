@@ -190,13 +190,21 @@ void main() {
     test('waits until enough has been encoded', () {
       expect(
         OutputSizeEstimator.projectedFinalBytes(
-          currentBytes: 1000,
+          currentBytes: 1000000,
           progress: 0.04,
         ),
         isNull,
       );
       expect(
         OutputSizeEstimator.projectedFinalBytes(currentBytes: 0, progress: 0.5),
+        isNull,
+      );
+      // Vor dem zweiten 256-KB-Block sagt die Dateigröße nichts aus.
+      expect(
+        OutputSizeEstimator.projectedFinalBytes(
+          currentBytes: 262144,
+          progress: 0.2,
+        ),
         isNull,
       );
     });
@@ -207,7 +215,7 @@ void main() {
           currentBytes: 12000000,
           progress: 0.25,
         ),
-        48000000,
+        (12000000 + 131072) * 4,
       );
       expect(
         OutputSizeEstimator.projectedFinalBytes(

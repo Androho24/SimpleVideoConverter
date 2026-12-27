@@ -258,11 +258,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → veszteségmentes (nagyon nagy fájl)\n18 → szemre szinte veszteségmentes\n23 → szokásos (jó egyensúly)\n28 → látható minőségromlás\n51 → legalacsonyabb minőség\n\nAjánlott: 18–28';
+      '18 → szemre szinte veszteségmentes\n23 → szokásos (jó egyensúly)\n28 → látható minőségromlás\n51 → legalacsonyabb minőség\n\nAjánlott: 18–28\n\nH.265: a 28-as érték sokkal kisebb fájlokat ad, kissé gyengébb minőségben, mint a H.264 23-as értékkel.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → veszteségmentes (nagyon nagy fájl)\n25 → szemre szinte veszteségmentes\n30 → szokásos (jó egyensúly)\n38 → látható minőségromlás\n63 → legalacsonyabb minőség\n\nAjánlott: 25–38\n\nA VP9 és az AV1 0–63 közötti skálát használ: ugyanaz az érték más minőséget jelent, mint a H.264/H.265 esetén.';
+      '25 → szemre szinte veszteségmentes\n30 → szokásos (jó egyensúly)\n38 → látható minőségromlás\n63 → legalacsonyabb minőség\n\nAjánlott: 25–38\n\nA VP9 és az AV1 0–63 közötti skálát használ: ugyanaz az érték más minőséget jelent, mint a H.264/H.265 esetén.';
 
   @override
   String get resolutionLabel => 'Felbontás';
@@ -855,19 +855,19 @@ class AppLocalizationsHu extends AppLocalizations {
   String get welcomeStart => 'Kezdjük';
 
   @override
-  String get presetLabel => 'Mentett beállítás';
+  String get presetLabel => 'Előbeállítás';
 
   @override
   String get presetDefault => 'Alapértelmezett';
 
   @override
-  String get presetModified => 'Mentett beállítás (módosítva)';
+  String get presetModified => 'Előbeállítás (módosítva)';
 
   @override
-  String get presetNew => 'Új beállítás';
+  String get presetNew => 'Új előbeállítás';
 
   @override
-  String get presetSave => 'Beállítás mentése';
+  String get presetSave => 'Előbeállítás mentése';
 
   @override
   String get presetName => 'Név';
@@ -888,18 +888,56 @@ class AppLocalizationsHu extends AppLocalizations {
   String get presetOverwrite => 'Felülírás';
 
   @override
-  String get presetRename => 'Beállítás átnevezése';
+  String get presetRename => 'Előbeállítás átnevezése';
 
   @override
-  String get presetDelete => 'Beállítás törlése';
+  String get presetDelete => 'Előbeállítás törlése';
 
   @override
   String presetDeleteContent(String name) {
-    return 'Törlöd a(z) „$name” beállítást?';
+    return 'Törlöd a(z) „$name” előbeállítást?';
   }
 
   @override
   String presetSaved(String name) {
-    return 'A(z) „$name” beállítás mentve.';
+    return 'A(z) „$name” előbeállítás mentve.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'A feliratok véglegesen a képre kerülnek. Minden lejátszóban láthatók, és később nem kapcsolhatók ki.\n\nSRT- és ASS-fájlokat támogat. A szövegméret, a pozíció és a kapcsolható feliratok a Szakértői módban érhetők el.';
+
+  @override
+  String get streamCopyLabel => 'Eredeti (másolás)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Az Eredeti (másolás) változatlanul, újrakódolás nélkül veszi át a sávot. Nagyon gyors és nincs minőségromlás, de a fájl sem lesz kisebb. A kodeket nem támogató formátumok le vannak tiltva.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Akkor hasznos, ha csak a hangot szeretnéd átalakítani, és a kép változatlan marad.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Akkor ajánlott, ha csak a videót szeretnéd átalakítani, és a hang változatlan marad.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'A videó változatlanul lesz átmásolva. A minőség, a felbontás és a képkockasebesség az eredeti marad.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'A másolt videó csak kulcskockánál kezdődhet. Kezdete: $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return 'A(z) $format nem tartalmazhat feliratot, ha a videó másolva van. Válassz másik formátumot, vagy távolítsd el a feliratot.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Nem másolható, ezért újrakódolt videók: $count';
   }
 }

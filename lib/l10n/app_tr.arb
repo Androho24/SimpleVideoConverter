@@ -85,8 +85,8 @@
   "crfLabel": "Video kalitesi (CRF)",
 
 "crfInfoTitle": "CRF — Video kalitesi",
-  "crfInfoContent": "0 → kayıpsız (çok büyük dosya)\n18 → görsel olarak neredeyse kayıpsız\n23 → Standart (iyi denge)\n28 → gözle görülür kalite kaybı\n51 → en düşük kalite\n\nÖneri: 18–28",
-  "crfInfoContentWideScale": "0 → kayıpsız (çok büyük dosya)\n25 → görsel olarak neredeyse kayıpsız\n30 → Standart (iyi denge)\n38 → gözle görülür kalite kaybı\n63 → en düşük kalite\n\nÖneri: 25–38\n\nVP9 ve AV1 0–63 ölçeğini kullanır: aynı sayı H.264/H.265’tekinden farklı bir kalite anlamına gelir.",
+  "crfInfoContent": "18 → görsel olarak neredeyse kayıpsız\n23 → Standart (iyi denge)\n28 → gözle görülür kalite kaybı\n51 → en düşük kalite\n\nÖneri: 18–28\n\nH.265: 28 değeri, 23 değerindeki H.264'e göre biraz daha düşük kaliteyle çok daha küçük dosyalar verir.",
+  "crfInfoContentWideScale": "25 → görsel olarak neredeyse kayıpsız\n30 → Standart (iyi denge)\n38 → gözle görülür kalite kaybı\n63 → en düşük kalite\n\nÖneri: 25–38\n\nVP9 ve AV1 0–63 ölçeğini kullanır: aynı sayı H.264/H.265’tekinden farklı bir kalite anlamına gelir.",
 
 "resolutionLabel": "Çözünürlük",
   "resolutionInfoTitle": "Yaygın çözünürlükler",
@@ -291,12 +291,21 @@
   "presetNew": "Yeni ön ayar",
   "presetSave": "Ön ayarı kaydet",
   "presetName": "Ad",
-  "presetSaveHint": "Altyazı dosyası ve kırpma aralığı kaydedilmez.",
+  "presetSaveHint": "Altyazı dosyası ve kırpma alanı kaydedilmez.",
   "presetNameTaken": "Bu ad zaten kullanılıyor.",
   "presetOverwriteContent": "“{name}” zaten var. Üzerine yazılsın mı?",
   "presetOverwrite": "Üzerine yaz",
   "presetRename": "Ön ayarı yeniden adlandır",
   "presetDelete": "Ön ayarı sil",
   "presetDeleteContent": "“{name}” ön ayarı silinsin mi?",
-  "presetSaved": "“{name}” ön ayarı kaydedildi."
+  "presetSaved": "“{name}” ön ayarı kaydedildi.",
+  "normalSubtitlesInfoContent": "Altyazılar görüntüye kalıcı olarak işlenir. Her oynatıcıda görünür ve sonradan kapatılamaz.\n\nSRT ve ASS dosyalarını destekler. Metin boyutu, konum ve açılıp kapatılabilen altyazılar Uzman modunda bulunur.",
+  "streamCopyLabel": "Orijinal (kopyala)",
+  "streamCopyInfoContent": "Orijinal (kopyala), parçayı yeniden kodlamadan olduğu gibi korur. Çok hızlıdır ve kalite kaybı olmaz, ancak dosya da küçülmez. Kodeği desteklemeyen biçimler devre dışıdır.",
+  "streamCopyVideoUse": "Yalnızca sesi dönüştürüp görüntüyü olduğu gibi bırakmak istediğinizde kullanışlıdır.",
+  "streamCopyAudioUse": "Yalnızca videoyu dönüştürüp sesi olduğu gibi bırakmak istediğinizde önerilir.",
+  "streamCopyVideoHint": "Video değiştirilmeden kopyalanır. Kalite, çözünürlük ve kare hızı orijinaldeki gibi kalır.",
+  "streamCopyStartHint": "Kopyalanan bir video yalnızca bir anahtar karede başlayabilir. Başlangıç: {time}.",
+  "streamCopySubtitlesHint": "Video kopyalanırken {format} altyazı içeremez. Başka bir biçim seçin veya altyazıları kaldırın.",
+  "streamCopyBatchHint": "Kopyalanamayan ve yeniden kodlanacak videolar: {count}"
 }

@@ -85,8 +85,8 @@
   "crfLabel": "Jakość wideo (CRF)",
 
 "crfInfoTitle": "CRF — Jakość wideo",
-  "crfInfoContent": "0 → bezstratne (bardzo duży plik)\n18 → wizualnie niemal bezstratne\n23 → standardowe (dobra równowaga)\n28 → widoczna utrata jakości\n51 → najniższa jakość\n\nZalecenie: 18–28",
-  "crfInfoContentWideScale": "0 → bezstratne (bardzo duży plik)\n25 → wizualnie niemal bezstratne\n30 → standardowe (dobra równowaga)\n38 → widoczna utrata jakości\n63 → najniższa jakość\n\nZalecenie: 25–38\n\nVP9 i AV1 używają skali 0–63: ta sama liczba oznacza inną jakość niż przy H.264/H.265.",
+  "crfInfoContent": "18 → wizualnie niemal bezstratne\n23 → standardowe (dobra równowaga)\n28 → widoczna utrata jakości\n51 → najniższa jakość\n\nZalecenie: 18–28\n\nH.265: wartość 28 daje znacznie mniejsze pliki przy nieco niższej jakości niż H.264 z wartością 23.",
+  "crfInfoContentWideScale": "25 → wizualnie niemal bezstratne\n30 → standardowe (dobra równowaga)\n38 → widoczna utrata jakości\n63 → najniższa jakość\n\nZalecenie: 25–38\n\nVP9 i AV1 używają skali 0–63: ta sama liczba oznacza inną jakość niż przy H.264/H.265.",
 
 "resolutionLabel": "Rozdzielczość",
   "resolutionInfoTitle": "Popularne rozdzielczości",
@@ -289,14 +289,23 @@
   "presetDefault": "Domyślne",
   "presetModified": "Zestaw ustawień (zmieniono)",
   "presetNew": "Nowy zestaw ustawień",
-  "presetSave": "Zapisz ustawienia",
+  "presetSave": "Zapisz zestaw ustawień",
   "presetName": "Nazwa",
-  "presetSaveHint": "Plik napisów i zakres przycinania nie są zapisywane.",
+  "presetSaveHint": "Plik napisów i obszar przycinania nie są zapisywane.",
   "presetNameTaken": "Ta nazwa jest już używana.",
   "presetOverwriteContent": "„{name}” już istnieje. Zastąpić?",
   "presetOverwrite": "Zastąp",
   "presetRename": "Zmień nazwę zestawu",
   "presetDelete": "Usuń zestaw",
   "presetDeleteContent": "Usunąć zestaw „{name}”?",
-  "presetSaved": "Zapisano zestaw „{name}”."
+  "presetSaved": "Zapisano zestaw „{name}”.",
+  "normalSubtitlesInfoContent": "Napisy są na stałe nanoszone na obraz. Są widoczne w każdym odtwarzaczu i nie można ich później wyłączyć.\n\nObsługuje pliki SRT i ASS. Rozmiar tekstu, pozycja i napisy opcjonalne są dostępne w trybie eksperckim.",
+  "streamCopyLabel": "Oryginał (kopiuj)",
+  "streamCopyInfoContent": "Oryginał (kopiuj) zachowuje ścieżkę bez zmian i bez ponownego kodowania. Działa bardzo szybko i bez utraty jakości, ale plik nie staje się mniejszy. Formaty, które nie obsługują kodeka, są wyłączone.",
+  "streamCopyVideoUse": "Przydatne, gdy chcesz przekonwertować tylko dźwięk, a obraz pozostawić bez zmian.",
+  "streamCopyAudioUse": "Zalecane, gdy chcesz przekonwertować tylko wideo, a dźwięk pozostawić bez zmian.",
+  "streamCopyVideoHint": "Wideo jest kopiowane bez zmian. Jakość, rozdzielczość i liczba klatek na sekundę pozostają jak w oryginale.",
+  "streamCopyStartHint": "Skopiowane wideo może zaczynać się tylko od klatki kluczowej. Rozpocznie się od {time}.",
+  "streamCopySubtitlesHint": "{format} nie może zawierać napisów, gdy wideo jest kopiowane. Wybierz inny format lub usuń napisy.",
+  "streamCopyBatchHint": "Filmy, których nie można skopiować i które zostaną ponownie zakodowane: {count}"
 }

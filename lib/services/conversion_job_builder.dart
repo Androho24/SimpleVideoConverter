@@ -10,6 +10,7 @@ import '../models/video_metadata.dart';
 import 'ffmpeg_codec_options.dart';
 import 'output_size_estimator.dart';
 import 'preferences_service.dart';
+import 'stream_copy.dart';
 import 'video_quality_scale.dart';
 import 'video_scale_service.dart';
 
@@ -57,8 +58,17 @@ class ConversionJob {
   bool get isAudioOutput =>
       audioExtensions.contains(defaultFileName.split('.').last.toLowerCase());
 
-  // ac3 entsteht bei „Nur Audio“ mit AC3 im Expertenmodus.
-  static const audioExtensions = {'mp3', 'm4a', 'opus', 'aac', 'ogg', 'ac3'};
+  // ac3 entsteht bei „Nur Audio“ mit AC3 im Expertenmodus, flac nur beim
+  // Kopieren.
+  static const audioExtensions = {
+    'mp3',
+    'm4a',
+    'opus',
+    'aac',
+    'ogg',
+    'ac3',
+    'flac',
+  };
 }
 
 /// Baut den FFmpeg-Befehl für einen Auftrag aus Quelle und Einstellungen.
@@ -137,6 +147,7 @@ class ConversionJobBuilder {
   }) =>
       expertMode &&
       !expert.audioOnly &&
+      !StreamCopy.resolve(expert, metadata).copyVideo &&
       FfmpegCodecOptions.usesHardwareEncoder(
         codec: expert.videoCodec,
         container: expert.container,
@@ -146,8 +157,11 @@ class ConversionJobBuilder {
 
   /// [input] ist das Eingabe-Argument (siehe `VideoSource.ffmpegArgument`),
   /// [fallbackInput] ein eigenes für den Ersatzlauf; ohne ihn gibt es keinen.
-  /// [subtitle] nur im Expertenmodus, [trackSubtitlePath] die zugeschnittene
-  /// Spur-Datei, wenn der Untertitel als Spur statt fest eingebettet wird.
+  /// [trackSubtitlePath] ist die zugeschnittene Spur-Datei, wenn [subtitle] als
+  /// Spur statt fest eingebettet wird. Das gibt es nur im Expertenmodus, der
+  /// Normal-Modus brennt immer mit der Standarddarstellung ein.
+  /// [startsAtKeyframe]: [startSec] ist ein Keyframe aus dem `KeyframeFinder`
+  /// und gilt nur, wenn das Video kopiert wird.
   /// [timestampMs] macht den Cache-Namen von Audio-Ausgaben eindeutig.
   static ConversionJob build({
     required VideoMetadata metadata,
@@ -164,7 +178,14 @@ class ConversionJobBuilder {
     required int timestampMs,
     BurnInSubtitle? subtitle,
     String? trackSubtitlePath,
+    bool startsAtKeyframe = false,
   }) {
+    expert = StreamCopy.resolve(expert, metadata);
+    final copiesFromKeyframe =
+        expertMode && expert.copyVideo && startsAtKeyframe;
+    if (copiesFromKeyframe) {
+      startSec = max(0, startSec - FfmpegCodecOptions.keyframeMarginSec);
+    }
     // Länge der Ausgabe, nicht der Quelle: Mit -ss/-to (vor oder hinter -i)
     // beginnt die Zeit in FFmpegs Statistik bei 0 und endet bei
     // endSec - startSec. Mit
@@ -184,15 +205,18 @@ class ConversionJobBuilder {
     if (expertMode) {
       if (expert.audioOnly) {
         // ── Expert: nur Audio extrahieren ─────────────────────────────────
-        final ext = FfmpegCodecOptions.audioOnlyExtension(expert.audioCodec);
+        final ext = expert.copyAudio
+            ? StreamCopy.audioOnlyExtension(metadata.audioCodec)!
+            : FfmpegCodecOptions.audioOnlyExtension(expert.audioCodec);
         outputPath = '$outputDir/converted_$timestampMs.$ext';
         final encoderName = FfmpegCodecOptions.audioEncoder(expert.audioCodec);
         final channelOptAudio = expert.audioChannels > 0
             ? '-ac ${expert.audioChannels}'
             : '';
-        command =
-            '$trimmedInput '
-            '-vn -c:a $encoderName -b:a ${expert.audioBitrate}k $channelOptAudio -y "$outputPath"';
+        final audioArguments = expert.copyAudio
+            ? '-map 0:a:0 -c:a copy'
+            : '-c:a $encoderName -b:a ${expert.audioBitrate}k $channelOptAudio';
+        command = '$trimmedInput -vn $audioArguments -y "$outputPath"';
       } else {
         // ── Expert: Video konvertieren ────────────────────────────────────
         final subtitleAsTrack = subtitle != null && trackSubtitlePath != null;
@@ -235,7 +259,14 @@ class ConversionJobBuilder {
             : '';
         final audioOpt = expert.audioBitrate == 0
             ? '-an'
+            : expert.copyAudio
+            ? '-c:a copy'
             : '-c:a $encoderName -b:a ${expert.audioBitrate}k $channelOpt';
+        // Die Spur-Variante bringt ihre Zuordnung selbst mit.
+        final streamMap =
+            (expert.copyVideo || expert.copyAudio) && !subtitleAsTrack
+            ? '${FfmpegCodecOptions.copyStreamMap} '
+            : '';
         final hardware = usesHardwareEncoder(
           expertMode: true,
           expert: expert,
@@ -284,7 +315,16 @@ class ConversionJobBuilder {
                   // verschoben, siehe trimmedInput.
                   seekBeforeInput: !burnsInSubtitle,
                 );
-          return '$inputOpt $vfFilter '
+          if (expert.copyVideo) {
+            final videoArguments = FfmpegCodecOptions.copyVideoArguments(
+              sourceCodec: metadata.videoCodec,
+              container: expert.container,
+              atKeyframe: copiesFromKeyframe,
+            );
+            return '$inputOpt $streamMap$videoArguments $audioOpt '
+                '-y "$outputPath"';
+          }
+          return '$inputOpt $streamMap$vfFilter '
               '-c:v $videoCodec $codecTagOpt $encoderOpt $pixelFormatOpt '
               '$qualityOpt $fpsOpt $audioOpt -y "$outputPath"';
         }
@@ -307,9 +347,37 @@ class ConversionJobBuilder {
       final videoEncoder = FfmpegCodecOptions.videoEncoder(selectedVideoCodec);
       outputPath = '$outputDir/$baseName.mp4';
       final hdr = keepsHdr(metadata, selectedVideoCodec);
+      final (
+        frameWidth,
+        frameHeight,
+      ) = VideoScaleService.estimatedStandardDimensions(
+        sourceWidth: metadata.width,
+        sourceHeight: metadata.height,
+        targetShortSide: quality.shortSide,
+      );
+      const style = ExpertSettings();
       final vfFilter = VideoScaleService.standardFilter(
         quality.shortSide,
         hdrTransfer: hdr ? null : metadata.hdrTransfer,
+        subtitleFilter: subtitle == null
+            ? null
+            : VideoScaleService.subtitleGraph(
+                subtitle.path,
+                subtitle.format,
+                forceStyle: VideoScaleService.srtForceStyle(
+                  textSize: style.subtitleTextSize,
+                  position: style.subtitlePosition,
+                  background: style.subtitleBackground,
+                  frameWidth: frameWidth,
+                  frameHeight: frameHeight,
+                ),
+              ),
+      );
+      final inputOpt = FfmpegCodecOptions.trimmedInput(
+        input,
+        startSec: startSec,
+        endSec: endSec,
+        seekBeforeInput: subtitle == null,
       );
       final pixelFormatOpt = hdr
           ? FfmpegCodecOptions.hdrArguments(metadata.hdrTransfer!)
@@ -345,7 +413,7 @@ class ConversionJobBuilder {
       // Wert würde bei 30-fps-Material jeden Frame verdoppeln — mehr Rechenzeit
       // und größere Dateien ohne sichtbaren Gewinn.
       command =
-          '$trimmedInput $vfFilter '
+          '$inputOpt $vfFilter '
           '-c:v $videoEncoder $codecTagOpt $encoderOpt $pixelFormatOpt '
           '$qualityOpt $audioOpt -y "$outputPath"';
     }

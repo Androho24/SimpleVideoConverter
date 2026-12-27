@@ -232,10 +232,10 @@
   "crfInfoTitle": "CRF — Video quality",
   "@crfInfoTitle": {"description": "Titel des CRF-Info-Dialogs"},
 
-  "crfInfoContent": "0 → lossless (very large file)\n18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28",
+  "crfInfoContent": "18 → visually nearly lossless\n23 → standard (good balance)\n28 → visible quality loss\n51 → lowest quality\n\nRecommended: 18–28\n\nH.265: 28 gives much smaller files at slightly lower quality than H.264 at 23.",
   "@crfInfoContent": {"description": "Inhalt des CRF-Info-Dialogs"},
 
-  "crfInfoContentWideScale": "0 → lossless (very large file)\n25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.",
+  "crfInfoContentWideScale": "25 → visually nearly lossless\n30 → standard (good balance)\n38 → visible quality loss\n63 → lowest quality\n\nRecommended: 25–38\n\nVP9 and AV1 use a 0–63 scale: the same value corresponds to a different quality than with H.264/H.265.",
   "@crfInfoContentWideScale": {"description": "CRF-Erklärung für die 0–63-Skala von VP9 und AV1"},
 
   "resolutionLabel": "Resolution",
@@ -699,5 +699,23 @@
   "presetDeleteContent": "Delete the preset “{name}”?",
   "@presetDeleteContent": {"description": "Rückfrage vor dem Löschen", "placeholders": {"name": {"type": "String"}}},
   "presetSaved": "Preset “{name}” saved.",
-  "@presetSaved": {"description": "SnackBar nach dem Speichern", "placeholders": {"name": {"type": "String"}}}
+  "@presetSaved": {"description": "SnackBar nach dem Speichern", "placeholders": {"name": {"type": "String"}}},
+  "normalSubtitlesInfoContent": "The subtitles are drawn permanently into the picture. They are visible in every player and cannot be turned off later.\n\nSupports SRT and ASS files. Text size, position and switchable subtitles are available in Expert mode.",
+  "@normalSubtitlesInfoContent": {"description": "Info-Dialog zu Untertiteln im Normal-Modus"},
+  "streamCopyLabel": "Original (copy)",
+  "@streamCopyLabel": {"description": "Chip in der Codec-Auswahl: Spur ohne Neukodierung übernehmen. Kurz halten."},
+  "streamCopyInfoContent": "Original (copy) keeps the track as it is, without re-encoding. This is very fast and loses no quality, but the file does not get smaller either. Formats that cannot hold the codec are disabled.",
+  "@streamCopyInfoContent": {"description": "Absatz im Info-Dialog zu Video- und Audio-Codec; nennt den Chip aus streamCopyLabel"},
+  "streamCopyVideoUse": "Useful if you only want to convert the sound and leave the picture unchanged.",
+  "@streamCopyVideoUse": {"description": "Letzter Satz zu streamCopyInfoContent im Info-Dialog zum Video-Codec; nicht wie der Schalter „Nur Audio“ formulieren, der das Bild weglässt"},
+  "streamCopyAudioUse": "Recommended if you only want to convert the video and leave the sound unchanged.",
+  "@streamCopyAudioUse": {"description": "Letzter Satz zu streamCopyInfoContent im Info-Dialog zum Audio-Codec"},
+  "streamCopyVideoHint": "The video is copied unchanged. Quality, resolution and frame rate stay as in the original.",
+  "@streamCopyVideoHint": {"description": "Hinweis über den gesperrten Videoeinstellungen beim Kopieren"},
+  "streamCopyStartHint": "A copied video can only start at a keyframe. It will start at {time}.",
+  "@streamCopyStartHint": {"description": "Unter dem Trim-Regler: tatsächlicher Start beim Kopieren", "placeholders": {"time": {"type": "String"}}},
+  "streamCopySubtitlesHint": "{format} cannot hold subtitles when the video is copied. Choose another format or remove the subtitles.",
+  "@streamCopySubtitlesHint": {"description": "Untertitel gewählt, aber das Format kann beim Kopieren keine aufnehmen", "placeholders": {"format": {"type": "String"}}},
+  "streamCopyBatchHint": "Videos that cannot be copied and will be re-encoded: {count}",
+  "@streamCopyBatchHint": {"description": "Anzahl der Videos im Batch, die neu kodiert werden. Zahl am Ende, damit keine Pluralform nötig ist.", "placeholders": {"count": {"type": "int"}}}
 }

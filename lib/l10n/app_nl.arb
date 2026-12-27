@@ -85,8 +85,8 @@
   "crfLabel": "Videokwaliteit (CRF)",
   
 "crfInfoTitle": "CRF — Videokwaliteit",
-  "crfInfoContent": "0 → verliesvrij (zeer groot bestand)\n18 → visueel vrijwel verliesvrij\n23 → Standaard (goede balans)\n28 → zichtbare kwaliteitsverlies\n51 → laagste kwaliteit\n\nAanbeveling: 18–28",
-  "crfInfoContentWideScale": "0 → verliesvrij (zeer groot bestand)\n25 → visueel vrijwel verliesvrij\n30 → standaard (goede balans)\n38 → zichtbaar kwaliteitsverlies\n63 → laagste kwaliteit\n\nAanbeveling: 25–38\n\nVP9 en AV1 gebruiken een schaal van 0–63: dezelfde waarde komt overeen met een andere kwaliteit dan bij H.264/H.265.",
+  "crfInfoContent": "18 → visueel vrijwel verliesvrij\n23 → standaard (goede balans)\n28 → zichtbaar kwaliteitsverlies\n51 → laagste kwaliteit\n\nAanbeveling: 18–28\n\nH.265: 28 geeft veel kleinere bestanden met iets lagere kwaliteit dan H.264 bij 23.",
+  "crfInfoContentWideScale": "25 → visueel vrijwel verliesvrij\n30 → standaard (goede balans)\n38 → zichtbaar kwaliteitsverlies\n63 → laagste kwaliteit\n\nAanbeveling: 25–38\n\nVP9 en AV1 gebruiken een schaal van 0–63: dezelfde waarde komt overeen met een andere kwaliteit dan bij H.264/H.265.",
   
 "resolutionLabel": "Resolutie",
   "resolutionInfoTitle": "Gangbare resoluties",
@@ -291,12 +291,21 @@
   "presetNew": "Nieuwe voorinstelling",
   "presetSave": "Voorinstelling opslaan",
   "presetName": "Naam",
-  "presetSaveHint": "Het ondertitelbestand en het bijsnijdbereik worden niet opgeslagen.",
+  "presetSaveHint": "Het ondertitelbestand en het trimgebied worden niet opgeslagen.",
   "presetNameTaken": "Deze naam is al in gebruik.",
-  "presetOverwriteContent": "‘{name}’ bestaat al. Overschrijven?",
+  "presetOverwriteContent": "“{name}” bestaat al. Overschrijven?",
   "presetOverwrite": "Overschrijven",
   "presetRename": "Voorinstelling hernoemen",
   "presetDelete": "Voorinstelling verwijderen",
-  "presetDeleteContent": "Voorinstelling ‘{name}’ verwijderen?",
-  "presetSaved": "Voorinstelling ‘{name}’ opgeslagen."
+  "presetDeleteContent": "Voorinstelling “{name}” verwijderen?",
+  "presetSaved": "Voorinstelling “{name}” opgeslagen.",
+  "normalSubtitlesInfoContent": "De ondertitels worden vast in het beeld getekend. Ze zijn in elke speler zichtbaar en kunnen later niet meer worden uitgezet.\n\nOndersteunt SRT- en ASS-bestanden. Tekstgrootte, positie en inschakelbare ondertitels vind je in de Expertmodus.",
+  "streamCopyLabel": "Origineel (kopiëren)",
+  "streamCopyInfoContent": "Origineel (kopiëren) neemt het spoor ongewijzigd over, zonder opnieuw te coderen. Dat gaat heel snel en zonder kwaliteitsverlies, maar het bestand wordt ook niet kleiner. Formaten die de codec niet ondersteunen, zijn uitgeschakeld.",
+  "streamCopyVideoUse": "Handig als je alleen het geluid wilt converteren en het beeld ongewijzigd wilt laten.",
+  "streamCopyAudioUse": "Aanbevolen als je alleen de video wilt converteren en het geluid ongewijzigd wilt laten.",
+  "streamCopyVideoHint": "De video wordt ongewijzigd gekopieerd. Kwaliteit, resolutie en beeldsnelheid blijven zoals in het origineel.",
+  "streamCopyStartHint": "Een gekopieerde video kan alleen bij een keyframe beginnen. Hij begint bij {time}.",
+  "streamCopySubtitlesHint": "{format} kan geen ondertitels bevatten als de video wordt gekopieerd. Kies een ander formaat of verwijder de ondertitels.",
+  "streamCopyBatchHint": "Video's die niet gekopieerd kunnen worden en opnieuw worden gecodeerd: {count}"
 }

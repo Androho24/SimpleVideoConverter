@@ -258,11 +258,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get crfInfoContent =>
-      '0 → walang bawas sa kalidad (napakalaking file)\n18 → halos walang nakikitang bawas sa kalidad\n23 → pamantayan (magandang balanse)\n28 → kapansin-pansing bawas sa kalidad\n51 → pinakamababang kalidad\n\nInirerekomenda: 18–28';
+      '18 → halos walang nakikitang bawas sa kalidad\n23 → pamantayan (magandang balanse)\n28 → kapansin-pansing bawas sa kalidad\n51 → pinakamababang kalidad\n\nInirerekomenda: 18–28\n\nH.265: di-hamak na mas maliliit ang file sa 28, pero bahagyang mas mababa ang kalidad kaysa sa H.264 sa 23.';
 
   @override
   String get crfInfoContentWideScale =>
-      '0 → walang bawas sa kalidad (napakalaking file)\n25 → halos walang nakikitang bawas sa kalidad\n30 → pamantayan (magandang balanse)\n38 → kapansin-pansing bawas sa kalidad\n63 → pinakamababang kalidad\n\nInirerekomenda: 25–38\n\nGumagamit ang VP9 at AV1 ng sukat na 0–63: ang parehong halaga ay tumutugma sa ibang kalidad kumpara sa H.264/H.265.';
+      '25 → halos walang nakikitang bawas sa kalidad\n30 → pamantayan (magandang balanse)\n38 → kapansin-pansing bawas sa kalidad\n63 → pinakamababang kalidad\n\nInirerekomenda: 25–38\n\nGumagamit ang VP9 at AV1 ng sukat na 0–63: ang parehong halaga ay tumutugma sa ibang kalidad kumpara sa H.264/H.265.';
 
   @override
   String get resolutionLabel => 'Resolution';
@@ -876,7 +876,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get presetSaveHint =>
-      'Hindi sine-save ang subtitle file at ang saklaw ng pag-trim.';
+      'Hindi sine-save ang subtitle file at ang bahaging iti-trim.';
 
   @override
   String get presetNameTaken => 'Ginagamit na ang pangalang ito.';
@@ -903,5 +903,43 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String presetSaved(String name) {
     return 'Na-save ang preset na “$name”.';
+  }
+
+  @override
+  String get normalSubtitlesInfoContent =>
+      'Permanenteng isinasama ang mga subtitle sa larawan. Makikita ang mga ito sa bawat player at hindi na maaaring i-off pagkatapos.\n\nSinusuportahan ang mga SRT at ASS file. Nasa Expert Mode ang laki ng teksto, posisyon, at mga subtitle na maaaring i-on o i-off.';
+
+  @override
+  String get streamCopyLabel => 'Orihinal (kopya)';
+
+  @override
+  String get streamCopyInfoContent =>
+      'Pinananatili ng Orihinal (kopya) ang track nang walang muling pag-encode. Napakabilis nito at walang nababawas sa kalidad, pero hindi rin lumiliit ang file. Naka-disable ang mga format na hindi sumusuporta sa codec.';
+
+  @override
+  String get streamCopyVideoUse =>
+      'Kapaki-pakinabang kung tunog lang ang gusto mong i-convert at hindi babaguhin ang larawan.';
+
+  @override
+  String get streamCopyAudioUse =>
+      'Inirerekomenda kung video lang ang gusto mong i-convert at hindi babaguhin ang tunog.';
+
+  @override
+  String get streamCopyVideoHint =>
+      'Kinokopya ang video nang walang pagbabago. Mananatiling gaya ng orihinal ang kalidad, resolution, at frame rate.';
+
+  @override
+  String streamCopyStartHint(String time) {
+    return 'Maaari lang magsimula sa keyframe ang kinopyang video. Magsisimula ito sa $time.';
+  }
+
+  @override
+  String streamCopySubtitlesHint(String format) {
+    return 'Hindi maaaring maglaman ng subtitle ang $format kapag kinokopya ang video. Pumili ng ibang format o alisin ang mga subtitle.';
+  }
+
+  @override
+  String streamCopyBatchHint(int count) {
+    return 'Mga video na hindi makokopya at muling ie-encode: $count';
   }
 }

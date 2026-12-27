@@ -23,6 +23,21 @@ class VideoMetadata {
 
   bool get isHdr => hdrTransfer != null;
 
+  /// Codecs der Spuren mit FFprobes Namen (`hevc`, `aac`), null = unbekannt.
+  /// Nur für das Kopieren ohne Neukodierung, siehe `StreamCopy`.
+  final String? videoCodec;
+  final String? audioCodec;
+
+  /// Bitraten der Spuren in bit/s, 0 = unbekannt.
+  final int videoBitrateBps;
+  final int audioBitrateBps;
+
+  /// Liegt das Bild gedreht in der Datei (Drehhinweis statt gedrehter Pixel)?
+  final bool isRotated;
+
+  /// Erster Zeitstempel der Datei in Sekunden, meist 0.
+  final double startTimeSec;
+
   const VideoMetadata({
     required this.durationMs,
     required this.width,
@@ -30,5 +45,11 @@ class VideoMetadata {
     this.audioChannels = 0,
     this.hasAudio = true,
     this.hdrTransfer,
+    this.videoCodec,
+    this.audioCodec,
+    this.videoBitrateBps = 0,
+    this.audioBitrateBps = 0,
+    this.isRotated = false,
+    this.startTimeSec = 0,
   });
 }

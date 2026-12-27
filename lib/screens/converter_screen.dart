@@ -32,12 +32,15 @@ import '../services/expert_settings_adapter.dart';
 import '../services/ffmpeg_codec_options.dart';
 import '../services/gallery_service.dart';
 import '../services/hardware_encoder_service.dart';
+import '../services/keyframe_finder.dart';
+import '../services/media_format_compatibility.dart';
 import '../services/native_ad_preloader.dart';
 import '../services/output_file_name.dart';
 import '../services/output_size_estimator.dart';
 import '../services/preferences_service.dart';
 import '../services/pro_prompt_service.dart';
 import '../services/review_service.dart';
+import '../services/stream_copy.dart';
 import '../services/subtitle_service.dart';
 import '../services/video_loader.dart';
 import '../services/video_scale_service.dart';
@@ -49,6 +52,7 @@ import '../widgets/convert_section.dart';
 import '../widgets/expert_controls.dart';
 import '../widgets/expert_preset_bar.dart';
 import '../widgets/load_error_dialog.dart';
+import '../widgets/normal_subtitle_row.dart';
 import '../widgets/quality_selector.dart';
 import '../widgets/trim_slider.dart';
 import '../widgets/video_preview.dart';
@@ -103,6 +107,11 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
   bool _isPickingSubtitle = false;
   VideoPlayerController? _playerController;
   Timer? _seekDebounce;
+  Timer? _keyframeDebounce;
+
+  /// Letzte Keyframe-Suche für „Original (kopieren)“, samt den Werten, für die
+  /// sie gilt. `keyframeSec` ist null, wenn sich keiner finden ließ.
+  ({String source, double startSec, double? keyframeSec})? _keyframe;
 
   /// Batch: mindestens zwei Videos. Dann sind [_videoSource] und [_metadata]
   /// leer, und die Einstellungen arbeiten mit [_batchMetadata].
@@ -457,6 +466,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
 
   @override
   void dispose() {
+    _keyframeDebounce?.cancel();
     if (Platform.isAndroid) GalleryService.listenForSharedVideos(null);
     _seekDebounce?.cancel();
     _playerController?.dispose();
@@ -1037,6 +1047,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       );
 
   void _updateEstimatedSize() {
+    _scheduleKeyframeLookup();
     if (_isBatch) {
       setState(
         () => _estimatedSizeMb = BatchPlanner.estimateMegabytes(
@@ -1081,6 +1092,67 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
         muted: _isMuted,
       ),
     );
+  }
+
+  // -------------------------------------------------------------------------
+  // Startpunkt beim Kopieren
+  // -------------------------------------------------------------------------
+
+  double get _trimStartSec =>
+      _metadata == null ? 0 : _trimStart * _metadata!.durationMs / 1000.0;
+
+  /// Beginnt die Ausgabe an einem Keyframe statt genau am Trim-Start?
+  bool get _startsAtKeyframe {
+    final meta = _metadata;
+    return _isExpertMode &&
+        meta != null &&
+        _trimStartSec > 0 &&
+        StreamCopy.resolve(_expertSettings, meta).copyVideo;
+  }
+
+  /// Startzeit, die der TrimSlider neben der gewählten anzeigt.
+  int? get _keyframeStartMs {
+    final found = _keyframe;
+    final keyframeSec = found?.keyframeSec;
+    if (keyframeSec == null ||
+        !_startsAtKeyframe ||
+        found!.source != _videoSource ||
+        found.startSec != _trimStartSec) {
+      return null;
+    }
+    return (keyframeSec * 1000).round();
+  }
+
+  /// Sucht den Keyframe erst, wenn der Griff zur Ruhe kommt: Jede Suche ist
+  /// ein FFprobe-Lauf. Hängt an [_updateEstimatedSize], das bei jeder
+  /// Änderung an Video, Modus, Trimmen und Einstellungen läuft.
+  void _scheduleKeyframeLookup() {
+    _keyframeDebounce?.cancel();
+    if (!_startsAtKeyframe) return;
+    _keyframeDebounce = Timer(const Duration(milliseconds: 300), () async {
+      if (!mounted || !_startsAtKeyframe) return;
+      await _keyframeBeforeStart();
+      if (mounted) setState(() {});
+    });
+  }
+
+  /// Der Keyframe zum aktuellen Trim-Start, aus der letzten Suche oder neu.
+  Future<double?> _keyframeBeforeStart() async {
+    final source = _videoSource;
+    final meta = _metadata;
+    if (source == null || meta == null) return null;
+    final startSec = _trimStartSec;
+    final known = _keyframe;
+    if (known != null && known.source == source && known.startSec == startSec) {
+      return known.keyframeSec;
+    }
+    final keyframeSec = await KeyframeFinder.before(
+      source,
+      startSec,
+      sourceStartSec: meta.startTimeSec,
+    );
+    _keyframe = (source: source, startSec: startSec, keyframeSec: keyframeSec);
+    return keyframeSec;
   }
 
   // -------------------------------------------------------------------------
@@ -1238,6 +1310,19 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       _showNoAudioHint(AppLocalizations.of(context)!.noAudioTrack);
       return;
     }
+    if (_isExpertMode && _expertSettings.subtitleBlockedByCopy) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.streamCopySubtitlesHint(
+              MediaFormatCompatibility.labelFor(_expertSettings.container),
+            ),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
     setState(() => _isConverting = true);
 
     // Native-Ad parallel zum FFmpeg-Setup vorladen, damit sie auf dem
@@ -1252,9 +1337,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
     // Vor dem saf-Verweis weiter unten: der ließe sich nicht zurückgeben.
     // Ohne Datei abbrechen statt ohne Untertitel konvertieren, sonst fällt das
     // Fehlen erst im fertigen Video auf.
-    final subtitle = _isExpertMode && !_expertSettings.audioOnly
-        ? _expertSettings.burnInSubtitle
-        : null;
+    final subtitle = audioOnly ? null : _expertSettings.burnInSubtitle;
     if (subtitle != null &&
         !await SubtitleService.prepareForConversion(subtitle)) {
       if (!mounted) return;
@@ -1274,9 +1357,13 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
 
     final cacheDir = await ConversionScreen.getCacheDir();
     final metadata = _metadata!;
-    final startSec = _trimStart * metadata.durationMs / 1000.0;
+    // Vor den Untertiteln: Auch die Spur muss am Keyframe beginnen.
+    final keyframeSec = _startsAtKeyframe ? await _keyframeBeforeStart() : null;
+    final startSec = keyframeSec ?? _trimStartSec;
     final endSec = _trimEnd * metadata.durationMs / 1000.0;
+    // Im Normal-Modus immer eingebrannt, die Wahl gehört dem Expertenmodus.
     final subtitleAsTrack =
+        _isExpertMode &&
         subtitle != null &&
         _expertSettings.effectiveSubtitleMode == SubtitleMode.track;
     String? trackSubtitlePath;
@@ -1355,8 +1442,9 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
       startSec: startSec,
       endSec: endSec,
       timestampMs: DateTime.now().millisecondsSinceEpoch,
-      subtitle: _isExpertMode ? subtitle : null,
+      subtitle: subtitle,
       trackSubtitlePath: trackSubtitlePath,
+      startsAtKeyframe: keyframeSec != null,
     );
 
     await _requestNotificationPermission();
@@ -1375,6 +1463,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
           onOriginalTrashed: _onOriginalTrashed,
           outputPath: job.outputPath,
           totalDurationMs: job.totalDurationMs,
+          estimatedSizeBytes: (_estimatedSizeMb * 1024 * 1024).round(),
           defaultFileName: job.defaultFileName,
         ),
       ),
@@ -1542,6 +1631,7 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     trimEnd: _trimEnd,
                     isConverting: false,
                     metadata: _metadata!,
+                    copyStartMs: _keyframeStartMs,
                     readPositionMs: _playerController == null
                         ? null
                         : () async {
@@ -1620,9 +1710,14 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                       _updateEstimatedSize();
                     },
                     onAudioOnlyChanged: (val) {
+                      // Ob sich der Ton kopieren lässt, hängt bei „Nur Audio“
+                      // an anderen Formaten.
                       setState(
-                        () => _expertSettings = _expertSettings.copyWith(
-                          audioOnly: val,
+                        () => _expertSettings = StreamCopy.fit(
+                          _expertSettings.copyWith(audioOnly: val),
+                          _isBatch
+                              ? [for (final v in _batchVideos) v.metadata]
+                              : [?_metadata],
                         ),
                       );
                       _updateEstimatedSize();
@@ -1646,6 +1741,12 @@ class _VideoConverterAppState extends State<VideoConverterApp> {
                     },
                   ),
                   const SizedBox(height: 8),
+                  if (!_isBatch && !_isAudioOnly)
+                    NormalSubtitleRow(
+                      subtitle: _expertSettings.burnInSubtitle,
+                      onPick: _pickSubtitle,
+                      onRemove: _removeSubtitle,
+                    ),
                   ConvertSection(
                     isMuted: _isMuted,
                     isAudioOnly: _isAudioOnly,

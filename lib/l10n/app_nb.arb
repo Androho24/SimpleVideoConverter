@@ -77,8 +77,8 @@
   "convertButton": "Konverter",
   "crfLabel": "Videokvalitet (CRF)",
   "crfInfoTitle": "CRF — Videokvalitet",
-  "crfInfoContent": "0 → tapsfri (svært stor fil)\n18 → nesten uten synlig kvalitetstap\n23 → standard (god balanse)\n28 → synlig kvalitetstap\n51 → laveste kvalitet\n\nAnbefalt: 18–28",
-  "crfInfoContentWideScale": "0 → tapsfri (svært stor fil)\n25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala fra 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.",
+  "crfInfoContent": "18 → nesten uten synlig kvalitetstap\n23 → standard (god balanse)\n28 → synlig kvalitetstap\n51 → laveste kvalitet\n\nAnbefalt: 18–28\n\nH.265: 28 gir mye mindre filer med litt lavere kvalitet enn H.264 ved 23.",
+  "crfInfoContentWideScale": "25 → nesten uten synlig kvalitetstap\n30 → standard (god balanse)\n38 → synlig kvalitetstap\n63 → laveste kvalitet\n\nAnbefalt: 25–38\n\nVP9 og AV1 bruker en skala fra 0–63: Den samme verdien gir en annen kvalitet enn med H.264/H.265.",
   "resolutionLabel": "Oppløsning",
   "resolutionInfoTitle": "Vanlige oppløsninger",
   "resolutionInfoContent": "3840 × 2160 — 4K UHD\n2560 × 1440 — 2K QHD\n1920 × 1080 — Full HD\n1280 ×  720 — HD\n 854 ×  480 — 480p\n 640 ×  360 — 360p\n 426 ×  240 — 240p\n\nTips: La ett felt stå tomt = den andre verdien beregnes med samme sideforhold.",
@@ -265,5 +265,14 @@
   "presetRename": "Gi nytt navn til forhåndsinnstilling",
   "presetDelete": "Slett forhåndsinnstilling",
   "presetDeleteContent": "Vil du slette forhåndsinnstillingen «{name}»?",
-  "presetSaved": "Forhåndsinnstillingen «{name}» er lagret."
+  "presetSaved": "Forhåndsinnstillingen «{name}» er lagret.",
+  "normalSubtitlesInfoContent": "Undertekstene tegnes permanent inn i bildet. De vises i alle avspillere og kan ikke slås av senere.\n\nStøtter SRT- og ASS-filer. Tekststørrelse, plassering og undertekster som kan slås av og på, finnes i Ekspertmodus.",
+  "streamCopyLabel": "Original (kopier)",
+  "streamCopyInfoContent": "Original (kopier) beholder sporet som det er, uten ny koding. Det går svært raskt og uten kvalitetstap, men filen blir heller ikke mindre. Formater som ikke støtter kodeken, er deaktivert.",
+  "streamCopyVideoUse": "Nyttig hvis bare lyden skal konverteres og bildet skal være uendret.",
+  "streamCopyAudioUse": "Anbefales hvis bare videoen skal konverteres og lyden skal være uendret.",
+  "streamCopyVideoHint": "Videoen kopieres uendret. Kvalitet, oppløsning og bildefrekvens forblir som i originalen.",
+  "streamCopyStartHint": "En kopiert video kan bare starte ved et nøkkelbilde. Den starter ved {time}.",
+  "streamCopySubtitlesHint": "{format} kan ikke inneholde undertekster når videoen kopieres. Velg et annet format eller fjern undertekstene.",
+  "streamCopyBatchHint": "Videoer som ikke kan kopieres og vil bli kodet på nytt: {count}"
 }

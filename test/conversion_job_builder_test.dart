@@ -222,6 +222,34 @@ void main() {
       expect(track.command, isNot(contains('subtitles=')));
     });
 
+    test('burns subtitles in with the default style in normal mode', () {
+      const subtitle = BurnInSubtitle(
+        path: '/cache/subtitles/film.srt',
+        displayName: 'film.srt',
+        format: SubtitleFormat.srt,
+      );
+      final command = _build(
+        // Darstellung und Spur aus dem Expertenmodus gelten hier nicht.
+        expert: const ExpertSettings(
+          burnInSubtitle: subtitle,
+          subtitleMode: SubtitleMode.track,
+          subtitleTextSize: SubtitleTextSize.large,
+        ),
+        subtitle: subtitle,
+        startSec: 5,
+      ).command;
+      expect(command, startsWith('-i "saf:7.mp4" -ss 5.0 -to 60.0 -vf '));
+      expect(
+        command,
+        contains(',subtitles=filename=/cache/subtitles/film.srt'),
+      );
+      expect(command, isNot(contains('Fontsize')));
+      expect(
+        _build(metadata: _portrait, subtitle: subtitle, endSec: 30).command,
+        contains('Fontsize=9.0'),
+      );
+    });
+
     test('never uses the hardware encoder in normal mode', () {
       expect(
         ConversionJobBuilder.usesHardwareEncoder(
